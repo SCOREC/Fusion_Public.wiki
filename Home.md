@@ -1,6 +1,4 @@
 Welcome to the Fusion_Public wiki!
 
 * User guide for XGC meshing code
-* Requirements in Data transfer between XGC1/a and M3D-C1
-
-
+* [Mesh requirements in data trasnfer between XGC1/a and M3D-C1](https://github.com/SCOREC/Fusion_Public/wiki/Mesh-requirements-for-Data-trasnfer-between-XGC1-a-and-M3D-C1)
