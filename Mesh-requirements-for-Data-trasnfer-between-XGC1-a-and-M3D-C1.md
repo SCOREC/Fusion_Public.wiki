@@ -10,7 +10,7 @@ Two physics simulation runs: **RMP (XGCa)**, **Kink mode (electromagnetic kineti
     * There is no specific requirement on same/different meshes, and *this is one of freedom*.
 
 * XGC1/a codes require **3D magnetic field on the field-aligned XGC mesh** for both simulation runs.
-    * There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or unstructured triangles) to use 3D magnetic field
+    * There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field in XGC
 
 ## RMP
 
