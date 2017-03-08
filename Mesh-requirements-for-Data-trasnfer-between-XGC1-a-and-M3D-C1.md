@@ -23,9 +23,13 @@
 
 ## RMP (Resonant Magnetic field Perturbation)
 
+[A figure illustrating this simulation case to be appeared here]
+
 * **1-time 1-way data transfer** from M3D-C1 to XGC as one of XGC pre-processing procedures
 
 ## Kink mode
+
+[A figure illustrating this simulation case to be appeared here]
 
 * **Periodic 2-way data exchange** between XGC1 and M3D-C1
 * Workflow (to be discussed in EPSI team later)
@@ -42,12 +46,7 @@
 
 * In-memory can be considered when amount of data transfer is large, resulting in performance degradation.
 
-# Sketch on data transfer 
-
-[A figure illustrating both simulation cases to be appeared here]
-
-
-* Note XGC1 simulation domain of real (configuration) space is a subset of M3D-C1 domain.
+* Note **XGC1 simulation domain** of real (configuration) space is **a subset of M3D-C1 domain**.
     * Plasma profile given by XGC1 simulation domain is sufficient information to calculate magnetic field in M3D-C1.
 
 
