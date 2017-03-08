@@ -14,7 +14,7 @@
 * XGC1 mesh requirements
     * Vertices in the domain of interest should be **on flux surfaces**.
 
-* There is no specific requirement on same/different meshes, and *this is one of freedom*
+* There is no specific requirement on use of same/different meshes for the application codes, and *this is one of freedom*
     * **Note that all XGC versions require field-aligned mesh while M3D-C1 doesn't necessarily do.** 
     * Consequently, this implies that *use of same/different meshes for XGC and M3D-C1 can be decided in M3D-C1 side*.
         * Nate @PPL mentioned that there would be no problem in using field-aligned mesh in M3D-C1.
@@ -49,14 +49,16 @@
 * Note **XGC1 simulation domain** of real (configuration) space is **a subset of M3D-C1 domain**.
     * Plasma profile given by XGC1 simulation domain is sufficient information to calculate magnetic field in M3D-C1.
 
+[A figure showing the subset relation to be appeared here]
 
 # Plan
 
 ## Short-term
 
 * being able to generate a mesh from M3D-C1 data **without having to change the way XGC handles the mesh and the background magnetic field.**
-    * Background magnetic field is evaluated by using bi-cubic spline based on uniform rectangular grid.
-    * Field-aligned mesh (i.e. getting vertices on flux surfaces) should be satisfied.
+    * In current XGC, 
+        * Background magnetic field is evaluated by using bi-cubic spline based on uniform rectangular grid.
+        * Mesh (i.e. getting vertices on flux surfaces) should be field-aligned.
 
 ## Long-term
 
