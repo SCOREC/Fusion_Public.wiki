@@ -21,7 +21,7 @@
 
 * There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field in XGC.
 
-## RMP
+## RMP (Resonant Magnetic field Perturbation)
 
 * **1-time 1-way data transfer** from M3D-C1 to XGC as one of XGC pre-processing procedures
 
@@ -39,7 +39,17 @@
     8. Goto workflow 2 until a simulation ends
 
 ## Misc.
+
 * In-memory can be considered when amount of data transfer is large, resulting in performance degradation.
+
+# Sketch on data transfer 
+
+[A figure illustrating both simulation cases to be appeared here]
+
+
+* Note XGC1 simulation domain of real (configuration) space is a subset of M3D-C1 domain.
+    * Plasma profile given by XGC1 simulation domain is sufficient information to calculate magnetic field in M3D-C1.
+
 
 # Plan
 
