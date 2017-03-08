@@ -1,22 +1,29 @@
 # Objective
 
-Two physics simulation runs: **RMP (XGCa)**, **Kink mode (electromagnetic kinetic-fluid hybrid version of XGC1)**
+* Data transfer between XGC1/a and M3D-C1 **for XGC1/a to accurately use magnetic field calculated by M3D-C1**
+
+    * Targeting two physics simulation runs: 1. **RMP** (XGC**a**), 2. **Kink mode** (electromagnetic kinetic-fluid hybrid version of XGC**1**)
+
+        * For the both simulations, **3D magnetic field** is the only field data XGC1/a codes need from M3D-C1.
 
 # Requirements 
 
-* **Note that all XGC versions require field-aligned mesh while M3D-C1 doesn't necessarily do.** 
-    * Consequently, this implies that *use of same/different meshes for XGC and M3D-C1 can be decided in M3D-C1 side*.
-        * Nate mentioned that there would be no problem in using field-aligned mesh in M3D-C1.
-    * There is no specific requirement on same/different meshes, and *this is one of freedom*.
+* Accuracy in data transfer
+    * Magnetic field data transfer from M3D-C1 to XGC1/a **without loss of accuracy** or **in high accuracy**
 
-* XGC1/a codes require **3D magnetic field on the field-aligned XGC mesh** for both simulation runs.
-    * There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field in XGC
+* XGC1 mesh requirements
+    * Vertices in the domain of interest should be **on flux surfaces**.
+
+* There is no specific requirement on same/different meshes, and *this is one of freedom*
+    * **Note that all XGC versions require field-aligned mesh while M3D-C1 doesn't necessarily do.** 
+    * Consequently, this implies that *use of same/different meshes for XGC and M3D-C1 can be decided in M3D-C1 side*.
+        * Nate @PPL mentioned that there would be no problem in using field-aligned mesh in M3D-C1.
+
+* There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field in XGC.
 
 ## RMP
 
-* Initial 3D magnetic field from M3D-C1 output needs to be imported and loaded on XGC mesh
-
-    i.e. **1-time 1-way data transfer** from M3D-C1 to XGC as one of XGC pre-processing procedures
+* **1-time 1-way data transfer** from M3D-C1 to XGC as one of XGC pre-processing procedures
 
 ## Kink mode
 
