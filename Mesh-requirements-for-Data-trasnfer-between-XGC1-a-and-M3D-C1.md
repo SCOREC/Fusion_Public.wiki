@@ -64,3 +64,6 @@
 ## Long-term
 
 * Details have not been discussed yet among EPSI team.
+
+---
+This document is written based on inputs from Dr. Robert Hager @ PPPL
