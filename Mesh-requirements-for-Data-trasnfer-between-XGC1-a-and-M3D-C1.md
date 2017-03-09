@@ -11,6 +11,7 @@
 
 * Accuracy in data transfer
     * Field data transfer from M3D-C1 to XGC1/a **without loss of accuracy** or **in high accuracy**
+        * ?? Is there any criterion for the accuracy ??
 
 * XGC1 mesh requirements
     * **Vertices** in the domain of interest should be **on flux surfaces**.
@@ -20,7 +21,7 @@
     * Consequently, this implies that *use of same/different meshes for XGC and M3D-C1 can be decided in M3D-C1 side*.
         * Nate @PPL mentioned that there would be no problem in using field-aligned mesh in M3D-C1.
 
-* There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field and plasma currents in XGC.
+* There is no specific requirement on a specific mesh type (i.e. uniform rectangular grid or field-aligned unstructured triangles) to use 3D magnetic field and plasma currents in XGC **if accuracy is guaranteed**.
 
 ## RMP (Resonant Magnetic field Perturbation)
 
@@ -50,7 +51,9 @@
 * Note **XGC1 simulation domain** of real (configuration) space is **a subset of M3D-C1 domain**.
     * Plasma profile given by XGC1 simulation domain is sufficient information to calculate magnetic field in M3D-C1.
 
-[A figure showing the subset relation to be appeared here]
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_xgc.png" width="400">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_m3dc1.png" width="388">
+   * Figure: ITER meshes for (left) XGC1/a and (right) M3D-C1. In the (right) M3D-C1 figure, the domain of XGC1/a is inside region delimited by yellow wall region.
 
 # Plan
 
@@ -60,10 +63,17 @@
     * In current XGC, 
         * Background magnetic field is evaluated by using bi-cubic spline based on uniform rectangular grid.
         * Mesh (i.e. getting vertices on flux surfaces) should be field-aligned.
+    * **As XGC1/a**, XGC Meshing code also uses bi-cubic spline defined on the uniform rectangular grid.
+    * Workflow
+        * Evaluate poloidal magnetic flux values (scalar) at vertices of the uniform rectangular grid from M3D-C1 DOF data file.
+        * XGC meshing code generates mesh based on the cubic spline 
 
 ## Long-term
 
 * Details have not been discussed yet among EPSI team.
 
 ---
+
+<p align="right">
 This document is written based on inputs from Dr. Robert Hager @ PPPL
+</p>
