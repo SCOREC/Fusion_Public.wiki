@@ -51,8 +51,7 @@
 * Note **XGC1 simulation domain** of real (configuration) space is **a subset of M3D-C1 domain**.
     * Plasma profile given by XGC1 simulation domain is sufficient information to calculate magnetic field in M3D-C1.
 
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_xgc.png" width="400">
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_m3dc1.png" width="388">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_xgc.png" width="400"> <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/iter_m3dc1.png" width="388">
    * Figure: ITER meshes for (left) XGC1/a and (right) M3D-C1. In the (right) M3D-C1 figure, the domain of XGC1/a is inside region delimited by yellow wall region.
 
 # Plan
