@@ -1,3 +1,5 @@
+LAST MODIFIED : Jun 29, 2017
+
 This page will contain up-to-date User Guide for the **release** version of XGC meshing code.
 
 # Input parameters
