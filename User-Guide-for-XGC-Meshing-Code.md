@@ -1,4 +1,4 @@
-LAST MODIFIED : Jun 29, 2017
+LAST MODIFIED : Jun 30, 2017
 
 This page will contain up-to-date User Guide for the **release** version of XGC meshing code.
 
@@ -12,6 +12,8 @@ This page will contain up-to-date User Guide for the **release** version of XGC 
     * `double` type
 
 ### Private region
+
+[A FIGURE TO BE APPEARED IN THIS PLACE]
 
 ```       
 if( inter_curve_spacing_privateR > 0. ) {
