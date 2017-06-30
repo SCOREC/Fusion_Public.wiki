@@ -14,18 +14,18 @@ This page will contain up-to-date User Guide for the **release** version of XGC 
 ### Private region
 
 ```       
-       if( inter_curve_spacing_privateR > 0. ) {
-           inter_curve_spacing_privateR_on = true;
-           fluxC_in_privateR_on = true; // forced for consistency
-       } else {
-           inter_curve_spacing_privateR_on = false;
-           (NOTE THAT even in this case, fluxC_in_privateR_on can be "true")
-       }
+if( inter_curve_spacing_privateR > 0. ) {
+    inter_curve_spacing_privateR_on = true;
+    fluxC_in_privateR_on = true; // forced for consistency
+} else {
+    inter_curve_spacing_privateR_on = false;
+    (NOTE THAT even in this case, fluxC_in_privateR_on can be "true")
+}
 
-       if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == true )
-           use on-the-fly algorithm to put radial points for private region from the given inter_curve_spacing_privateR
-       if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
-           use the plan in the "inter_curve_spacings" for private region as well as core and edge
+if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == true )
+    use on-the-fly algorithm to put radial points for private region from the given inter_curve_spacing_privateR
+if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
+    use the plan in the "inter_curve_spacings" for private region as well as core and edge
 ```
 
 * `fluxC_in_privateR_on` (default = false, as of 20161222)
