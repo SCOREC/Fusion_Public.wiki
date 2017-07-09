@@ -11,6 +11,10 @@ This page will contain up-to-date User Guide for the **release** version of XGC 
     * negative value (default) turns off this feature.
     * `double` type
 
+* `eq_tempi_file_xunit` (default = 1, as of 20170709)
+    * To select a unit for X-axis of the reading `eq_tempi_file` when `eq_tempi_shape = -1`
+    * = 1 (psi, default), = 4 (meter)
+
 ### Private region
 
 [A FIGURE TO BE APPEARED IN THIS PLACE]
