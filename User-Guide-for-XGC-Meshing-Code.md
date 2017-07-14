@@ -18,6 +18,7 @@ This page will contain up-to-date User Guide for the **release** version of XGC 
 ### Private region
 
 * If flux surface curves are needed in private region with inter-curve spacing under control, simply set **inter_curve_spacing_privateR** to a value in meter unit. Other settings will be automatically turned on.
+* **intra_curve_spacing** sets intra-curve spacing not only for core/edge region but also for private region.
 
 [A FIGURE TO BE APPEARED IN THIS PLACE]
 
