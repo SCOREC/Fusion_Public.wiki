@@ -86,4 +86,20 @@ For instance,
 19 2
 3 4
 -1
-``
+```
+This can be read as
+1. 4 flux curves
+1. each curve has 1, 3, 5, and 7 vertices.
+1. Index of a vertex on the curve 1 which has 1 vertex is 1. (cor axis)
+1. Indices of vertices on the curve 2 which has 3 vertices are 2, 3, and 4.
+1. Indices of vertices on the curve 3 which has 5 vertices are 5, 6, 7, 8, and 9.
+1. Indices of vertices on the curve 4 which has 7 vertices are 10, 11, 12, 13, 14, 15, and 16.
+1. Sanity check : -1
+1. 3 vertices not on flux curves (:technically, vertices classified not on edge but on face)
+1. Index 17 vertex not on flux curves is between 2 flux curves.
+1. The 2 flux curves adjacent to the vertex 17 is 1 and 2.
+1. Index 18 vertex not on flux curves is between 2 flux curves.
+1. The 2 flux curves adjacent to the vertex 18 is 2 and 3.
+1. Index 19 vertex not on flux curves is between 2 flux curves.
+1. The 2 flux curves adjacent to the vertex 19 is 3 and 4.
+1. Final sanity check : -1 (file ends)
