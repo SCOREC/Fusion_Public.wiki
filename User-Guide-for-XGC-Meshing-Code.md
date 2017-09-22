@@ -53,6 +53,7 @@ if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
 
 * `.flx.aif`
 
+```
 <<The number of flux curves including the minor axis point>>
 <<The number of vertices on each flux curve from core to edge>>
 <<vertex index for 0th curve (axis point)>>
@@ -65,4 +66,24 @@ if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
 <<index of a vertex>><<The number of flux curves adjacent to the vertex>>
 <<index of the 1st flux curve adjacent to the vertex>> <<index of the 2nd flux curve adjacent to the vertex>> ...
 <<-1 for final sanity check>>
+```
 
+For instance,
+
+```
+4
+1 3 5 7
+1
+2 3 4
+5 6 7 8 9
+10 11 12 13 14 15 16
+-1
+3
+17 2
+1 2
+18 2
+2 3
+19 2
+3 4
+-1
+``
