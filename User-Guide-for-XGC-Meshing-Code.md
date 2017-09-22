@@ -1,4 +1,6 @@
-LAST MODIFIED: July 13, 2017
+LAST MODIFIED: Sep 22, 2017
+
+Output format is located at end of the page.
 
 This page will contain up-to-date User Guide for the **release** version of XGC meshing code.
 
