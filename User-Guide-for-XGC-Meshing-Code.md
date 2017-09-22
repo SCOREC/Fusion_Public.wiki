@@ -48,3 +48,21 @@ if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
 * `inter_curve_spacing_privateR_unit` (default = 4, as of 20170629)
     * Only `meter` unit (option 4) is supported. (Options can be added by requests)
     * `integer` type
+
+# Output Format
+
+* `.flx.aif`
+
+<<The number of flux curves including the minor axis point>>
+<<The number of vertices on each flux curve from core to edge>>
+<<vertex index for 0th curve (axis point)>>
+<<vertices indices for the 1st curve>>
+<<vertices indices for the 2nd curve>>
+<<vertices indices for the 3rd curve>>
+<<vertices indices for the ... curve>>
+<<-1 for sanity check>>
+<<The number of vertices NOT on flux curves>>
+<<index of a vertex>><<The number of flux curves adjacent to the vertex>>
+<<index of the 1st flux curve adjacent to the vertex>> <<index of the 2nd flux curve adjacent to the vertex>> ...
+<<-1 for final sanity check>>
+
