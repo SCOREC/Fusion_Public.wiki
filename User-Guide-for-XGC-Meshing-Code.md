@@ -1,4 +1,4 @@
-LAST MODIFIED: Sep 22, 2017
+LAST MODIFIED: Oct 31, 2017
 
 Output format is located at end of the page.
 
@@ -8,8 +8,8 @@ This page will contain up-to-date User Guide for the **release** version of XGC 
 
 ## Related to <u>Inter-curve spacing</u>
 
-* `epsilon_norm_psiplan_pr` (default = -1, as of 20170618)
-    * To remove flux surfaces right next to flux surfaces emanated from (inner & outer if available) x-points are removed.
+* `epsilon_norm_psiplan_pr` (default = 0, as of 20170618)
+    * To remove flux surfaces right next to flux surfaces emanated from (inner & outer if available) x-points within this tolerance of normalized psi, `epsilon_norm_psiplan_pr`.
     * negative value (default) turns off this feature.
     * `double` type
     * Note that flux surface curves emanated from x-points should always exist in meshing. Therefore, neighbor surfaces are removed by this option to avoid very small elements.
