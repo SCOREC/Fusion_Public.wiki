@@ -54,7 +54,8 @@ if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
 ## Small feature
 
 ### `getFaceSize`
-    * Return a maximum value of dimensions in X (R) and Y (Z) for a rectangle embracing a given face
+
+   * Return a maximum value of dimensions in X (R) and Y (Z) for a rectangle embracing a given face
 
 # Output Format
 
