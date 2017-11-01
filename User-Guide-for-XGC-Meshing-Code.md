@@ -51,6 +51,11 @@ if ( fluxC_in_privateR_on == true && inter_curve_spacing_privateR_on == false )
     * Only `meter` unit (option 4) is supported. (Options can be added by requests)
     * `integer` type
 
+## Small feature
+
+### `getFaceSize`
+    * Return a maximum value of dimensions in X (R) and Y (Z) for a rectangle embracing a given face
+
 # Output Format
 
 * `.flx.aif`
