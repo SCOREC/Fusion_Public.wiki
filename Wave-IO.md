@@ -22,7 +22,12 @@ Requested by Kazem
 ### Input parameters
 
 * **waveio_on**
+    * Turn on (=1) or off (=0) this feature
+    * Default: Off (=0)
 * **waveio_psinorm**
+    * Normalized psi value
+    * Only works for >1. (requested condition)
+    * If a curve for the given normalized psi is segmented by a wall curve, code stops by assertion.
 * **waveio_outfile**
     * File name to include curve information in text format
     * Default: `<YOUR geqdsk file name>.wio`
