@@ -25,3 +25,4 @@ Requested by Kazem
 * **waveio_on**
 * **waveio_psinorm**
 * **waveio_rot_tor**
+* **waveio_outfile**
