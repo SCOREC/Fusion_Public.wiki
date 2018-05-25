@@ -23,11 +23,12 @@ Requested by Kazem
 
 * **waveio_on**
 * **waveio_psinorm**
-* **waveio_rot_tor**
 * **waveio_outfile**
     * File name to include curve information in text format
     * Default: `<YOUR geqdsk file name>.wio`
     * Detailed format: See below.
+
+* ~~**waveio_rot_tor**~~
 
 ### File format
 In `*.wio` file,
