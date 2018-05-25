@@ -13,4 +13,15 @@ Requested by Kazem
 
 ## Current implementation
 
+### Strategy
+* The psi value for given input will be added to a list of psi for flux curves.
+
+### Assumption (and items for generalization later)
+* A case when a curve for the given psi value is located in core region: curve info for the private region should be filtered.
+* A case when the given psi is separatrix: This is a wrong input because two legs should be always printed out.
+
 ### Input parameters
+
+* **waveio_on**
+* **waveio_psinorm**
+* **waveio_rot_tor**
