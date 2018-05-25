@@ -7,11 +7,6 @@ Requested by Kazem
 * an open curve in edge region
 * Agreed to provide the info in text format.
 
-## Concerns on general cases
-* What if a given open curve hits a wall and segmented?
-* How about 2 x-point cases???
-    * Two separatrices. Which curves are needed to be printed out
-
 ## Current implementation
 
 ### Strategy
@@ -21,6 +16,8 @@ Requested by Kazem
 * A case when a curve for the given psi value is located in core region: curve info for the private region should be filtered.
 * A case when the given psi is separatrix: This is a wrong input because two legs should be always printed out.
 * A case when the given psi curve hits a wall curve and is segmented.
+* How about 2 x-point cases???
+    * Two separatrices. Which curves are needed to be printed out
 
 ### Input parameters
 
