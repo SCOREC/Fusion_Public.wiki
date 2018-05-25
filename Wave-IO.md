@@ -30,4 +30,40 @@ Requested by Kazem
     * Detailed format: See below.
 
 ### File format
+In `*.wio` file,
 
+```
+<<N_legs>> <<N_flx>>
+
+<<X at vtx 1 of legs>> <<Y at vtx 1 of legs>>
+<<X at vtx 2 of legs>> <<Y at vtx 2 of legs>>
+<<X at vtx 3 of legs>> <<Y at vtx 3 of legs>>
+...
+<<X at vtx N_legs of legs>> <<Y at vtx N_legs of legs>>
+
+<<X at vtx 1 of flx>> <<Y at vtx 1 of flx>>
+<<X at vtx 2 of flx>> <<Y at vtx 2 of flx>>
+<<X at vtx 3 of flx>> <<Y at vtx 3 of flx>>
+...
+<<X at vtx N_flx of flx>> <<Y at vtx N_flx of flx>>
+```
+, where `N_legs` is the number of vertices for the two legs including the inner x-point and `N_flx` is the number of vertices for the given flux curve.
+
+### Matlab
+Simple matlab script can show the result.
+```
+fileID=fopen('g1140613017.00949.wio','r');
+npt=fscanf(fileID, '%d',2);
+legs = zeros(npt(1), 2);
+cv_wio = zeros(npt(2), 2);
+
+for iv=1:npt(1)
+    legs(iv,:)=fscanf(fileID,'%lf',2);
+end
+
+for iv=1:npt(2)
+    cv_wio(iv,:)=fscanf(fileID,'%lf',2);
+end
+
+plot(legs(:,1),legs(:,2),cv_wio(:,1),cv_wio(:,2));
+```
