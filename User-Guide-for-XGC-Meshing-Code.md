@@ -1,10 +1,198 @@
-LAST MODIFIED: Oct 31, 2017
+__LAST MODIFIED: Jun 08, 2018__
 
-Output format is located at end of the page.
+# 0. Principal Features
 
-This page will contain up-to-date User Guide for the **release** version of XGC meshing code.
+* Triangular 2D mesh of a poloidal plane with field-following vertices for user-defined region of Tokamak
+* Flux surface curves with one element deep element (i.e. one element between two adjacent flux curves)
+* Unstructured meshes for undefined part of scrape-off-layer regions
+* Supporting 0-, 1-, and 2- x-points geometry
 
-# Input parameters
+# 1. Input parameters
+
+## 1.1. Setting for magnetic field
+
+* **eqdskFile** _(required)_
+    * A file name that contains magnetic field information.
+    * `gxxxxx.xxxxx` (geqdsk file) is preferred. 
+    * `.eqd` that doesn't have a wall info is supported.
+
+* **reverse_psi** _(optional, default= 0)_
+    * The meshing code presumes the given magnetic flux (psi) from **eqdskFile** is minimum at the magnetic axis and is monotonically increasing on outboard midplane. 
+    * If the flux at the magnetic axis is minimum, set to '0'. Otherwise, set to '1'.
+
+## 1.2. SimModSuite
+
+* **SimLic** _(required)_
+    * Path to the Simmetrix's license file is required.
+
+## 1.2. Tuning for Better Meshing (For users who want to improve the quick results by better meshing)
+
+!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/908/meshing_direction.png!
+
+__*RADIAL MESHING*__
+
+* *radial_uniform_meshing_unit* (optional, default=1)
+** To select a unit of uniformity in radial meshing
+** Performed along the outboard midplane for inside of separatrix (i.e. closed flux surface curves) and along the wall boundary for outside of separatrix 
+** *radial_uniform_meshing_unit*=1 (default): by constant delta psi
+** *radial_uniform_meshing_unit*=2 : by constant delta sqrt(psi)
+** *radial_uniform_meshing_unit*=3 : by multiples of local ion gyroradius size. +Detailed settings for ion temperature (Ti) profile are required as XGC1 input options below.+
+*** *eq_tempi_shape*: (from XGC1 input) *= -1*: reading a file in XGC1 eqd format (".prf" extension), *= 0*: constant , *=1*: Tanh, *=2*: linear, *=3*: exponential, *=4*: modified Tanh, *=5*: modified exponential. For more details, see the function, "eq_ftn", in XGC1.
+*** *eq_tempi_x1, eq_tempi_x2, eq_tempi_x3, eq_tempi_v1, eq_tempi_v2, eq_tempi_v3*: (from XGC1 input) parameters corresponding to the selected eq_tempi_shape profile.
+*** *eq_tempi_file*: (from XGC1 input): A file name for ion temperature profile in XGC1 eqd format (".prf" extension). Only effective when *eq_tempi_shape = -1*. 
+** *radial_uniform_meshing_unit*=4 : by constant real distance (unit: meter)
+** *radial_uniform_meshing_unit*=-1 : by normalized psi unit in a text file, *inter_curve_spacing_file*, given by user.
+*** The user file name should be denoted with *inter_curve_spacing_file* in the input file of XGC meshing code.
+*** -Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.- (As of Rev. 353, SOL region is supported.)
+*** Note that 1 corresponds to innermost separatrix.
+*** The file format should follow following format
+> > > 1. The number of following radial position data
+> > > 2. Radial node positions in normalized psi unit (i.e. range from 0 to 1)
+> > > For example,
+```
+5
+0.1
+0.3
+0.5
+0.7
+0.9
+```
+
+* *inter_curve_spacing* (optional, unit: *radial_uniform_meshing_unit*, default=0.1)
+** interval size in *radial_uniform_meshing_unit* between adjacent flux surface curves at outboard midplane
+** For psi-related units (i.e. *radial_uniform_meshing_unit*=1 and =2), *inter_curve_spacing* interprets an input value as normalized by (psi at separatrix) - (psi at axis).
+*** e.g., *inter_curve_spacing* = 0.1 will put radial nodes along outboard midplane with 0.1* (psi at separatrix - psi at axis) interval. In other words, approximately 10 radial nodes will place.
+** For the gyroradius unit (i.e. *radial_uniform_meshing_unit*=3), *inter_curve_spacing* is a multiplication factor to local gyroradius size.
+** For the absolute value unit (i.e. *radial_uniform_meshing_unit*=4), *inter_curve_spacing* is interval size in the real distance (i.e. meter). 
+** Note that +change of *inter_curve_spacing* generally _requires_ change of *inter_curve_spacing_min* and *inter_curve_spacing_max*.+ For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
+*** For example, *adv_log=1* shows as below:
+```
+$$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from previous point is = 0.02
+        |-- tried distance= 0.0198571 w/ inter_curve_spacing_min =0.02 and inter_curve_spacing_max =0.05
+```
+This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of *inter_curve_spacing*, but the value was limited by *inter_curve_spacing_min*=0.02 meter.
+
+* *inter_curve_spacing_min* & *inter_curve_spacing_max* (optional, unit: meter)
+** *inter_curve_spacing_min* (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
+** *inter_curve_spacing_max* (default=100.0): Maximum value of radial mesh size along the outboard midplane for close magnetic flux surface curves
+** i.e. *inter_curve_spacing_min <*  +radial mesh size+ (by *inter_curve_spacing* with *radial_uniform_meshing_unit*) *< inter_curve_spacing_max*
+** For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
+
+* *inter_curve_spacing_axis_forcing* (optional, unit: meter) - As of rev. 321
+** To force to set distance between axis and its adjacent radial node (i.e. the 1st next point from axis) on outboard midplane
+** Conditions for distance around axis are as below.
+** If *inter_curve_spacing_axis_forcing* > 0, (radial position of the 2nd next point from axis) > (radial position of the 1st next point from axis) + *inter_curve_spacing_min*
+** Otherwise, (radial position of the 1st next point from axis) > *inter_curve_spacing_min*
+
+* *drop_open_psi* (required, unit: psi) & *drop_open_psi_hfs* (optional, unit: psi)
+** Flux surface curves with larger psi than (*drop_open_psi*)+(psi at innermost separatrix) are not generated.
+** Designed for scrape-off-layer regions where the physical distance between adjacent flux surface curves is usually very small
+** To adjust distance outside of separatrix, 
+*** for *radial_uniform_meshing_unit*=3, use *inter_curve_spacing_sol* in psi unit. [As of rev. 240]
+!{width:40%}http://redmine.scorec.rpi.edu/attachments/download/911/drop_open_psi.png!
+** *drop_open_psi_hfs* has a default value same with the given *drop_open_psi*
+*** This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
+
+* *last_closed_psi* (required, unit: psi)
+** Maximum magnetic flux by which flux surface curves are generated
+** +Only effective with no x-point magnetic geometry+
+
+* *random_start* (optional, default=true)
+** true (default): starting points of curve generation for closed flux surfaces are randomly shifted along the corresponding flux curves from outboard midplane.
+** false: starting points of curve generation for closed flux surfaces are aligned in the outboard midplane. (i.e. a mesh seam will appear in the outboard midplane with this setting)
+!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/907/random_start.png!
+
+----
+
+__*POLOIDAL MESHING*__
+
+* *intra_curve_spacing* (required, unit: meter)
+** Distance between vertex on a flux surface curve 
+** The below figure shows the distance *intra_curve_spacing* represents.
+!http://redmine.scorec.rpi.edu/attachments/download/894/intra_curve_spacing.png!
+
+* *intra_curve_spacing_option* (optional, default=0) [As of rev. 373]
+** intra_curve_spacing can be set by a user-defined file. *intra_curve_spacing_option=-1* in the input file turns on this feature. The file name should be given by *intra_curve_spacing_file*. It doesn't have to have all radial meshing points in conjunction with *inter_curve_spacing_file*. *intra_curve_spacing_file* uses linear interpolation from given 1D data. x-axis data (i.e. radial direction) should be written in increasing order. The region out of minimum and maximum domain leads to constant value at the nearest minimum or maximum point. 
+For example,
+*** In input for XGC meshing code,
+```
+intra_curve_spacing_option -1
+intra_curve_spacing_file intra_space.txt
+```
+*** In "intra_space.txt" file,
+```
+5
+0.1 0.007
+0.7 0.005
+0.9 0.003
+1.2 0.002
+```
+
+__*MESH QUALITY*__
+
+* *inter_curve_spacing_sol* (optional, only *radial_uniform_meshing_unit*=4, i.e. unit=meter, is supported now. ) - available from rev. 237
+** When different size of inter curve spacing for SOL regime is required.
+
+* *intra_curve_spacing_xpt_factor* and *intra_curve_spacing_xpt_range* (optional) - available from rev. 237
+** When intra_curve_spacing for elements near X-point should be changed
+** Hyper-tangent function, which is a function of distance from x-point, is utilized for the multiplication factor of intra_curve_spacing.
+** *intra_curve_spacing_xpt_factor* : maximum multiplication factor
+** *intra_curve_spacing_xpt_range* : (approx.) decay length of the multiplication factor
+
+* *maxAspectRatioXpt* (optional, unit: intra_curve_spacing, default= 2.0)
+** Maximum aspect ratio, defined as length ratio of a longer side to base, for good triangles; The base of a triangle is determined by two nodes on one same flux surface curve (See the below figure).
+!{width:25%}http://redmine.scorec.rpi.edu/attachments/download/899/Aspect_ratio_triangle.png!
+** If the ratio of a triangle exceeds *maxAspectRatioXpt*, it is identified as a bad element.
+** The bad elements are specially treated to be improved by Simmetrix package.
+** The bad elements are printed out in the paraview format, badElements.vtk.
+
+* *meshSizeXpt* (optional, unit: *intra_curve_spacing*, default= 1.0)
+** As *meshSizeXpt* decreases, mesh sizes near X-points get smaller, and _vice versa_.
+
+* *refineXpt_level* (optional, default=1)  - available from rev. 237
+** Additional layer from x-point becomes a subject of mesh refinement. 
+** Currently, refineXpt_level=2 is supported.
+
+* *meshSizeWall* (required, unit: *intra_curve_spacing*)
+** As *meshSizeWall* decreases, mesh sizes near reactor wall get smaller, and _vice versa_.
+
+* *meshSizeGrad* (optional, no unit, default= 0.3)
+** As *meshSizeGrad* decreases, the change of mesh sizes from the outermost one-element-deep meshes to wall meshes gets smoother.
+
+### 3.3. Miscellaneous
+
+* *adv_log=1* for input parameter is strongly recommended to obtain more information about tuning parameters during program runtime.
+* *nodeFile* (optional, default = "[EQDSK FILENAME].node")
+** File name of node output for XGC
+** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default file name with the extension ".node".
+
+* *elmFile* (optional, default = "[EQDSK FILENAME].ele")
+** File name of element output for XGC
+** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".ele".
+
+* *addinfoFile* (optional, default = "[EQDSK FILENAME].aif")
+** File name of wall curve node output
+** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".aif".
+
+* *addinfoflxFile* (optional, default = "[EQDSK FILENAME].flx.aif")
+** File name of flux surface information 
+** Nodes on each flux surface curve and Elements between two adjacent flux surface curves are written from core to edge
+** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".flx.aif".
+
+* *adv_log* (optional, default = 0)
+** Runtime screen message controller
+** =0: shows minimum messages
+** =1: shows radial meshing information (Recommended to use for fine tuning)
+** >1: for developer use
+
+* *output_up_down_flip* (optional, default = 0 or false)
+** A special case where equilibrium file has up-down flipped magnetic geometry, but need the result of unflipped geometry.
+** At the moment, even for the case where innermost x-point is located higher than x-point, all the meshing procedures in the code are performed in the same way for the lower innermost x-point case. This option affects only final process of printing out data to file in the code by coordinate transformation.
+
+* *small_feature* (optional, default = 0, unit: meter)
+** The layered flux curves below the given length is not generated.
+**  You can measure the distance of unnecessary curves through paraview (ruler) or other graphic tools with the .vtk output file (e.g. [EQDSK FILENAME]_meshImproved.vtk) and directly reflect the value to small_feature.
+
 
 ## Related to <u>Inter-curve spacing</u>
 
@@ -116,7 +304,7 @@ This can be read as
 ---
 # User guide for the old code
 
-## -1. Recently updated
+## 0. Recently updated
 
 * May 17, 2016
 ** intra-spacing now can be changed locally along the magnetic flux curve as a function of gradient psi - As gradient psi decreases, intra-spacing increases in a curve, and vice versa. This function is supported by below input parameters.
@@ -197,12 +385,6 @@ inter_curve_spacing_file radial_node.txt
 
 * Rev. 240 (Sep. 10, 2015)
 ** To add a function to adjust distance between flux curves using *inter_curve_spacing_sol* for *radial_uniform_meshing_unit=3*, gyroradius
-
-## 0. Principal Features
-
-* Flux surface following structured meshes for most of regions (including core, edge, and most scrape-off-layer regions) 
-* Unstructured meshes for part of scrape-off-layer regions
-* Supporting arbitrary number of x-points (including a no x-point case)
 
 ## 1. Getting Started
 
@@ -587,189 +769,6 @@ The order of file list below is based on processing flows of meshing.
 For more details about topological operations used in this code, refer to the link below:
 http://redmine.scorec.rpi.edu/projects/epsi/wiki/Reconstruction_of_XGC1_meshing_program#2-Construct-the-geometric-model-by-topological-bisections
 
-
-## 3. How to Set Input Values
-
-### 3.1. Principal Input Parameters (For users who want quick results)
-
-* *eqdskFile* (required)
-** Magnetic flux data in EFIT format or eqdsk format
-** Files with ".eqd" extension will be recognized as eqdsk files. Otherwise, the files are considered to have EFIT format.
-
-* *reverse_psi* (optional, default= 0)
-** The meshing code presumes magnetic flux (psi) is minimum at the magnetic axis. If the flux at the magnetic axis is minimum, set to '0'. Otherwise, set to '1'.
-
-* *SimLic* (required)
-** Path for the Simmetrix's license file is required.
-
-### 3.2. Tuning for Better Meshing (For users who want to improve the quick results by better meshing)
-
-* *adv_log=1* for input parameter is strongly recommended to obtain more information about tuning parameters during program runtime.
-
-!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/908/meshing_direction.png!
-
-__*RADIAL MESHING*__
-
-* *radial_uniform_meshing_unit* (optional, default=1)
-** To select a unit of uniformity in radial meshing
-** Performed along the outboard midplane for inside of separatrix (i.e. closed flux surface curves) and along the wall boundary for outside of separatrix 
-** *radial_uniform_meshing_unit*=1 (default): by constant delta psi
-** *radial_uniform_meshing_unit*=2 : by constant delta sqrt(psi)
-** *radial_uniform_meshing_unit*=3 : by multiples of local ion gyroradius size. +Detailed settings for ion temperature (Ti) profile are required as XGC1 input options below.+
-*** *eq_tempi_shape*: (from XGC1 input) *= -1*: reading a file in XGC1 eqd format (".prf" extension), *= 0*: constant , *=1*: Tanh, *=2*: linear, *=3*: exponential, *=4*: modified Tanh, *=5*: modified exponential. For more details, see the function, "eq_ftn", in XGC1.
-*** *eq_tempi_x1, eq_tempi_x2, eq_tempi_x3, eq_tempi_v1, eq_tempi_v2, eq_tempi_v3*: (from XGC1 input) parameters corresponding to the selected eq_tempi_shape profile.
-*** *eq_tempi_file*: (from XGC1 input): A file name for ion temperature profile in XGC1 eqd format (".prf" extension). Only effective when *eq_tempi_shape = -1*. 
-** *radial_uniform_meshing_unit*=4 : by constant real distance (unit: meter)
-** *radial_uniform_meshing_unit*=-1 : by normalized psi unit in a text file, *inter_curve_spacing_file*, given by user.
-*** The user file name should be denoted with *inter_curve_spacing_file* in the input file of XGC meshing code.
-*** -Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.- (As of Rev. 353, SOL region is supported.)
-*** Note that 1 corresponds to innermost separatrix.
-*** The file format should follow following format
-> > > 1. The number of following radial position data
-> > > 2. Radial node positions in normalized psi unit (i.e. range from 0 to 1)
-> > > For example,
-```
-5
-0.1
-0.3
-0.5
-0.7
-0.9
-```
-
-* *inter_curve_spacing* (optional, unit: *radial_uniform_meshing_unit*, default=0.1)
-** interval size in *radial_uniform_meshing_unit* between adjacent flux surface curves at outboard midplane
-** For psi-related units (i.e. *radial_uniform_meshing_unit*=1 and =2), *inter_curve_spacing* interprets an input value as normalized by (psi at separatrix) - (psi at axis).
-*** e.g., *inter_curve_spacing* = 0.1 will put radial nodes along outboard midplane with 0.1* (psi at separatrix - psi at axis) interval. In other words, approximately 10 radial nodes will place.
-** For the gyroradius unit (i.e. *radial_uniform_meshing_unit*=3), *inter_curve_spacing* is a multiplication factor to local gyroradius size.
-** For the absolute value unit (i.e. *radial_uniform_meshing_unit*=4), *inter_curve_spacing* is interval size in the real distance (i.e. meter). 
-** Note that +change of *inter_curve_spacing* generally _requires_ change of *inter_curve_spacing_min* and *inter_curve_spacing_max*.+ For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
-*** For example, *adv_log=1* shows as below:
-```
-$$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from previous point is = 0.02
-        |-- tried distance= 0.0198571 w/ inter_curve_spacing_min =0.02 and inter_curve_spacing_max =0.05
-```
-This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of *inter_curve_spacing*, but the value was limited by *inter_curve_spacing_min*=0.02 meter.
-
-* *inter_curve_spacing_min* & *inter_curve_spacing_max* (optional, unit: meter)
-** *inter_curve_spacing_min* (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
-** *inter_curve_spacing_max* (default=100.0): Maximum value of radial mesh size along the outboard midplane for close magnetic flux surface curves
-** i.e. *inter_curve_spacing_min <*  +radial mesh size+ (by *inter_curve_spacing* with *radial_uniform_meshing_unit*) *< inter_curve_spacing_max*
-** For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
-
-* *inter_curve_spacing_axis_forcing* (optional, unit: meter) - As of rev. 321
-** To force to set distance between axis and its adjacent radial node (i.e. the 1st next point from axis) on outboard midplane
-** Conditions for distance around axis are as below.
-** If *inter_curve_spacing_axis_forcing* > 0, (radial position of the 2nd next point from axis) > (radial position of the 1st next point from axis) + *inter_curve_spacing_min*
-** Otherwise, (radial position of the 1st next point from axis) > *inter_curve_spacing_min*
-
-* *drop_open_psi* (required, unit: psi) & *drop_open_psi_hfs* (optional, unit: psi)
-** Flux surface curves with larger psi than (*drop_open_psi*)+(psi at innermost separatrix) are not generated.
-** Designed for scrape-off-layer regions where the physical distance between adjacent flux surface curves is usually very small
-** To adjust distance outside of separatrix, 
-*** for *radial_uniform_meshing_unit*=3, use *inter_curve_spacing_sol* in psi unit. [As of rev. 240]
-!{width:40%}http://redmine.scorec.rpi.edu/attachments/download/911/drop_open_psi.png!
-** *drop_open_psi_hfs* has a default value same with the given *drop_open_psi*
-*** This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
-
-* *last_closed_psi* (required, unit: psi)
-** Maximum magnetic flux by which flux surface curves are generated
-** +Only effective with no x-point magnetic geometry+
-
-* *random_start* (optional, default=true)
-** true (default): starting points of curve generation for closed flux surfaces are randomly shifted along the corresponding flux curves from outboard midplane.
-** false: starting points of curve generation for closed flux surfaces are aligned in the outboard midplane. (i.e. a mesh seam will appear in the outboard midplane with this setting)
-!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/907/random_start.png!
-
-----
-
-__*POLOIDAL MESHING*__
-
-* *intra_curve_spacing* (required, unit: meter)
-** Distance between vertex on a flux surface curve 
-** The below figure shows the distance *intra_curve_spacing* represents.
-!http://redmine.scorec.rpi.edu/attachments/download/894/intra_curve_spacing.png!
-
-* *intra_curve_spacing_option* (optional, default=0) [As of rev. 373]
-** intra_curve_spacing can be set by a user-defined file. *intra_curve_spacing_option=-1* in the input file turns on this feature. The file name should be given by *intra_curve_spacing_file*. It doesn't have to have all radial meshing points in conjunction with *inter_curve_spacing_file*. *intra_curve_spacing_file* uses linear interpolation from given 1D data. x-axis data (i.e. radial direction) should be written in increasing order. The region out of minimum and maximum domain leads to constant value at the nearest minimum or maximum point. 
-For example,
-*** In input for XGC meshing code,
-```
-intra_curve_spacing_option -1
-intra_curve_spacing_file intra_space.txt
-```
-*** In "intra_space.txt" file,
-```
-5
-0.1 0.007
-0.7 0.005
-0.9 0.003
-1.2 0.002
-```
-
-__*MESH QUALITY*__
-
-* *inter_curve_spacing_sol* (optional, only *radial_uniform_meshing_unit*=4, i.e. unit=meter, is supported now. ) - available from rev. 237
-** When different size of inter curve spacing for SOL regime is required.
-
-* *intra_curve_spacing_xpt_factor* and *intra_curve_spacing_xpt_range* (optional) - available from rev. 237
-** When intra_curve_spacing for elements near X-point should be changed
-** Hyper-tangent function, which is a function of distance from x-point, is utilized for the multiplication factor of intra_curve_spacing.
-** *intra_curve_spacing_xpt_factor* : maximum multiplication factor
-** *intra_curve_spacing_xpt_range* : (approx.) decay length of the multiplication factor
-
-* *maxAspectRatioXpt* (optional, unit: intra_curve_spacing, default= 2.0)
-** Maximum aspect ratio, defined as length ratio of a longer side to base, for good triangles; The base of a triangle is determined by two nodes on one same flux surface curve (See the below figure).
-!{width:25%}http://redmine.scorec.rpi.edu/attachments/download/899/Aspect_ratio_triangle.png!
-** If the ratio of a triangle exceeds *maxAspectRatioXpt*, it is identified as a bad element.
-** The bad elements are specially treated to be improved by Simmetrix package.
-** The bad elements are printed out in the paraview format, badElements.vtk.
-
-* *meshSizeXpt* (optional, unit: *intra_curve_spacing*, default= 1.0)
-** As *meshSizeXpt* decreases, mesh sizes near X-points get smaller, and _vice versa_.
-
-* *refineXpt_level* (optional, default=1)  - available from rev. 237
-** Additional layer from x-point becomes a subject of mesh refinement. 
-** Currently, refineXpt_level=2 is supported.
-
-* *meshSizeWall* (required, unit: *intra_curve_spacing*)
-** As *meshSizeWall* decreases, mesh sizes near reactor wall get smaller, and _vice versa_.
-
-* *meshSizeGrad* (optional, no unit, default= 0.3)
-** As *meshSizeGrad* decreases, the change of mesh sizes from the outermost one-element-deep meshes to wall meshes gets smoother.
-
-### 3.3. Miscellaneous
-
-* *nodeFile* (optional, default = "[EQDSK FILENAME].node")
-** File name of node output for XGC
-** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default file name with the extension ".node".
-
-* *elmFile* (optional, default = "[EQDSK FILENAME].ele")
-** File name of element output for XGC
-** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".ele".
-
-* *addinfoFile* (optional, default = "[EQDSK FILENAME].aif")
-** File name of wall curve node output
-** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".aif".
-
-* *addinfoflxFile* (optional, default = "[EQDSK FILENAME].flx.aif")
-** File name of flux surface information 
-** Nodes on each flux surface curve and Elements between two adjacent flux surface curves are written from core to edge
-** If not defined, [EQDSK FILENAME] defined by the input parameter, "eqdsk", is used as a default name with the extension ".flx.aif".
-
-* *adv_log* (optional, default = 0)
-** Runtime screen message controller
-** =0: shows minimum messages
-** =1: shows radial meshing information (Recommended to use for fine tuning)
-** >1: for developer use
-
-* *output_up_down_flip* (optional, default = 0 or false)
-** A special case where equilibrium file has up-down flipped magnetic geometry, but need the result of unflipped geometry.
-** At the moment, even for the case where innermost x-point is located higher than x-point, all the meshing procedures in the code are performed in the same way for the lower innermost x-point case. This option affects only final process of printing out data to file in the code by coordinate transformation.
-
-* *small_feature* (optional, default = 0, unit: meter)
-** The layered flux curves below the given length is not generated.
-**  You can measure the distance of unnecessary curves through paraview (ruler) or other graphic tools with the .vtk output file (e.g. [EQDSK FILENAME]_meshImproved.vtk) and directly reflect the value to small_feature.
 
 ## 4. Examples
 
