@@ -105,27 +105,31 @@ This implies that the distance 0.0198571 meter was tried for radial meshing acco
 
 __*POLOIDAL MESHING*__
 
-* *intra_curve_spacing* (required, unit: meter)
-** Distance between vertex on a flux surface curve 
-** The below figure shows the distance *intra_curve_spacing* represents.
-!http://redmine.scorec.rpi.edu/attachments/download/894/intra_curve_spacing.png!
+* **intra_curve_spacing** _(required, unit: meter)_
+    * Distance between vertex on a flux surface curve 
+    * The below figure shows the distance **intra_curve_spacing** represents.
+     <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/intra_curve_spacing.png" width="40%">
 
-* *intra_curve_spacing_option* (optional, default=0) [As of rev. 373]
-** intra_curve_spacing can be set by a user-defined file. *intra_curve_spacing_option=-1* in the input file turns on this feature. The file name should be given by *intra_curve_spacing_file*. It doesn't have to have all radial meshing points in conjunction with *inter_curve_spacing_file*. *intra_curve_spacing_file* uses linear interpolation from given 1D data. x-axis data (i.e. radial direction) should be written in increasing order. The region out of minimum and maximum domain leads to constant value at the nearest minimum or maximum point. 
+
+* **intra_curve_spacing_option** _(optional, default=0)_ 
+    * intra-curve spacing can be set by a user-defined file. **intra_curve_spacing_option=-1** in the input file turns on this feature. The file name should be given by **intra_curve_spacing_file**. It doesn't have to have all radial meshing points in conjunction with **inter_curve_spacing_file**. **intra_curve_spacing_file** uses linear interpolation from given 1D data. x-axis data (i.e. radial direction) should be written in increasing order. The region out of minimum and maximum domain leads to constant value at the nearest minimum or maximum point. 
 For example,
-*** In input for XGC meshing code,
-```
-intra_curve_spacing_option -1
-intra_curve_spacing_file intra_space.txt
-```
-*** In "intra_space.txt" file,
-```
-5
-0.1 0.007
-0.7 0.005
-0.9 0.003
-1.2 0.002
-```
+        * In input for XGC meshing code,
+        ```
+        intra_curve_spacing_option -1
+        intra_curve_spacing_file intra_space.txt
+        ```
+        * In "intra_space.txt" file,
+        ```
+        5
+        0.1 0.007
+        0.7 0.005
+        0.9 0.003
+        1.2 0.002
+        ```
+
+* **num_phi_planes** _(optional, no unit, default value=128)_
+    * The number of poloidal planes that affects a policy to choose field-following vertices
 
 __*MESH QUALITY*__
 
@@ -895,5 +899,4 @@ Currently Loaded Modulefiles:
 ** step_radians should be less than 2*pi/num_phi_planes
 [WE MIGHT NOT NEED THIS PARAMETER SINCE CODE ADJUST ACCURACY AUTOMATICALLY.]
 
-* *num_phi_planes* (optional, no unit, default value=128)
-** THIS VALUE IS ALSO RELATED TO RK4 STEP SIZE AS step_radians, and WE MIGHT NOT NEED THIS AS WELL
+
