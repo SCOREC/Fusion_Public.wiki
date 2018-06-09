@@ -34,7 +34,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
 * **SimLic** _(required)_
     * Path to the Simmetrix's license file is required.
 
-## 1.2. Tuning for Better Meshing (For users who want to improve the quick results by better meshing)
+## 1.3. Inter-/Intra- curve spacing
 
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="60%">
 
