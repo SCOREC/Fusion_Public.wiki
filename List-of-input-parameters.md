@@ -30,7 +30,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `parallel_cutoff`
 * `search_newton_update_factor`
 ---
-<u>**RADIAL INTER-CURVE SPACING**</u>
+<u>**RADIAL INTER-CURVE SPACING (for general)**</u>
 * `radial_uniform_meshing_unit`
     * for `radial_uniform_meshing_unit` = -1
         * `inter_curve_spacing_file`
@@ -55,13 +55,13 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `random_start`
 
 ---
-_RADIAL INTER-CURVE SPACING for Private Region_
+<u>**RADIAL INTER-CURVE SPACING for Private Region**</u>
 * `fluxC_in_privateR_on`
 * ~`inter_curve_spacing_privateR_unit`~ _(NOT SUPPORTED)_
 * ~`inter_curve_spacing_privateR`~ _(NOT SUPPORTED)_
 * ~`inter_curve_spacing_privateR_on`~ _(NOT SUPPORTED)_
 ---
-_POLOIDAL INTRA-CURVE SPACING_
+<u>**POLOIDAL INTRA-CURVE SPACING**</u>
 * `intra_curve_spacing_option`
     * for `intra_curve_spacing_option` < 0
         * `intra_curve_spacing_file` : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
