@@ -42,7 +42,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
 
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
 
-__*RADIAL MESHING*__
+__RADIAL MESHING__
 
 * <u>**radial_uniform_meshing_unit**</u> _(optional, default=1)_
     * To select a unit of uniformity in radial meshing
@@ -62,14 +62,14 @@ __*RADIAL MESHING*__
             1. The number of following radial position data
             2. Radial node positions in normalized psi unit (i.e. range from 0 to 1)
         * For example,
-```
-5
-0.1
-0.3
-0.5
-0.7
-0.9
-```
+        ```
+        5
+        0.1
+        0.3
+        0.5
+        0.7
+        0.9
+        ```
 * **inter_curve_spacing** _(optional, unit: **radial_uniform_meshing_unit**, default=0.1)_
     * interval size in **radial_uniform_meshing_unit** between adjacent flux surface curves at outboard midplane
     * ignored if an external file for inter-curve spacing is given(i.e. **radial_uniform_meshing_unit**=-1)
@@ -94,30 +94,31 @@ This implies that the distance 0.0198571 meter was tried for radial meshing acco
 * **inter_curve_spacing_axis_forcing** _(optional, unit: meter)_ 
     * To force to set distance between axis and its adjacent radial node (i.e. the 1st next point from axis) on outboard midplane
     * Conditions for distance around axis are as below.
-** If *inter_curve_spacing_axis_forcing* > 0, (radial position of the 2nd next point from axis) > (radial position of the 1st next point from axis) + *inter_curve_spacing_min*
-** Otherwise, (radial position of the 1st next point from axis) > *inter_curve_spacing_min*
+    * If **inter_curve_spacing_axis_forcing** > 0, (radial position of the 2nd next point from axis) > (radial position of the 1st next point from axis) + **inter_curve_spacing_min**
+    * Otherwise, (radial position of the 1st next point from axis) > **inter_curve_spacing_min**
 
-* *drop_open_psi* (required, unit: psi) & *drop_open_psi_hfs* (optional, unit: psi)
-** Flux surface curves with larger psi than (*drop_open_psi*)+(psi at innermost separatrix) are not generated.
-** Designed for scrape-off-layer regions where the physical distance between adjacent flux surface curves is usually very small
-** To adjust distance outside of separatrix, 
-*** for *radial_uniform_meshing_unit*=3, use *inter_curve_spacing_sol* in psi unit. [As of rev. 240]
-!{width:40%}http://redmine.scorec.rpi.edu/attachments/download/911/drop_open_psi.png!
-** *drop_open_psi_hfs* has a default value same with the given *drop_open_psi*
-*** This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
+* **drop_open_psi** _(required, unit: psi)_ & **drop_open_psi_hfs** _(optional, unit: psi)_
+    * Flux surface curves with larger psi than (**drop_open_psi**)+(psi at innermost separatrix) are not generated.
+    * Designed for scrape-off-layer regions where the physical distance between adjacent flux surface curves is usually very small
+    * To adjust distance outside of separatrix, 
+        * for **radial_uniform_meshing_unit**=3, use **inter_curve_spacing_sol** in psi unit.
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="80%">
+    * **drop_open_psi_hfs** has a default value same with the given **drop_open_psi**
+        * This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
 
-* *last_closed_psi* (required, unit: psi)
-** Maximum magnetic flux by which flux surface curves are generated
-** +Only effective with no x-point magnetic geometry+
+* **last_closed_psi** _(required, unit: psi)_
+    * Maximum magnetic flux by which flux surface curves are generated
+    * Only effective with no x-point magnetic geometry
 
-* *random_start* (optional, default=true)
-** true (default): starting points of curve generation for closed flux surfaces are randomly shifted along the corresponding flux curves from outboard midplane.
-** false: starting points of curve generation for closed flux surfaces are aligned in the outboard midplane. (i.e. a mesh seam will appear in the outboard midplane with this setting)
-!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/907/random_start.png!
+* **random_start** _(optional, default=true)_
+    * true (default): starting points of curve generation for closed flux surfaces are randomly shifted along the corresponding flux curves from outboard midplane.
+    * false: starting points of curve generation for closed flux surfaces are aligned in the outboard midplane. (i.e. a mesh seam will appear in the outboard midplane with this setting)
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/random_start.png" width="80%">
+
 
 ----
 
-__*POLOIDAL MESHING*__
+__POLOIDAL MESHING__
 
 * **intra_curve_spacing** _(required, unit: meter)_
     * Distance between vertex on a flux surface curve 
