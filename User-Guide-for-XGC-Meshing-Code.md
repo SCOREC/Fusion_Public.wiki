@@ -36,7 +36,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
 
 ## 1.3. Inter-/Intra- curve spacing
 
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
 
 __*RADIAL MESHING*__
 
