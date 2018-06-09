@@ -27,28 +27,28 @@ __LAST MODIFIED: Jun 08, 2018__
 
 ## 1.2. Tuning for Better Meshing (For users who want to improve the quick results by better meshing)
 
-!{width:50%}http://redmine.scorec.rpi.edu/attachments/download/908/meshing_direction.png!
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="60%">
 
 __*RADIAL MESHING*__
 
-* *radial_uniform_meshing_unit* (optional, default=1)
-** To select a unit of uniformity in radial meshing
-** Performed along the outboard midplane for inside of separatrix (i.e. closed flux surface curves) and along the wall boundary for outside of separatrix 
-** *radial_uniform_meshing_unit*=1 (default): by constant delta psi
-** *radial_uniform_meshing_unit*=2 : by constant delta sqrt(psi)
-** *radial_uniform_meshing_unit*=3 : by multiples of local ion gyroradius size. +Detailed settings for ion temperature (Ti) profile are required as XGC1 input options below.+
-*** *eq_tempi_shape*: (from XGC1 input) *= -1*: reading a file in XGC1 eqd format (".prf" extension), *= 0*: constant , *=1*: Tanh, *=2*: linear, *=3*: exponential, *=4*: modified Tanh, *=5*: modified exponential. For more details, see the function, "eq_ftn", in XGC1.
-*** *eq_tempi_x1, eq_tempi_x2, eq_tempi_x3, eq_tempi_v1, eq_tempi_v2, eq_tempi_v3*: (from XGC1 input) parameters corresponding to the selected eq_tempi_shape profile.
-*** *eq_tempi_file*: (from XGC1 input): A file name for ion temperature profile in XGC1 eqd format (".prf" extension). Only effective when *eq_tempi_shape = -1*. 
-** *radial_uniform_meshing_unit*=4 : by constant real distance (unit: meter)
-** *radial_uniform_meshing_unit*=-1 : by normalized psi unit in a text file, *inter_curve_spacing_file*, given by user.
-*** The user file name should be denoted with *inter_curve_spacing_file* in the input file of XGC meshing code.
-*** -Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.- (As of Rev. 353, SOL region is supported.)
-*** Note that 1 corresponds to innermost separatrix.
-*** The file format should follow following format
-> > > 1. The number of following radial position data
-> > > 2. Radial node positions in normalized psi unit (i.e. range from 0 to 1)
-> > > For example,
+* **radial_uniform_meshing_unit** _(optional, default=1)_
+    * To select a unit of uniformity in radial meshing
+    * Performed along the outboard midplane for inside of separatrix (i.e. closed flux surface curves) and along the wall boundary for outside of separatrix 
+    * *radial_uniform_meshing_unit*=1 (default): by constant delta psi
+    * *radial_uniform_meshing_unit*=2 : by constant delta sqrt(psi)
+    * *radial_uniform_meshing_unit*=3 : by multiples of local ion gyroradius size. +Detailed settings for ion temperature (Ti) profile are required as XGC1 input options below.+
+        * *eq_tempi_shape*: (from XGC1 input) *= -1*: reading a file in XGC1 eqd format (".prf" extension), *= 0*: constant , *=1*: Tanh, *=2*: linear, *=3*: exponential, *=4*: modified Tanh, *=5*: modified exponential. For more details, see the function, "eq_ftn", in XGC1.
+        * *eq_tempi_x1, eq_tempi_x2, eq_tempi_x3, eq_tempi_v1, eq_tempi_v2, eq_tempi_v3*: (from XGC1 input) parameters corresponding to the selected eq_tempi_shape profile.
+        * *eq_tempi_file*: (from XGC1 input): A file name for ion temperature profile in XGC1 eqd format (".prf" extension). Only effective when *eq_tempi_shape = -1*. 
+    * *radial_uniform_meshing_unit*=4 : by constant real distance (unit: meter)
+    * *radial_uniform_meshing_unit*=-1 : by normalized psi unit in a text file, *inter_curve_spacing_file*, given by user.
+        * The user file name should be denoted with *inter_curve_spacing_file* in the input file of XGC meshing code.
+        * -Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.- (As of Rev. 353, SOL region is supported.)
+        * Note that 1 corresponds to innermost separatrix.
+        * The file format should follow following format
+            1. The number of following radial position data
+            2. Radial node positions in normalized psi unit (i.e. range from 0 to 1)
+        * For example,
 ```
 5
 0.1
@@ -57,30 +57,29 @@ __*RADIAL MESHING*__
 0.7
 0.9
 ```
-
-* *inter_curve_spacing* (optional, unit: *radial_uniform_meshing_unit*, default=0.1)
-** interval size in *radial_uniform_meshing_unit* between adjacent flux surface curves at outboard midplane
-** For psi-related units (i.e. *radial_uniform_meshing_unit*=1 and =2), *inter_curve_spacing* interprets an input value as normalized by (psi at separatrix) - (psi at axis).
-*** e.g., *inter_curve_spacing* = 0.1 will put radial nodes along outboard midplane with 0.1* (psi at separatrix - psi at axis) interval. In other words, approximately 10 radial nodes will place.
-** For the gyroradius unit (i.e. *radial_uniform_meshing_unit*=3), *inter_curve_spacing* is a multiplication factor to local gyroradius size.
-** For the absolute value unit (i.e. *radial_uniform_meshing_unit*=4), *inter_curve_spacing* is interval size in the real distance (i.e. meter). 
-** Note that +change of *inter_curve_spacing* generally _requires_ change of *inter_curve_spacing_min* and *inter_curve_spacing_max*.+ For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
-*** For example, *adv_log=1* shows as below:
+* **inter_curve_spacing** _(optional, unit: **radial_uniform_meshing_unit**, default=0.1)_
+    * interval size in **radial_uniform_meshing_unit** between adjacent flux surface curves at outboard midplane
+    * For psi-related units (i.e. **radial_uniform_meshing_unit**=1 and =2), **inter_curve_spacing** interprets an input value as normalized by (psi at separatrix) - (psi at axis).
+        * e.g., **inter_curve_spacing** = 0.1 will put radial nodes along outboard midplane with 0.1* (psi at separatrix - psi at axis) interval. In other words, approximately 10 radial nodes will place.
+    * For the gyroradius unit (i.e. **radial_uniform_meshing_unit**=3), **inter_curve_spacing** is a multiplication factor to local gyroradius size.
+    * For the absolute value unit (i.e. **radial_uniform_meshing_unit**=4), **inter_curve_spacing** is interval size in the real distance (i.e. meter). 
+    * Note that change of **inter_curve_spacing** generally _requires_ change of **inter_curve_spacing_min** and **inter_curve_spacing_max**. For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting **adv_log**=1
+        * For example, **adv_log=1** shows as below:
 ```
 $$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from previous point is = 0.02
         |-- tried distance= 0.0198571 w/ inter_curve_spacing_min =0.02 and inter_curve_spacing_max =0.05
 ```
-This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of *inter_curve_spacing*, but the value was limited by *inter_curve_spacing_min*=0.02 meter.
+This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of **inter_curve_spacing**, but the value was limited by **inter_curve_spacing_min**=0.02 meter.
 
-* *inter_curve_spacing_min* & *inter_curve_spacing_max* (optional, unit: meter)
-** *inter_curve_spacing_min* (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
-** *inter_curve_spacing_max* (default=100.0): Maximum value of radial mesh size along the outboard midplane for close magnetic flux surface curves
-** i.e. *inter_curve_spacing_min <*  +radial mesh size+ (by *inter_curve_spacing* with *radial_uniform_meshing_unit*) *< inter_curve_spacing_max*
-** For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting *adv_log*=1
+* **inter_curve_spacing_min** & **inter_curve_spacing_max** __(optional, unit: meter)__
+    * **inter_curve_spacing_min** (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
+    * **inter_curve_spacing_max** (default=100.0): Maximum value of radial mesh size along the outboard midplane for close magnetic flux surface curves
+    * i.e. **inter_curve_spacing_min <**  +radial mesh size+ (by **inter_curve_spacing** with **radial_uniform_meshing_unit**) **< inter_curve_spacing_max**
+    * For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting **adv_log**=1
 
-* *inter_curve_spacing_axis_forcing* (optional, unit: meter) - As of rev. 321
-** To force to set distance between axis and its adjacent radial node (i.e. the 1st next point from axis) on outboard midplane
-** Conditions for distance around axis are as below.
+* **inter_curve_spacing_axis_forcing** _(optional, unit: meter)_ 
+    * To force to set distance between axis and its adjacent radial node (i.e. the 1st next point from axis) on outboard midplane
+    * Conditions for distance around axis are as below.
 ** If *inter_curve_spacing_axis_forcing* > 0, (radial position of the 2nd next point from axis) > (radial position of the 1st next point from axis) + *inter_curve_spacing_min*
 ** Otherwise, (radial position of the 1st next point from axis) > *inter_curve_spacing_min*
 
