@@ -79,11 +79,11 @@ __RADIAL MESHING__
     * For the absolute value unit (i.e. **radial_uniform_meshing_unit**=4), **inter_curve_spacing** is interval size in the real distance (i.e. meter). 
     * Note that change of **inter_curve_spacing** generally _requires_ change of **inter_curve_spacing_min** and **inter_curve_spacing_max**. For a reference to adjust minimum and maximum radial mesh size, please refer to runtime screen output with an input setting **adv_log**=1
         * For example, **adv_log=1** shows as below:
-```
-$$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from previous point is = 0.02
-        |-- tried distance= 0.0198571 w/ inter_curve_spacing_min =0.02 and inter_curve_spacing_max =0.05
-```
-This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of **inter_curve_spacing**, but the value was limited by **inter_curve_spacing_min**=0.02 meter.
+        ```
+        $$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from previous point is = 0.02
+                |-- tried distance= 0.0198571 w/ inter_curve_spacing_min =0.02 and inter_curve_spacing_max =0.05
+        ```
+        This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of **inter_curve_spacing**, but the value was limited by **inter_curve_spacing_min**=0.02 meter.
 
 * **inter_curve_spacing_min** & **inter_curve_spacing_max** _(optional, unit: meter)_
     * **inter_curve_spacing_min** (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
@@ -102,9 +102,10 @@ This implies that the distance 0.0198571 meter was tried for radial meshing acco
     * Designed for scrape-off-layer regions where the physical distance between adjacent flux surface curves is usually very small
     * To adjust distance outside of separatrix, 
         * for **radial_uniform_meshing_unit**=3, use **inter_curve_spacing_sol** in psi unit.
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="80%">
     * **drop_open_psi_hfs** has a default value same with the given **drop_open_psi**
         * This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="80%">
+
 
 * **last_closed_psi** _(required, unit: psi)_
     * Maximum magnetic flux by which flux surface curves are generated
