@@ -10,7 +10,7 @@ __LAST MODIFIED: Jun 08, 2018__
 # 1. Input parameters
 
 * **Input parameters** are denoted in bold type. 
-* <u> Input parameters usually users change or need to pay attention to </u> is denoted with underline.
+* <u> Input parameters usually users change or need to pay attention to </u> are denoted with underline.
 
 ## 1.0. Sample inputs
 You can get sample inputs for actual devices from this repo under
@@ -23,7 +23,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
     * `N-`: NSTX
 ## 1.1. Setting for magnetic field
 
-* **eqdskFile** _(required)_
+* <u>**eqdskFile**</u> _(required)_
     * A file name that contains magnetic field information.
     * `gxxxxx.xxxxx` (geqdsk file) is preferred. 
     * `.eqd` that doesn't have a wall info is supported.
@@ -36,6 +36,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
 
 * **SimLic** _(required)_
     * Path to the Simmetrix's license file is required.
+    * If you have any issue with license, please contact helpdesk of your clusters, Simmetrix or RPI.
 
 ## 1.3. Inter-/Intra- curve spacing
 
@@ -43,7 +44,7 @@ https://github.com/SCOREC/Fusion_Public/tree/master/samples
 
 __*RADIAL MESHING*__
 
-* **radial_uniform_meshing_unit** _(optional, default=1)_
+* <u>**radial_uniform_meshing_unit**</u> _(optional, default=1)_
     * To select a unit of uniformity in radial meshing
     * Performed along the outboard midplane for inside of separatrix (i.e. closed flux surface curves) and along the wall boundary for outside of separatrix 
     * **radial_uniform_meshing_unit**=1 (default): by constant delta psi
@@ -71,6 +72,7 @@ __*RADIAL MESHING*__
 ```
 * **inter_curve_spacing** _(optional, unit: **radial_uniform_meshing_unit**, default=0.1)_
     * interval size in **radial_uniform_meshing_unit** between adjacent flux surface curves at outboard midplane
+    * ignored if an external file for inter-curve spacing is given(i.e. **radial_uniform_meshing_unit**=-1)
     * For psi-related units (i.e. **radial_uniform_meshing_unit**=1 and =2), **inter_curve_spacing** interprets an input value as normalized by (psi at separatrix) - (psi at axis).
         * e.g., **inter_curve_spacing** = 0.1 will put radial nodes along outboard midplane with 0.1* (psi at separatrix - psi at axis) interval. In other words, approximately 10 radial nodes will place.
     * For the gyroradius unit (i.e. **radial_uniform_meshing_unit**=3), **inter_curve_spacing** is a multiplication factor to local gyroradius size.
