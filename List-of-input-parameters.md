@@ -61,29 +61,25 @@ _RADIAL INTER-CURVE SPACING for Private Region_
 * ~`inter_curve_spacing_privateR`~ _(NOT SUPPORTED)_
 * ~`inter_curve_spacing_privateR_on`~ _(NOT SUPPORTED)_
 ---
-
-        // === <POLOIDAL INTRA-CURVE SPACING> === 
-        else if(token == "intra_curve_spacing_option") input >> intra_curve_spacing_option;  
-        else if(token == "intra_curve_spacing") input >> intra_curve_spacing; //intra-curve spacing in the selected unit
-        else if(token == "intra_curve_spacing_xpt_factor") input >> intra_curve_spacing_xpt_factor; // a factor to increase intra-curve spacing near x-point
-        else if(token == "intra_curve_spacing_xpt_range") input >> intra_curve_spacing_xpt_range; // effecitve range of the intra_curve_spacing_xpt_factor
-
-            // -- only effective for intra_curve_spacing_option < 0
-            else if(token == "intra_curve_spacing_file") input >> intra_curve_spacing_file; // name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
-
-            // -- only effective for intra_curve_spacing_option = -2
-        else if(token == "intra_curve_spacing_propf_min") input >> intra_curve_spacing_propf_min; // minimum limit of a proportional factor in the intra-curve spacing function 
-        else if(token == "intra_curve_spacing_propf_max") input >> intra_curve_spacing_propf_max; // maximum limit of a proportional factor in the intra-curve spacing function 
-
-	else if(token == "intra_curve_spacing_small_variation") input >> intra_curve_spacing_small_variation;  // intra-curve spacing jump condition is released 
-        else if(token == "spacing_tolerance_absolute") input >> spacing_tolerance_absolute; // strict tolerance factor for intra-curve spacing
-        else if(token == "spacing_tolerance_optimal") input >> spacing_tolerance_optimal;   // optimal tolerance factor for intra-curve spacing
-        else if(token == "step_normalized") input >> step_normalized; // normalized step size for find_psi search (two point line search)
-        else if(token == "step_radians") input >> step_radians; //step size in radian for searching next point for tracing a given flux curve
-        else if(token == "max_step_meters") input >> max_step_meters; //limiting maximum step size in finding the nearest point for the given psi
-        else if(token == "eqd_psi_factor") input >> eqd_psi_factor; //multiplication factor to psi values from the given eqd file
-        else if(token == "vary_curve_spacing") input >> vary_curve_spacing; // legacy, should be deleted later
-
+_POLOIDAL INTRA-CURVE SPACING_
+* `intra_curve_spacing_option`
+    * for `intra_curve_spacing_option` < 0
+        * `intra_curve_spacing_file` : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
+    * for `intra_curve_spacing_option` = -2
+        * `intra_curve_spacing_propf_min` : minimum limit of a proportional factor in the intra-curve spacing function
+        * `intra_curve_spacing_propf_max` : maximum limit of a proportional factor in the intra-curve spacing function
+* `intra_curve_spacing` : intra-curve spacing in the selected unit
+* `intra_curve_spacing_xpt_factor` : a factor to increase intra-curve spacing near x-point
+* `intra_curve_spacing_xpt_range` : effecitve range of the intra_curve_spacing_xpt_factor
+* `intra_curve_spacing_small_variation : intra-curve spacing jump condition is released 
+* `spacing_tolerance_absolute` : strict tolerance factor for intra-curve spacing
+* `spacing_tolerance_optimal` : optimal tolerance factor for intra-curve spacing
+* `step_normalized` : normalized step size for find_psi search (two point line search)
+* `step_radians` : step size in radian for searching next point for tracing a given flux curve
+* `max_step_meters` : limiting maximum step size in finding the nearest point for the given psi
+* `eqd_psi_factor` : multiplication factor to psi values from the given eqd file
+* `vary_curve_spacing` : legacy, should be deleted later
+---
         else if(token == "meshSizeWall") input >> meshSizeWall; //mesh size at wall 
         else if(token == "meshSizeGrad") input >> meshSizeGrad; //mesh gradation from edge to wall
         else if(token == "maxAspectRatioXpt") input >> maxAspectRatioXpt; //maximum aspect ratio allowed near x-points
