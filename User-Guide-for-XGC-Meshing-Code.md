@@ -9,6 +9,9 @@ __LAST MODIFIED: Jun 08, 2018__
 
 # 1. Input parameters
 
+* **Input parameters** are denoted in bold type. 
+* <u> Input parameters usually users change or need to pay attention to </u> is denoted with underline.
+
 ## 1.0. Sample inputs
 You can get sample inputs for actual devices from this repo under
 https://github.com/SCOREC/Fusion_Public/tree/master/samples
@@ -80,7 +83,7 @@ $$$ ADV_LOG $$$: radial psi point R= 2.2213 selected. Distance (meter) from prev
 ```
 This implies that the distance 0.0198571 meter was tried for radial meshing according to the relative value of **inter_curve_spacing**, but the value was limited by **inter_curve_spacing_min**=0.02 meter.
 
-* **inter_curve_spacing_min** & **inter_curve_spacing_max** __(optional, unit: meter)__
+* **inter_curve_spacing_min** & **inter_curve_spacing_max** _(optional, unit: meter)_
     * **inter_curve_spacing_min** (default=0.01): Minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves 
     * **inter_curve_spacing_max** (default=100.0): Maximum value of radial mesh size along the outboard midplane for close magnetic flux surface curves
     * i.e. **inter_curve_spacing_min <**  +radial mesh size+ (by **inter_curve_spacing** with **radial_uniform_meshing_unit**) **< inter_curve_spacing_max**
