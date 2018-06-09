@@ -9,6 +9,15 @@ __LAST MODIFIED: Jun 08, 2018__
 
 # 1. Input parameters
 
+## 1.0. Sample inputs
+You can get sample inputs for actual devices from this repo under
+https://github.com/SCOREC/Fusion_Public/tree/master/samples
+* Prefix of the directories implies
+    * `A-`: Alcator C-Mod
+    * `C-`: Concentric Circular
+    * `D-`: DIII-D
+    * `J-`: JET
+    * `N-`: NSTX
 ## 1.1. Setting for magnetic field
 
 * **eqdskFile** _(required)_
