@@ -68,7 +68,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `intra_curve_spacing` : intra-curve spacing in the selected unit
 * `intra_curve_spacing_xpt_factor` : a factor to increase intra-curve spacing near x-point
 * `intra_curve_spacing_xpt_range` : effecitve range of the intra_curve_spacing_xpt_factor
-* `intra_curve_spacing_small_variation : intra-curve spacing jump condition is released 
+* `intra_curve_spacing_small_variation` : intra-curve spacing jump condition is released 
 * `spacing_tolerance_absolute` : strict tolerance factor for intra-curve spacing
 * `spacing_tolerance_optimal` : optimal tolerance factor for intra-curve spacing
 * `step_normalized` : normalized step size for find_psi search (two point line search)
