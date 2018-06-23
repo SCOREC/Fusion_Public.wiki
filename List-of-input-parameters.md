@@ -16,6 +16,8 @@
 * `adv_log`
 
 ---
+<u>**Accuracy Control**</u>
+
 _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
 * `tolerance_psi_deriv` : = epsilon_deriv;
 * `tolerance_psi` : = epsilon_psi;
@@ -58,6 +60,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `fluxC_in_privateR_on`
 ---
 <u>**RADIAL INTER-CURVE SPACING for Subgrid**</u>
+
 _This function was implement to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions_
 * `use_subgrid`
 * `subgrid_ptl_mass_au`
