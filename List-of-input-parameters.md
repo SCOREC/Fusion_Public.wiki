@@ -99,12 +99,12 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
         * `eq_temps_v1`
         * `eq_temps_v2`
         * `eq_temps_v3`
-        * `eq_temps_x1
-        * `eq_temps_x2
-        * `eq_temps_x3
-        * `eq_temps_file
-        * `eq_temps_file_xunit
-        * `subgrid_ptl_mass_au
+        * `eq_temps_x1`
+        * `eq_temps_x2`
+        * `eq_temps_x3`
+        * `eq_temps_file`
+        * `eq_temps_file_xunit`
+        * `subgrid_ptl_mass_au`
         * `search_critical_point_option`
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
