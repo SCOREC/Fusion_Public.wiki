@@ -84,36 +84,34 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `nodeFile` : `.node` file in XGC format
 * `elmFile` : `.ele` file in XGC format
 * `addinfoflxFile` : output to denote vertices on flux curves and the other vertices
-* 'limiterFile': user-specified wall curve
-    else if( token == "output_xgc")         input >> output_xgc;          //output control of XGC format (.node, .ele)
-
-    else if( token == "use_subgrid")                       input >> use_subgrid;
-    else if( token == "subgrid_ptl_mass_au")               input >> subgrid_ptl_mass_au;
-    else if( token == "subgrid_bdry_psi1")                 input >> subgrid_bdry_psi1;
-    else if( token == "subgrid_bdry_psi2")                 input >> subgrid_bdry_psi2;
-    else if( token == "subgrid_inter_curve_spacing")       input >> subgrid_inter_curve_spacing;
-    else if( token == "subgrid_inter_curve_spacing_min")   input >> subgrid_inter_curve_spacing_min;
-    else if( token == "subgrid_inter_curve_spacing_max")   input >> subgrid_inter_curve_spacing_max;
-    else if( token == "subgrid_gradient_factor")           input >> subgrid_gradient_factor;
-    else if( token == "subgrid_inter_curve_spacing_unit")  input >> subgrid_inter_curve_spacing_unit;
-    else if( token == "eq_temps_shape")                    input >> eq_temps_shape;
-    else if( token == "eq_temps_v1")                       input >> eq_temps_v1;
-    else if( token == "eq_temps_v2")                       input >> eq_temps_v2;
-    else if( token == "eq_temps_v3")                       input >> eq_temps_v3;
-    else if( token == "eq_temps_x1")                       input >> eq_temps_x1;
-    else if( token == "eq_temps_x2")                       input >> eq_temps_x2;
-    else if( token == "eq_temps_x3")                       input >> eq_temps_x3;
-    else if( token == "eq_temps_file")                     input >> eq_temps_file;
-    else if( token == "eq_temps_file_xunit")               input >> eq_temps_file_xunit;
-    else if( token == "subgrid_ptl_mass_au")               input >> subgrid_ptl_mass_au;
-    else if( token == "search_critical_point_option")      input >> search_critical_point_option;
-    else if( token == "distance_factor_vtx_adjacent2wall") input >> distance_factor_vtx_adjacent2wall;
-    // == Wave I/O Project 2018-05-25 ==
-    else if( token == "waveio_on" ) input >> waveio_on;
-    else if( token == "waveio_psinorm" ) input >> waveio_psinorm;
-    else if( token == "waveio_rot_tor" ) input >> waveio_rot_tor;
-    else if( token == "waveio_outfile" ) input >> waveio_outfile;
-
+* 'limiterFile' : user-specified wall curve
+* `output_xgc` : output control of XGC format (.node, .ele)
+* `use_subgrid`
+* `subgrid_ptl_mass_au`
+* `subgrid_bdry_psi1`
+* `subgrid_bdry_psi2`
+* `subgrid_inter_curve_spacing`
+* `subgrid_inter_curve_spacing_min`
+* `subgrid_inter_curve_spacing_max`
+* `subgrid_gradient_factor`
+* `subgrid_inter_curve_spacing_unit`
+    * `eq_temps_shape`
+        * `eq_temps_v1`
+        * `eq_temps_v2`
+        * `eq_temps_v3`
+        * `eq_temps_x1
+        * `eq_temps_x2
+        * `eq_temps_x3
+        * `eq_temps_file
+        * `eq_temps_file_xunit
+        * `subgrid_ptl_mass_au
+        * `search_critical_point_option`
+---
+<u>**Wave I/O Project 2018-05-25**</u>
+* `waveio_on`
+* `waveio_psinorm`
+* `waveio_rot_tor`
+* `waveio_outfile`
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
@@ -135,3 +133,4 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`output_pumi`~ : output control of PUMI format
 * ~`output_simmetrix`~ : output control of Simmetrix format
 * ~`output_matlab`~ : output control of matlab format
+* ~`distance_factor_vtx_adjacent2wall`~
