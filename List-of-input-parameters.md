@@ -16,7 +16,7 @@
 * `adv_log`
 
 ---
-_These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently those are redundant_
+_These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
 * `tolerance_psi_deriv` : = epsilon_deriv;
 * `tolerance_psi` : = epsilon_psi;
 * `tolerance_psi_abs` : = epsilon_psi_abs;
@@ -56,7 +56,28 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 ---
 <u>**RADIAL INTER-CURVE SPACING for Private Region**</u>
 * `fluxC_in_privateR_on`
-
+---
+<u>**RADIAL INTER-CURVE SPACING for Subgrid**</u>
+_This function was implement to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions_
+* `use_subgrid`
+* `subgrid_ptl_mass_au`
+* `subgrid_bdry_psi1`
+* `subgrid_bdry_psi2`
+* `subgrid_inter_curve_spacing`
+* `subgrid_inter_curve_spacing_min`
+* `subgrid_inter_curve_spacing_max`
+* `subgrid_gradient_factor`
+* `subgrid_inter_curve_spacing_unit`
+    * `eq_temps_shape`
+        * `eq_temps_v1`
+        * `eq_temps_v2`
+        * `eq_temps_v3`
+        * `eq_temps_x1`
+        * `eq_temps_x2`
+        * `eq_temps_x3`
+        * `eq_temps_file`
+        * `eq_temps_file_xunit`
+        * `subgrid_ptl_mass_au`
 ---
 <u>**POLOIDAL INTRA-CURVE SPACING**</u>
 * `intra_curve_spacing_option`
@@ -86,26 +107,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `addinfoflxFile` : output to denote vertices on flux curves and the other vertices
 * `limiterFile` : user-specified wall curve
 * `output_xgc` : output control of XGC format (.node, .ele)
-* `use_subgrid`
-* `subgrid_ptl_mass_au`
-* `subgrid_bdry_psi1`
-* `subgrid_bdry_psi2`
-* `subgrid_inter_curve_spacing`
-* `subgrid_inter_curve_spacing_min`
-* `subgrid_inter_curve_spacing_max`
-* `subgrid_gradient_factor`
-* `subgrid_inter_curve_spacing_unit`
-    * `eq_temps_shape`
-        * `eq_temps_v1`
-        * `eq_temps_v2`
-        * `eq_temps_v3`
-        * `eq_temps_x1`
-        * `eq_temps_x2`
-        * `eq_temps_x3`
-        * `eq_temps_file`
-        * `eq_temps_file_xunit`
-        * `subgrid_ptl_mass_au`
-        * `search_critical_point_option`
+* `search_critical_point_option`
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
 * `waveio_on`
