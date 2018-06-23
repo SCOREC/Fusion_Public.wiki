@@ -17,7 +17,6 @@
 
 ---
 _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently those are redundant_
-* ~`small_feature`~ _(NOT SUPPORTED)_
 * `tolerance_psi_deriv` : = epsilon_deriv;
 * `tolerance_psi` : = epsilon_psi;
 * `tolerance_psi_abs` : = epsilon_psi_abs;
@@ -57,9 +56,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 ---
 <u>**RADIAL INTER-CURVE SPACING for Private Region**</u>
 * `fluxC_in_privateR_on`
-* ~`inter_curve_spacing_privateR_unit`~ _(NOT SUPPORTED)_
-* ~`inter_curve_spacing_privateR`~ _(NOT SUPPORTED)_
-* ~`inter_curve_spacing_privateR_on`~ _(NOT SUPPORTED)_
+
 ---
 <u>**POLOIDAL INTRA-CURVE SPACING**</u>
 * `intra_curve_spacing_option`
@@ -80,31 +77,16 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `eqd_psi_factor` : multiplication factor to psi values from the given eqd file
 * `vary_curve_spacing` : legacy, should be deleted later
 ---
-        else if(token == "meshSizeWall") input >> meshSizeWall; //mesh size at wall 
-        else if(token == "meshSizeGrad") input >> meshSizeGrad; //mesh gradation from edge to wall
-        else if(token == "maxAspectRatioXpt") input >> maxAspectRatioXpt; //maximum aspect ratio allowed near x-points
-        else if(token == "meshSizeXpt") input >> meshSizeXpt; //mesh size near x-point for adaptation
-        else if(token == "refineXpt_level") input >> refineXpt_level; //flux bands subject to adaptation from x-points
-        else if(token == "meshSizeGradXpt") input >> meshSizeGradXpt; //mesh gradation near x-point for adaptation 
-        else if(token == "useAdapt") input >> useAdapt; //Turning on/off adaptation near x-points
-
-        else if(token == "nodeFile") input >> nodeFile; //.node file in XGC format
-        else if(token == "elmFile") input >> elmFile;   //.ele file in XGC format
-        else if(token == "addinfoFile") input >> addinfoFile; // output to denote vertices on wall curves
-        else if(token == "addinfoflxFile") input >> addinfoflxFile; //output to denote vertices on flux curves and the other vertices
-        else if(token == "preadaptFile") input >> preadaptFile; //Simmetirx mesh file before adaptation
-        else if(token == "limiterFile") input >> limiterFile;   //user-specified wall curve
-        else if(token == "bdyNodeOrder") input >> bdyNodeOrder; //reverse wall curve orientation (true :as it is, false: reverse)
-    else if(token == "vtk_3d") input >> vtk_3d; // create 3d extruded mesh in vtk
-    else if(token == "vtk_3d_npol") input >> vtk_3d_npol; // total number of poloidal plane in 3D mesh
-    else if(token == "vtk_3d_nsec") input >> vtk_3d_nsec; // number of sections to be written in vtk
+* `meshSizeWall` : mesh size at wall 
+* `meshSizeGrad` : mesh gradation from edge to wall
+* `maxAspectRatioXpt` : maximum aspect ratio allowed near x-points
+* `meshSizeXpt` : mesh size near x-point for adaptation
+* `nodeFile` : `.node` file in XGC format
+* `elmFile` : `.ele` file in XGC format
+* `addinfoflxFile` : output to denote vertices on flux curves and the other vertices
+* 'limiterFile': user-specified wall curve
     else if( token == "output_xgc")         input >> output_xgc;          //output control of XGC format (.node, .ele)
-    else if( token == "output_updown_flip") input >> output_updown_flip;  //flipping upside down in outputs (xgc and vtk)
-    else if( token == "output_vtk")         input >> output_vtk;          //minimal output in vtk format
-    else if( token == "output_vtk_steps")   input >> output_vtk_steps;    //all step-by-step output in vtk format
-    else if( token == "output_pumi")        input >> output_pumi;         //output control of PUMI format
-    else if( token == "output_simmetrix")   input >> output_simmetrix;    //output control of Simmetrix format
-    else if( token == "output_matlab")   input >> output_matlab;    //output control of matlab format
+
     else if( token == "use_subgrid")                       input >> use_subgrid;
     else if( token == "subgrid_ptl_mass_au")               input >> subgrid_ptl_mass_au;
     else if( token == "subgrid_bdry_psi1")                 input >> subgrid_bdry_psi1;
@@ -132,3 +114,24 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
     else if( token == "waveio_rot_tor" ) input >> waveio_rot_tor;
     else if( token == "waveio_outfile" ) input >> waveio_outfile;
 
+---
+**NOT SUPPORTED**
+* ~`small_feature`~ _(NOT SUPPORTED)_
+* ~`inter_curve_spacing_privateR_unit`~ _(NOT SUPPORTED)_
+* ~`inter_curve_spacing_privateR`~ _(NOT SUPPORTED)_
+* ~`inter_curve_spacing_privateR_on`~ _(NOT SUPPORTED)_
+* ~`refineXpt_level`~ : (NOT SUPPORTED) The number of adjacent flux bands subject to adaptation from x-points
+* ~`meshSizeGradXpt`~ : (NOT SUPPORTED) Mesh size gradation near x-point for adaptation 
+* ~`useAdapt`~ : (NOT SUPPORTED - Elements near x-points are always adapted/refined) Turning on/off adaptation near x-points
+* ~`addinfoFil`~ :  (NOT SUPPORTED) output to denote vertices on wall curves
+* ~`preadaptFile`~ : (NOT SUPPORTED) Simmetirx mesh file before adaptation
+* ~`bdyNodeOrder`~ : (NOT SUPPORTED) reverse wall curve orientation (true :as it is, false: reverse)
+* ~`vtk_3d`~ : (NOT SUPPORTED) create 3d extruded mesh in vtk
+* ~`vtk_3d_npol`~ : total number of poloidal plane in 3D mesh
+* ~`vtk_3d_nsec`~ : number of sections to be written in vtk
+* ~`output_updown_flip`~ : flipping upside down in outputs (xgc and vtk)
+* ~`output_vtk`~ : minimal output in vtk format
+* ~`output_vtk_steps`~ : all step-by-step output in vtk format
+* ~`output_pumi`~ : output control of PUMI format
+* ~`output_simmetrix`~ : output control of Simmetrix format
+* ~`output_matlab`~ : output control of matlab format
