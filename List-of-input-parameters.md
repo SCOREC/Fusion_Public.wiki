@@ -84,7 +84,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `nodeFile` : `.node` file in XGC format
 * `elmFile` : `.ele` file in XGC format
 * `addinfoflxFile` : output to denote vertices on flux curves and the other vertices
-* 'limiterFile' : user-specified wall curve
+* `limiterFile` : user-specified wall curve
 * `output_xgc` : output control of XGC format (.node, .ele)
 * `use_subgrid`
 * `subgrid_ptl_mass_au`
