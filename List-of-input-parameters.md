@@ -99,7 +99,6 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `vary_curve_spacing` : legacy, should be deleted later
 ---
 * `meshSizeWall` : mesh size at wall 
-* `meshSizeGrad` : mesh gradation from edge to wall
 * `maxAspectRatioXpt` : maximum aspect ratio allowed near x-points
 * `meshSizeXpt` : mesh size near x-point for adaptation
 * `nodeFile` : `.node` file in XGC format
@@ -136,3 +135,4 @@ _This function was implement to support two scale meshing such that finer mesh (
 * ~`output_simmetrix`~ : output control of Simmetrix format
 * ~`output_matlab`~ : output control of matlab format
 * ~`distance_factor_vtx_adjacent2wall`~
+* ~`meshSizeGrad`~ : mesh gradation from edge to wall
