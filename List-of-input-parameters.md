@@ -109,6 +109,12 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `output_xgc` : output control of XGC format (.node, .ele)
 * `search_critical_point_option`
 ---
+<u>**Wave I/O Project 2018-05-25**</u>
+* `waveio_on`
+* `waveio_psinorm`
+* `waveio_rot_tor`
+* `waveio_outfile`
+---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
 * ~`inter_curve_spacing_privateR_unit`~ _(NOT SUPPORTED)_
