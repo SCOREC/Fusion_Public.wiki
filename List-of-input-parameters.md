@@ -5,6 +5,12 @@
 * `reverse_psi`
 * `adv_log`
 ---
+<u>**Output for XGC**</u>
+* `nodeFile` : To specify name of `.node` file in XGC format
+* `elmFile` : To specify name of `.ele` file in XGC format
+* `addinfoflxFile` : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
+* `output_xgc` : output control of XGC format (.node, .ele)
+---
 <u>**Meshing Domain**</u>
 * `finite_domain_on`
 * `finite_domain_including_SOL_on`
@@ -101,11 +107,7 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `meshSizeWall` : mesh size at wall 
 * `maxAspectRatioXpt` : maximum aspect ratio allowed near x-points
 * `meshSizeXpt` : mesh size near x-point for adaptation
-* `nodeFile` : `.node` file in XGC format
-* `elmFile` : `.ele` file in XGC format
-* `addinfoflxFile` : output to denote vertices on flux curves and the other vertices
 * `limiterFile` : user-specified wall curve
-* `output_xgc` : output control of XGC format (.node, .ele)
 * `search_critical_point_option`
 * `search_newton_update_factor`
 ---
