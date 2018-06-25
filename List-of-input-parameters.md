@@ -1,7 +1,9 @@
-* `eqdskFile`
 * `SimLic`
-* `reverse_psi`
 * `adv_log`
+---
+<u>**Magnetic Field**</u>
+* `eqdskFile`
+* `reverse_psi`
 ---
 <u>**Meshing Domain**</u>
 * `finite_domain_on`
