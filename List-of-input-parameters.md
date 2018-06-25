@@ -1,15 +1,7 @@
-
-* `num_phi_planes`
 * `eqdskFile`
 * `SimLic`
 * `reverse_psi`
 * `adv_log`
----
-<u>**Output for XGC**</u>
-* `nodeFile` : To specify name of `.node` file in XGC format
-* `elmFile` : To specify name of `.ele` file in XGC format
-* `addinfoflxFile` : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
-* `output_xgc` : output control of XGC format (.node, .ele)
 ---
 <u>**Meshing Domain**</u>
 * `finite_domain_on`
@@ -21,18 +13,13 @@
 * `drop_open_psi_hfs` : = drop_open_psi_hfs_norm; `grid_bdry_psi2hfs` = 1. + drop_open_psi_hfs_norm;
 * `last_closed_psi`
 ---
-<u>**Accuracy Control**</u>
-
-_These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
-* `tolerance_psi_deriv` : = epsilon_deriv;
-* `tolerance_psi` : = epsilon_psi;
-* `tolerance_psi_abs` : = epsilon_psi_abs;
-* `tolerance_rel` : = epsilon_rel;
-* `epsilon_rel`
-* `tolerance_meters` : = epsilon_meters_small;  
-* `epsilon_meter_abs`
-* `epsilon_norm_psiplan_pr`
+<u>**Wall Model Control**</u>
+* `limiterFile` : user-specified wall curve
 * `parallel_cutoff`
+---
+<u>**Options for Critical Point Search**</u>
+* `search_critical_point_option`
+* `search_newton_update_factor`
 ---
 <u>**RADIAL INTER-CURVE SPACING (for general)**</u>
 * `radial_uniform_meshing_unit`
@@ -98,24 +85,40 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `intra_curve_spacing_small_variation` : intra-curve spacing jump condition is released 
 * `spacing_tolerance_absolute` : strict tolerance factor for intra-curve spacing
 * `spacing_tolerance_optimal` : optimal tolerance factor for intra-curve spacing
+* `num_phi_planes`
 * `step_normalized` : normalized step size for find_psi search (two point line search)
 * `step_radians` : step size in radian for searching next point for tracing a given flux curve
 * `max_step_meters` : limiting maximum step size in finding the nearest point for the given psi
 * `eqd_psi_factor` : multiplication factor to psi values from the given eqd file
 * `vary_curve_spacing` : legacy, should be deleted later
 ---
+<u>**Refinement near X-point and Control of Wall Mesh**</u>
 * `meshSizeWall` : mesh size at wall 
 * `maxAspectRatioXpt` : maximum aspect ratio allowed near x-points
 * `meshSizeXpt` : mesh size near x-point for adaptation
-* `limiterFile` : user-specified wall curve
-* `search_critical_point_option`
-* `search_newton_update_factor`
+---
+<u>**Output for XGC**</u>
+* `nodeFile` : To specify name of `.node` file in XGC format
+* `elmFile` : To specify name of `.ele` file in XGC format
+* `addinfoflxFile` : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
+* `output_xgc` : output control of XGC format (.node, .ele)
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
 * `waveio_on`
 * `waveio_psinorm`
 * `waveio_rot_tor`
 * `waveio_outfile`
+---
+<u>**Accuracy Control**</u>
+_These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
+* `tolerance_psi_deriv` : = epsilon_deriv;
+* `tolerance_psi` : = epsilon_psi;
+* `tolerance_psi_abs` : = epsilon_psi_abs;
+* `tolerance_rel` : = epsilon_rel;
+* `epsilon_rel`
+* `tolerance_meters` : = epsilon_meters_small;  
+* `epsilon_meter_abs`
+* `epsilon_norm_psiplan_pr`
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
