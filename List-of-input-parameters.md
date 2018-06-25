@@ -2,7 +2,10 @@
 * `num_phi_planes`
 * `eqdskFile`
 * `SimLic`
+* `reverse_psi`
+* `adv_log`
 ---
+<u>**Meshing Domain**</u>
 * `finite_domain_on`
 * `finite_domain_including_SOL_on`
 * `grid_bdry_psi1`
@@ -10,11 +13,7 @@
 * `grid_bdry_psi2hfs`
 * `drop_open_psi` : = drop_open_psi_norm; `grid_bdry_psi2` = 1. + drop_open_psi_norm;
 * `drop_open_psi_hfs` : = drop_open_psi_hfs_norm; `grid_bdry_psi2hfs` = 1. + drop_open_psi_hfs_norm;
----
 * `last_closed_psi`
-* `reverse_psi`
-* `adv_log`
-
 ---
 <u>**Accuracy Control**</u>
 
@@ -27,9 +26,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * `tolerance_meters` : = epsilon_meters_small;  
 * `epsilon_meter_abs`
 * `epsilon_norm_psiplan_pr`
----
 * `parallel_cutoff`
-* `search_newton_update_factor`
 ---
 <u>**RADIAL INTER-CURVE SPACING (for general)**</u>
 * `radial_uniform_meshing_unit`
@@ -110,6 +107,7 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `limiterFile` : user-specified wall curve
 * `output_xgc` : output control of XGC format (.node, .ele)
 * `search_critical_point_option`
+* `search_newton_update_factor`
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
 * `waveio_on`
