@@ -147,6 +147,11 @@ For example,
 * **num_phi_planes** _(optional, no unit, default value=128)_
     * The number of poloidal planes that affects a policy to choose field-following vertices
 
+* **intra_curve_minlength_lastedge** _(optional, default=-1)_ 
+    * To control minimum length of last edge for open flux curves.
+    * A negative value turns off this function
+    * If the last edge of flux curve is smaller than `intra_curve_minlength_lastedge`, the vertex right behind the last vertex is removed.
+
 __*MESH QUALITY*__
 
 * *inter_curve_spacing_sol* (optional, only *radial_uniform_meshing_unit*=4, i.e. unit=meter, is supported now. ) - available from rev. 237
