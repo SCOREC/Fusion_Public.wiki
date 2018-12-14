@@ -4,6 +4,8 @@
 <u>**Magnetic Field**</u>
 * `eqdskFile`
 * `reverse_psi`
+    * `0` (default) : Use `psi` value from `eqdskFile` as it is.
+    * `1` : Multiply `-1` to `psi` value so that `psi` at minor axis (O-point) gets minimum value of psi in outboard midplane.
 ---
 <u>**Meshing Domain**</u>
 * `finite_domain_on`
@@ -16,10 +18,13 @@
 * `last_closed_psi`
 ---
 <u>**Wall Model Control**</u>
-* `limiterFile` : user-specified wall curve
+* `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
 * `parallel_cutoff`
 ---
 <u>**Options for Critical Point Search**</u>
+
+_Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
+
 * `search_critical_point_option`
 * `search_newton_update_factor`
 ---
