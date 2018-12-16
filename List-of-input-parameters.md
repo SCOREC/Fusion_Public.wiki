@@ -70,7 +70,8 @@ _This function was implement to support two scale meshing such that finer mesh (
 _This feature or more flexibility than this subgrid feature can be covered by `radial_uniform_meshing_unit=-1` and `intra_curve_spacing_option=-1`. Considering `use_subgrid` is unstable (that means it is vulnerable for some cases) it is not recommended to use `use_subgrid`._
 
 Size with subgrid structure is structured in radial direction as below.
-(`inter_curve_spacing`) -- `grid_bdry_psi1` --(`subgrid_gradient_factor`)-- `subgrid_bdry_psi1` --(`subgrid_inter_curve_spacing`)-- `subgrid_bdry_psi2` --(`subgrid_gradient_factor`)-- `grid_bdry_psi2` -- (`inter_curve_spacing`)
+> (`inter_curve_spacing`) -- `grid_bdry_psi1` --(`subgrid_gradient_factor`)-- `subgrid_bdry_psi1` --(`subgrid_inter_curve_spacing`)-- `subgrid_bdry_psi2` --(`subgrid_gradient_factor`)-- `grid_bdry_psi2` -- (`inter_curve_spacing`)
+
 
 * `use_subgrid`
 * `subgrid_ptl_mass_au`
