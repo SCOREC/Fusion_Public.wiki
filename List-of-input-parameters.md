@@ -19,42 +19,49 @@
 ---
 <u>**Wall Model Control**</u>
 * `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
-* `parallel_cutoff`
+* `parallel_cutoff` [0.999975] : A factor to decide if given three points are on a straight line or not.
+    * If 1 - `parallel_cutoff` < Sin ( 3 points ) : considered as a geometric corner
+    * Otherwise, 3 points are considered on a straight line.
 ---
 <u>**Options for Critical Point Search**</u>
 
 _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 
-* `search_critical_point_option`
-* `search_newton_update_factor`
+* `search_critical_point_option` [1] : to choose a method to find critical points.
+    * 1 (default) : Simplex method (+ newton)
+    * 0 : Newton method
+* `search_newton_update_factor` [1.0] : to control an update parameter to set next trial point in newton search method
 ---
 <u>**RADIAL INTER-CURVE SPACING (for general)**</u>
-* `radial_uniform_meshing_unit`
+* `radial_uniform_meshing_unit` [1]
     * for `radial_uniform_meshing_unit` = -1
-        * `inter_curve_spacing_file`
+        * `inter_curve_spacing_file` [NULL]
     * for `radial_uniform_meshing_unit` = 3
-        * `ptl_mass_au`
-        * `eq_tempi_shape`
+        * `ptl_mass_au` [2.01410178, Deuterium]
+        * `eq_tempi_shape` [1]
             * for `eq_tempi_shape` = -1
                 * `eq_tempi_file` : Name of a text file containing user-specified temperature in eV unit (normalized psi, ion temperature in eV)
-                * `eq_tempi_file_xunit` : 1:psi(default), 4:meter 
-        * `eq_tempi_v1` : argument of the selected shape function 
-        * `eq_tempi_v2`
-        * `eq_tempi_v3`
-        * `eq_tempi_x1`
-        * `eq_tempi_x2`
-        * `eq_tempi_x3`
+                * `eq_tempi_file_xunit` [1] : 1:psi(default), 4:meter 
+        * `eq_tempi_v1` [1e3] : argument of the selected shape function 
+        * `eq_tempi_v2` [0.1e3]
+        * `eq_tempi_v3` [0.1e3]
+        * `eq_tempi_x1` [0.001]
+        * `eq_tempi_x2` [0.775]
+        * `eq_tempi_x3` [0.0]
 
-* `inter_curve_spacing`
-* `inter_curve_spacing_min`
-* `inter_curve_spacing_max`
-* `inter_curve_spacing_sol`
-* `inter_curve_spacing_axis_forcing`
-* `random_start`
+* `inter_curve_spacing` [0.1]
+* `inter_curve_spacing_min` [0.01]
+* `inter_curve_spacing_max` [0.05]
+* `inter_curve_spacing_sol` [0.01]
+* `inter_curve_spacing_axis_forcing` [-0.1] : a normalized psi value to put one more flux curve right beside axis on outboard midplane. A negative value turns off this feature.
+* `random_start` [1] : to locate starting points of tracing flux curves randomly in poloidal direction on a flux curve near outboard midplane.
+    * 1 (default) : random start
+    * 0 : starting points aligned on outboard midplane.
 
 ---
 <u>**RADIAL INTER-CURVE SPACING for Private Region**</u>
-* `fluxC_in_privateR_on`
+* `fluxC_in_privateR_on` [0] : to create flux curves in private region
+
 ---
 <u>**RADIAL INTER-CURVE SPACING for Subgrid**</u>
 
@@ -118,14 +125,14 @@ _This function was implement to support two scale meshing such that finer mesh (
 ---
 <u>**Accuracy Control**</u>
 _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
-* `tolerance_psi_deriv` : = epsilon_deriv;
-* `tolerance_psi` : = epsilon_psi;
-* `tolerance_psi_abs` : = epsilon_psi_abs;
-* `tolerance_rel` : = epsilon_rel;
-* `epsilon_rel`
-* `tolerance_meters` : = epsilon_meters_small;  
-* `epsilon_meter_abs`
-* `epsilon_norm_psiplan_pr`
+* `tolerance_psi_deriv` [1e-10] : = epsilon_deriv;
+* `tolerance_psi` [1e-8] : = epsilon_psi;
+* `tolerance_psi_abs` [1e-8] : = epsilon_psi_abs;
+* `tolerance_rel` [1e-8] : = epsilon_rel;
+* `epsilon_rel` [1e-8]
+* `tolerance_meters` [5e-10] : = epsilon_meters_small;  
+* `epsilon_meter_abs` [1e-5]
+* `epsilon_norm_psiplan_pr` [-1]
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
