@@ -113,7 +113,6 @@ _This function was implement to support two scale meshing such that finer mesh (
 <u>**Refinement near X-point and Control of Wall Mesh**</u>
 * `meshSizeWall` [SHOULD BE GIVEN] : mesh size at wall. `cm` unit. 
 * `meshSizeGradXpt` [0.3] : Mesh size gradation near x-point for adaptation. 0.3 is forced if negative is given (for now)
-* `meshSizeXpt` : mesh size near x-point for adaptation
 
 ---
 <u>**Output for XGC**</u>
@@ -161,3 +160,4 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`output_matlab`~ : output control of matlab format
 * ~`distance_factor_vtx_adjacent2wall`~
 * ~`meshSizeGrad`~ : mesh gradation from edge to wall
+* ~`meshSizeXpt`~ : mesh size near x-point for adaptation - Role of this parameter is now taken over by meshSizeGradXpt (Simmetrix update)
