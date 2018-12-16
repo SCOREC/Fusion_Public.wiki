@@ -87,24 +87,28 @@ _This function was implement to support two scale meshing such that finer mesh (
         * `subgrid_ptl_mass_au`
 ---
 <u>**POLOIDAL INTRA-CURVE SPACING**</u>
-* `intra_curve_spacing_option`
+* `intra_curve_spacing_option` [0]
     * for `intra_curve_spacing_option` < 0
-        * `intra_curve_spacing_file` : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
+        * `intra_curve_spacing_file` [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
     * for `intra_curve_spacing_option` = -2
         * `intra_curve_spacing_propf_min` : minimum limit of a proportional factor in the intra-curve spacing function
         * `intra_curve_spacing_propf_max` : maximum limit of a proportional factor in the intra-curve spacing function
-* `intra_curve_spacing` : intra-curve spacing in the selected unit
-* `intra_curve_spacing_xpt_factor` : a factor to increase intra-curve spacing near x-point
-* `intra_curve_spacing_xpt_range` : effecitve range of the intra_curve_spacing_xpt_factor
-* `intra_curve_spacing_small_variation` : intra-curve spacing jump condition is released 
-* `spacing_tolerance_absolute` : strict tolerance factor for intra-curve spacing
-* `spacing_tolerance_optimal` : optimal tolerance factor for intra-curve spacing
+* `intra_curve_spacing` [0.01] : intra-curve spacing in the selected unit
+* `intra_curve_spacing_xpt_factor` [1.] : a factor to increase intra-curve spacing near x-point
+* `intra_curve_spacing_xpt_range` [-1.] : effecitve range of the intra_curve_spacing_xpt_factor
+* `intra_curve_spacing_small_variation` [0] : intra-curve spacing jump condition is released. 
+    * 0 (Default) : division factor of trial distance is x2 or /2 to find a next field-following vertex
+    * 1 : division factor is +=1 or -=1 to find a next field-following vertex
+* `spacing_tolerance_absolute` [0.61803398874989484820] : strict tolerance factor for intra-curve spacing
+* `spacing_tolerance_optimal` [0.5] : optimal tolerance factor for intra-curve spacing
 * `num_phi_planes` [64] : number of poloidal planes (to be set in XGC). A parameter related to field-following feature. 
-* `step_normalized` : normalized step size for find_psi search (two point line search)
-* `step_radians` : step size in radian for searching next point for tracing a given flux curve
-* `max_step_meters` : limiting maximum step size in finding the nearest point for the given psi
-* `eqd_psi_factor` : multiplication factor to psi values from the given eqd file
-* `vary_curve_spacing` : legacy, should be deleted later
+* `step_normalized` [0.0125] : normalized step size to find a point that has a given psi value in `find_psi` search (two point line search)
+* `step_radians` [0.00125] : step size in radian for searching next point for tracing a given flux curve
+* `max_step_meters` [0.0025] : limiting maximum step size in finding the nearest point for the given psi
+* `eqd_psi_factor` [1.0] : multiplication factor to psi values from the given eqd file
+* `vary_curve_spacing` [0] : to get increased intra_curve_spacing near x-point
+    * 0 (Default) : turn off this feature
+    * Otherwise, intra_curve_spacing is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep.
 ---
 <u>**Refinement near X-point and Control of Wall Mesh**</u>
 * `meshSizeWall` : mesh size at wall 
