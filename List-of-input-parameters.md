@@ -111,9 +111,10 @@ _This function was implement to support two scale meshing such that finer mesh (
     * Otherwise, intra_curve_spacing is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep.
 ---
 <u>**Refinement near X-point and Control of Wall Mesh**</u>
-* `meshSizeWall` : mesh size at wall 
-* `maxAspectRatioXpt` : maximum aspect ratio allowed near x-points
+* `meshSizeWall` [SHOULD BE GIVEN] : mesh size at wall. `cm` unit. 
+* `meshSizeGradXpt` [0.3] : Mesh size gradation near x-point for adaptation. 0.3 is forced if negative is given (for now)
 * `meshSizeXpt` : mesh size near x-point for adaptation
+
 ---
 <u>**Output for XGC**</u>
 * `nodeFile` : To specify name of `.node` file in XGC format
@@ -144,7 +145,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`inter_curve_spacing_privateR`~ _(NOT SUPPORTED)_
 * ~`inter_curve_spacing_privateR_on`~ _(NOT SUPPORTED)_
 * ~`refineXpt_level`~ : (NOT SUPPORTED) The number of adjacent flux bands subject to adaptation from x-points
-* ~`meshSizeGradXpt`~ : (NOT SUPPORTED) Mesh size gradation near x-point for adaptation 
+* ~`maxAspectRatioXpt`~ : (NOT SUPPORTED) maximum aspect ratio allowed near x-points
 * ~`useAdapt`~ : (NOT SUPPORTED - Elements near x-points are always adapted/refined) Turning on/off adaptation near x-points
 * ~`addinfoFil`~ :  (NOT SUPPORTED) output to denote vertices on wall curves
 * ~`preadaptFile`~ : (NOT SUPPORTED) Simmetirx mesh file before adaptation
