@@ -1,5 +1,5 @@
 * `SimLic` [NULL] : path to a Simmetrix' Simmodsuite license file
-* `adv_log` 
+* `adv_log` [0] : Level of verbosity in screen. `1` is usually for users. `2` and more are usually for debugging purposes.
 ---
 <u>**Magnetic Field**</u>
 * `eqdskFile` [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file.
@@ -10,12 +10,12 @@
 <u>**Meshing Domain**</u>
 * `finite_domain_on` [0] : To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range
 * `finite_domain_including_SOL_on` [0] : To include SOL region (where unstructured triangular mesh is filled) in meshing regions.
-* `grid_bdry_psi1` [0] : To set inner boundary of psi for `finite_domain_on`. Note that specifying `0` includes axis. 
-* `grid_bdry_psi2` [1.2] : 
-* `grid_bdry_psi2hfs`
-* `drop_open_psi` : = drop_open_psi_norm; `grid_bdry_psi2` = 1. + drop_open_psi_norm;
-* `drop_open_psi_hfs` : = drop_open_psi_hfs_norm; `grid_bdry_psi2hfs` = 1. + drop_open_psi_hfs_norm;
-* `last_closed_psi`
+* `grid_bdry_psi1` [0] : To set inner boundary of normalized psi for `finite_domain_on`. Note that specifying `0` includes axis. 
+* `grid_bdry_psi2` [1.2] : To set outer boundary of normalized psi for `finite_domain_on`. 
+* `grid_bdry_psi2hfs` [0] : To control a boundary flux curve at high field side different with one at low field side.
+* `drop_open_psi` [0.2] : = drop_open_psi_norm; `grid_bdry_psi2` = 1. + drop_open_psi_norm;
+* `drop_open_psi_hfs` [-1e30] : = drop_open_psi_hfs_norm; `grid_bdry_psi2hfs` = 1. + drop_open_psi_hfs_norm;
+* `last_closed_psi` [1e30] : a psi (not-normalized) value to set boundary of magnetic field geometry given by `eqd`. works only if `eqd` is provided where a realistic wall boundary is not provided but just a square is. usually for concentric circular magnetic field geometry.
 ---
 <u>**Wall Model Control**</u>
 * `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
