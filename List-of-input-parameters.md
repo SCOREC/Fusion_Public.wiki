@@ -1,17 +1,17 @@
-* `SimLic`
-* `adv_log`
+* `SimLic` [NULL] : path to a Simmetrix' Simmodsuite license file
+* `adv_log` 
 ---
 <u>**Magnetic Field**</u>
-* `eqdskFile`
-* `reverse_psi`
+* `eqdskFile` [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file.
+* `reverse_psi` [0]
     * `0` (default) : Use `psi` value from `eqdskFile` as it is.
     * `1` : Multiply `-1` to `psi` value so that `psi` at minor axis (O-point) gets minimum value of psi in outboard midplane.
 ---
 <u>**Meshing Domain**</u>
-* `finite_domain_on`
-* `finite_domain_including_SOL_on`
-* `grid_bdry_psi1`
-* `grid_bdry_psi2`
+* `finite_domain_on` [0] : To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range
+* `finite_domain_including_SOL_on` [0] : To include SOL region (where unstructured triangular mesh is filled) in meshing regions.
+* `grid_bdry_psi1` [0] : To set inner boundary of psi for `finite_domain_on`. Note that specifying `0` includes axis. 
+* `grid_bdry_psi2` [1.2] : 
 * `grid_bdry_psi2hfs`
 * `drop_open_psi` : = drop_open_psi_norm; `grid_bdry_psi2` = 1. + drop_open_psi_norm;
 * `drop_open_psi_hfs` : = drop_open_psi_hfs_norm; `grid_bdry_psi2hfs` = 1. + drop_open_psi_hfs_norm;
@@ -92,7 +92,7 @@ _This function was implement to support two scale meshing such that finer mesh (
 * `intra_curve_spacing_small_variation` : intra-curve spacing jump condition is released 
 * `spacing_tolerance_absolute` : strict tolerance factor for intra-curve spacing
 * `spacing_tolerance_optimal` : optimal tolerance factor for intra-curve spacing
-* `num_phi_planes`
+* `num_phi_planes` [64] : number of poloidal planes (to be set in XGC). A parameter related to field-following feature. 
 * `step_normalized` : normalized step size for find_psi search (two point line search)
 * `step_radians` : step size in radian for searching next point for tracing a given flux curve
 * `max_step_meters` : limiting maximum step size in finding the nearest point for the given psi
