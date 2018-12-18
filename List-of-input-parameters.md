@@ -49,10 +49,10 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
         * `eq_tempi_x2` [0.775]
         * `eq_tempi_x3` [0.0]
 
-* `inter_curve_spacing` [0.1]
-* `inter_curve_spacing_min` [0.01]
-* `inter_curve_spacing_max` [0.05]
-* `inter_curve_spacing_sol` [0.01]
+* `inter_curve_spacing` [0.1] A value for inter-curve spacing. Please see `radial_uniform_meshing_unit` for its unit.
+* `inter_curve_spacing_min` [0.01] A value to set a minimum inter-curve spacing in meter unit
+* `inter_curve_spacing_max` [0.05] A value to set a maximum inter-curve spacing in meter unit
+* `inter_curve_spacing_sol` [0.01] A value to set inter-curve spacing for SOL in normalized psi unit.
 * `inter_curve_spacing_axis_forcing` [-0.1] : a normalized psi value to put one more flux curve right beside axis on outboard midplane. A negative value turns off this feature.
 * `random_start` [1] : to locate starting points of tracing flux curves randomly in poloidal direction on a flux curve near outboard midplane.
     * 1 (default) : random start
