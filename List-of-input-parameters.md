@@ -2,7 +2,7 @@
 * `adv_log` [0] : Level of verbosity in screen. `1` is usually for users. `2` and more are usually for debugging purposes.
 ---
 <u>**Magnetic Field**</u>
-* `eqdskFile` [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file.
+* `eqdskFile` [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file, which contains magnetic field information. Note that `eqd` doesn't have wall info. 
 * `reverse_psi` [0]
     * `0` (default) : Use `psi` value from `eqdskFile` as it is.
     * `1` : Multiply `-1` to `psi` value so that `psi` at minor axis (O-point) gets minimum value of psi in outboard midplane.
