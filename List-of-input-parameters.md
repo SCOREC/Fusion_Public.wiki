@@ -32,8 +32,11 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
     * 0 : Newton method
 * `search_newton_update_factor` [1.0] : to control an update parameter to set next trial point in newton search method
 ---
-<u>**RADIAL INTER-CURVE SPACING (for general)**</u>
-* `radial_uniform_meshing_unit` [1]
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
+
+<u>**RADIAL INTER-CURVE SPACING (in general)**</u>
+* A start point for tracing each closed flux surface curve inside of an inner separatrix is chosen along the outboard midplane, and for tracing each open flux surface curve outside of the inner separatrix is done along the wall boundary.
+* `radial_uniform_meshing_unit` [1] : To select a unit for radial meshing.  
     * for `radial_uniform_meshing_unit` = -1
         * `inter_curve_spacing_file` [NULL]
     * for `radial_uniform_meshing_unit` = 3
