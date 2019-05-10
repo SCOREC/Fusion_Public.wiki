@@ -7,6 +7,31 @@
     * `0` (default) : Use `psi` value from `eqdskFile` as it is.
     * `1` : Multiply `-1` to `psi` value so that `psi` at minor axis (O-point) gets minimum value of psi in outboard midplane.
 ---
+<u> **Meshing Domain**</u>
+
+The meshing domain needs the user to define the values of magnetic flux (psi) for the specified regions. psi value is a scalar field of poloidal magnetic flux defined on the entire domain for meshing. The meshing code presumes that the value of magnetic flux is minimum at the magnetic axis and is monotonically increasing from the axis to the boundary on the outboard plane. If the flux at the magnetic axis is minimum, it is set to ‘0’. Otherwise, it is set to '1'.
+* **finite_domain_on**: To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range. Set the value of  '0' to use this feature. 
+* **finite_domain_including_SOL_on**: To include scrape-off layer (SOL) region (where the unstructured triangular mesh is filled) in meshing regions. Set '0' to use this feature.
+* **grid_bdry_psi1**: To set the inner boundary of normalized psi for **finite_domain_on**. Note that specifying '0' includes axis.
+* **grid_bdry_psi2** : To set the outer boundary of normalized psi for **finite_domain_on**. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, so its default value is set to '1.13' in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from '0' to '1'. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from '1' to '1.13'.
+* **grid_bdry_psi2hfs**: To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. **“Note: Not supported in new code-Though it still appears in Simmodeler Fusion Tab”**
+* **drop_open_psi**  
+   * (Δpsi) = psi(1) - psi(sep)
+   * where psi(1) is magnetic flux value at the wall and psi(sep)is magnetic flux value at separatrix.
+   * Flux surface curves with larger psi than (drop_open_psi) + (psi at innermost separatrix) are not generated.
+   * This value is not optional and required for the generation of mesh. Its default value is set to '0.02' in Simmodeler Fusion Tab.
+* **drop_open_psi_hfs**
+   * The default drop_open_psi_hfs value is same as the given drop_open_psi value.
+   * This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
+   * This value is optional.
+* **last_closed_psi**
+   * Maximum magnetic flux by which flux surface curves are generated.
+   * a psi (not-normalized) value to set boundary of magnetic field geometry given by eqd. 
+   * Used only for concentric circular magnetic field geometry where x-point does not exist.
+   * Its default value is set '0.53' in Simmodeler Fusion Tab.
+* **Note: Apparently, **finite_domain_on** feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem.** 
+
+
 <u>**Meshing Domain**</u>
 * `finite_domain_on` [0] : To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range
 * `finite_domain_including_SOL_on` [0] : To include SOL region (where unstructured triangular mesh is filled) in meshing regions.
