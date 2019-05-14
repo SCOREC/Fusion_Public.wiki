@@ -14,7 +14,6 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 * **`finite_domain_including_SOL_on`**: To include scrape-off layer (SOL) region (where the unstructured triangular mesh is filled) in meshing regions. Set 0 to use this feature.
 * **`grid_bdry_psi1`**: To set the inner boundary of normalized psi for **`finite_domain_on`**. Note that specifying 0 includes axis.
 * **`grid_bdry_psi2`** : To set the outer boundary of normalized psi for **`finite_domain_on`**. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
-* **`grid_bdry_psi2hfs`**: To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. **`Note: Not supported in new code-Though it still appears in Simmodeler Fusion Tab`**
 * **`drop_open_psi`**  
    * (Δpsi) = psi(1) - psi(sep)
    * where psi(1) is magnetic flux value at the wall and psi(sep)is magnetic flux value at separatrix.
@@ -146,6 +145,73 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
    * Except **`subgrid_gradient_factor`**, rest of the parameters are same as explained in **`inter_curve_spacing`**.
    * **`subgrid_gradient_factor`** 
       * This factor is used to set a size of transition between a larger element of main grid and a smaller element of the subgrid.
+
+---
+<u>**Poloidal Intra Curve Spacing**</u>
+* Intra-curve spacing is the distance between vertices on the flux curves.
+* **`intra_curve_spacing_option`**
+   * Intra curve spacing can be set using two methods. The first one requires the users to define a value **`intra_curve_spacing`** in the unit format user selected. The other option is to provide an input file with the name **`intra_curve_spacing_file`**.
+   * For **`intra_curve_spacing_option`** < 0
+      * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter).
+   * The **`intra_curve_spacing_file`** does not require the user to provide all meshing points in conjunction with **`inter_curve_spacing_file`**. This feature has the ability to use linear interpolation from the given 1-D data. The data along the radial direction (x-axis) should be in increasing order.
+   * The format of the file is given in the figure below. In the figure, 5 is the number of radial positions, 0.1, 0.7, 0.9 and 1.2 are radial node positions, and 0.007, 0.005, 0.003 and 0.002 are the distances between the vertices of respective curves.
+   ```
+   5
+   0.1 0.007
+   0.7 0.005
+   0.9 0.003
+   1.2 0.002
+   ```
+* **`intra_curve_spacing`**
+   * The value of desired intra-curve spacing in the selected unit
+   * This option will be used when we are not using **`intra_curve_spacing_file`**.
+
+* **`intra_curve_spacing_xpt`(factor and range)**
+   * This parameter is used to change the intra-curve spacing near the X-point.
+   * The parameter uses an exponential function which can be defined as the function of the distance between the X-point and a tracing point. This function is used as the multiplication factor of intra-curve spacing.
+   * **`intra_curve_spacing_xpt_factor`**: A factor to increase the intra-curve spacing in 
+   * **`intra_curve_spacing_xpt_range`**: Effective range of the **`intra_curve_spacing_xpt_factor`**.
+   * **Note: This parameters is working fine in the code and can be used to increase the size of the elements near X-point.**
+
+* **`spacing_tolerance_absolute` & `spacing_tolerance_optimal`**
+   * This feature is used to identify if target distance is achieved or not (a normalized value, i.e. 0 < **`spacing_tolerance_optimal`**/ **`spacing_tolerance_absolute`** < 1 ).
+   * **`spacing_tolerance_absolute`** is defined as strict tolerance factor for **`intra_curve_spacing`**, while **`spacing_tolerance_optimal`** is optimal tolerance factor for **`intra_curve_spacing`**.
+   * The default value of **`spacing_tolerance_absolute`** is 0.61803398874989484820.
+   * The default value of **`spacing_tolerance_optimal`** is 0.5.
+
+* **`num_phi_planes`**
+   * Number of poloidal planes (to be set in XGC). A parameter related to the field-following feature.
+
+* **`step_normalized`**
+   * Normalized step size to find a point that has a given psi value in find_psi search (two-point line search).
+   * Its default value is set to 0.0125.
+
+* **`step_radians`**
+   * step size in radian for searching next point for tracing a given flux curve.
+   * Its default value is set to 0.00125.
+
+* **`max_step_meters`** 
+   * limiting maximum step size in finding the nearest point for the given psi.
+   * Its default value is set to 0.0025.
+
+* **`eqd_psi_factor`** 
+   * multiplication factor to psi values from the given **`eqd`** file.
+
+* **`vary_curve_spacing`**
+   * Its original purpose is to increase the size of intra_curve_spacing near X-point in the old documents. I tried to run it a few times and apparently it is also changing the intra_curve_spacing in the main domain.
+   * **`intra_curve_spacing_xpt_factor`** seems to be a better tool to increase the intra-curve spacing near X-point.
+   * Setting its value to 0 turns off this feature ( Default)
+   * Otherwise, **'intra_curve_spacing'** is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep. Where psi_sep is the value of psi at the separatrix. 
+
+---
+<u>**Refinement near X-point and Control of Wall Mesh**</u>
+* **`meshSizeWall`** [SHOULD BE GIVEN] 
+   * This parameter is used to adjust the size of the elements on the wall. 
+   * The unit used for it is centimeters.
+
+* **`meshSizeGradXpt`** 
+    * Mesh size gradation near X-point for adaptation. 
+    * 0.3 is forced if negative is given (for now)
 ---
 <u>**Wall Model Control**</u>
 * `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
@@ -161,101 +227,6 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
     * 1 (default) : Simplex method (+ newton)
     * 0 : Newton method
 * `search_newton_update_factor` [1.0] : to control an update parameter to set next trial point in newton search method
-
----
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
-
-<u>**RADIAL INTER-CURVE SPACING (in general)**</u>
-* A start point for tracing each closed flux surface curve inside of an inner separatrix is chosen along the outboard midplane, and for tracing each open flux surface curve outside of the inner separatrix is done along the wall boundary.
-* `radial_uniform_meshing_unit` [1] : To select a unit for radial meshing.  
-    * for `radial_uniform_meshing_unit` = -1
-        * `inter_curve_spacing_file` [NULL]
-    * for `radial_uniform_meshing_unit` = 3
-        * `ptl_mass_au` [2.01410178, Deuterium]
-        * `eq_tempi_shape` [1]
-            * for `eq_tempi_shape` = -1
-                * `eq_tempi_file` : Name of a text file containing user-specified temperature in eV unit (normalized psi, ion temperature in eV)
-                * `eq_tempi_file_xunit` [1] : 1:psi(default), 4:meter 
-        * `eq_tempi_v1` [1e3] : argument of the selected shape function 
-        * `eq_tempi_v2` [0.1e3]
-        * `eq_tempi_v3` [0.1e3]
-        * `eq_tempi_x1` [0.001]
-        * `eq_tempi_x2` [0.775]
-        * `eq_tempi_x3` [0.0]
-
-* `inter_curve_spacing` [0.1] A value for inter-curve spacing. Please see `radial_uniform_meshing_unit` for its unit.
-* `inter_curve_spacing_min` [0.01] A value to set a minimum inter-curve spacing in meter unit
-* `inter_curve_spacing_max` [0.05] A value to set a maximum inter-curve spacing in meter unit
-* `inter_curve_spacing_sol` [0.01] A value to set inter-curve spacing for SOL in normalized psi unit.
-* `inter_curve_spacing_axis_forcing` [-0.1] : a normalized psi value to put one more flux curve right beside axis on outboard midplane. A negative value turns off this feature.
-* `random_start` [1] : to locate starting points of tracing flux curves randomly in poloidal direction on a flux curve near outboard midplane.
-    * 1 (default) : random start
-    * 0 : starting points aligned on outboard midplane.
-
----
-<u>**RADIAL INTER-CURVE SPACING for Private Region**</u>
-* `fluxC_in_privateR_on` [0] : to create flux curves in private region
-
----
-<u>**RADIAL INTER-CURVE SPACING for Subgrid**</u>
-
-_This function was implemented to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions_
-
-_This feature or more flexibility than this subgrid feature can be covered by `radial_uniform_meshing_unit=-1` and `intra_curve_spacing_option=-1`. Considering `use_subgrid` is unstable (that means it is vulnerable for some cases) it is not recommended to use `use_subgrid`._
-
-Size with subgrid structure is structured in radial direction as below.
-```
-(`inter_curve_spacing`) -- `grid_bdry_psi1` --(`subgrid_gradient_factor`)-- `subgrid_bdry_psi1` --(`subgrid_inter_curve_spacing`)-- `subgrid_bdry_psi2` --(`subgrid_gradient_factor`)-- `grid_bdry_psi2` -- (`inter_curve_spacing`)
-```
-
-
-* `use_subgrid`
-* `subgrid_ptl_mass_au`
-* `subgrid_bdry_psi1`
-* `subgrid_bdry_psi2`
-* `subgrid_inter_curve_spacing`
-* `subgrid_inter_curve_spacing_min`
-* `subgrid_inter_curve_spacing_max`
-* `subgrid_gradient_factor`
-* `subgrid_inter_curve_spacing_unit`
-    * `eq_temps_shape`
-        * `eq_temps_v1`
-        * `eq_temps_v2`
-        * `eq_temps_v3`
-        * `eq_temps_x1`
-        * `eq_temps_x2`
-        * `eq_temps_x3`
-        * `eq_temps_file`
-        * `eq_temps_file_xunit`
-        * `subgrid_ptl_mass_au`
----
-<u>**POLOIDAL INTRA-CURVE SPACING**</u>
-* `intra_curve_spacing_option` [0]
-    * for `intra_curve_spacing_option` < 0
-        * `intra_curve_spacing_file` [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter) 
-    * for `intra_curve_spacing_option` = -2
-        * `intra_curve_spacing_propf_min` : minimum limit of a proportional factor in the intra-curve spacing function
-        * `intra_curve_spacing_propf_max` : maximum limit of a proportional factor in the intra-curve spacing function
-* `intra_curve_spacing` [0.01] : intra-curve spacing in the selected unit
-* `intra_curve_spacing_xpt_factor` [1.] : a factor to increase intra-curve spacing near x-point
-* `intra_curve_spacing_xpt_range` [-1.] : effecitve range of the intra_curve_spacing_xpt_factor
-* `intra_curve_spacing_small_variation` [0] : intra-curve spacing jump condition is released. 
-    * 0 (Default) : division factor of trial distance is x2 or /2 to find a next field-following vertex
-    * 1 : division factor is +=1 or -=1 to find a next field-following vertex
-* `spacing_tolerance_absolute` [0.61803398874989484820] : strict tolerance factor for intra-curve spacing
-* `spacing_tolerance_optimal` [0.5] : optimal tolerance factor for intra-curve spacing
-* `num_phi_planes` [64] : number of poloidal planes (to be set in XGC). A parameter related to field-following feature. 
-* `step_normalized` [0.0125] : normalized step size to find a point that has a given psi value in `find_psi` search (two point line search)
-* `step_radians` [0.00125] : step size in radian for searching next point for tracing a given flux curve
-* `max_step_meters` [0.0025] : limiting maximum step size in finding the nearest point for the given psi
-* `eqd_psi_factor` [1.0] : multiplication factor to psi values from the given eqd file
-* `vary_curve_spacing` [0] : to get increased intra_curve_spacing near x-point
-    * 0 (Default) : turn off this feature
-    * Otherwise, intra_curve_spacing is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep.
----
-<u>**Refinement near X-point and Control of Wall Mesh**</u>
-* `meshSizeWall` [SHOULD BE GIVEN] : mesh size at wall. `cm` unit. 
-* `meshSizeGradXpt` [0.3] : Mesh size gradation near x-point for adaptation. 0.3 is forced if negative is given (for now)
 
 ---
 <u>**Output for XGC**</u>
@@ -304,3 +275,8 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`distance_factor_vtx_adjacent2wall`~
 * ~`meshSizeGrad`~ : mesh gradation from edge to wall
 * ~`meshSizeXpt`~ : mesh size near x-point for adaptation - Role of this parameter is now taken over by meshSizeGradXpt (Simmetrix update)
+* ~`maxAspectRatioXpt`~ : I tried to run it with multiples cases and values, but it seems to not work anymore.
+* ~`grid_bdry_psi2hfs`~ : To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. 
+* ~`ptl_mass_au`~
+* ~`intra_curve_spacing_propf_min`~
+* ~`intra_curve_spacing_propf_min`~
