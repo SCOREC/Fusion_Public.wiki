@@ -12,8 +12,8 @@
 The meshing domain needs the user to define the values of magnetic flux (psi) for the specified regions. psi value is a scalar field of poloidal magnetic flux defined on the entire domain for meshing. The meshing code presumes that the value of magnetic flux is minimum at the magnetic axis and is monotonically increasing from the axis to the boundary on the outboard plane. If the flux at the magnetic axis is minimum, it is set to 0. Otherwise, it is set to 1.
 * **`finite_domain_on`**: To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range. Set the value of  0 to use this feature. 
 * **`finite_domain_including_SOL_on`**: To include scrape-off layer (SOL) region (where the unstructured triangular mesh is filled) in meshing regions. Set 0 to use this feature.
-* **`grid_bdry_psi1`**: To set the inner boundary of normalized psi for `finite_domain_on`. Note that specifying 0 includes axis.
-* **`grid_bdry_psi2`** : To set the outer boundary of normalized psi for `finite_domain_on`. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
+* **`grid_bdry_psi1`**: To set the inner boundary of normalized psi for **`finite_domain_on`**. Note that specifying 0 includes axis.
+* **`grid_bdry_psi2`** : To set the outer boundary of normalized psi for **`finite_domain_on`**. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
 * **`grid_bdry_psi2hfs`**: To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. **`Note: Not supported in new code-Though it still appears in Simmodeler Fusion Tab`**
 * **`drop_open_psi`**  
    * (Δpsi) = psi(1) - psi(sep)
@@ -32,8 +32,8 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 * **Note: Apparently, **`finite_domain_on`** feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem.** 
 
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="80%">
-
-               Illustration of drop_open_psi value
+                             
+                           Illustration of drop_open_psi value
 
 ---
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
@@ -57,7 +57,7 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
          * **`eq_tempi_shape`** =4: Modified Tanh 
          * **`eq_tempi_shape`** =5: Modified Exponential
 
-      * **`eq_tempi_x1`**, **`eq_tempi_x2`**, **`eq_tempi_x3`**, **`eq_tempi_v1`**, **`eq_tempi_v2`**, **`eq_tempi_v3**`: parameters corresponding to the selected **`eq_tempi_shape`** profile.
+      * **`eq_tempi_x1`**, **`eq_tempi_x2`**, **`eq_tempi_x3`**, **`eq_tempi_v1`**, **`eq_tempi_v2`**, **`eq_tempi_v3`**: parameters corresponding to the selected **`eq_tempi_shape`** profile.
       * **`eq_tempi_file`**: A file name for ion temperature profile eqd format (".prf" extension). Only effective when **`eq_tempi_shape`** = -1
    * **`radial_uniform_meshing_unit`** = 4, for constant real distance (Uni: meter)
    * **`radial_uniform_meshing_unit`** = -1, for normalized psi unit in a text file
@@ -77,6 +77,75 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
          0.7
          0.9
          ```
+         * _File Format where 5 is the number of radial positions, and 0.1-0.9 are radial node positions_	
+
+
+* **`Inter_curve_spacing`**
+   * It is defined as the interval size between adjacent flux curves as outboard midplane.
+   * If an external file for the **`inter_curve_spacing`** is given (**`radial_uniform_meshing_unit`** = -1), the user does not need to specify this value.
+   * For psi related units (**`radial_uniform_meshing_unit`** = 1 and 2), **`inter_curve_spacing`** interprets an input value as normalized by (psi at separatrix – psi at axis)
+   * For example, if the inter_curve_spacing = 0.1, the interval size should be 0.1* (psi at separatrix – psi at axis).
+   * For the gyroradius units (radial_uniform_meshing_unit = 3), inter_curve_spacing is a multiplication factor to local gyroradius size.
+   * For the absolute value unit (radial_uniform_meshing_unit = 4), inter curve spacing is interval size in the real distance (i.e. meter)
+   * The default value is set to 0.1 for **`inter_curve_spacing`** (**`radial_unifrom_meshing_unit`** = 1, constant delta psi)  in Simmodeler Fusion Tab.
+   * Note that a change in **`inter_curve_spacing`** generally requires the change of **`inter_curve_spacing_min`** and **`inter_curve_spacing_max`**.
+
+* **`inter_curve_spacing_min & inter_curve_spacing_max`**
+   * **`inter_curve_spacing_min`** is the minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves. Its default value is set to 0.02 in meter unit in Simmodeler Fusion Tab.
+   * **`inter_curve_spacing_max`** is the maximum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves. Its default value is set to 0.05 in the meter unit in Simmodeler Fusion Tab.
+   * **`inter_curve_spacing_min`** < **`inter_curve_spacing`**  < **`inter_curve_spacing_max`**
+   * Note that the unit for **`inter_curve_spacing_min`** and **`inter_curve_spacing_max`** is meter. The input values should not be confused with the **`inter_curve_spacing`** which is using one of 5 available unit options.
+
+* **`inter_curve_spacing_sol`**
+   * This parameter is used to set a different value of **`inter_curve_spacing`** for the scrape-off-layer (SOL) in normalized psi unit. SOL is the region outside of the outermost separatrix.
+
+* **`inter_curve_spacing_axis_forcing`**
+   * This parameter is used to set a distance between the axis and its adjacent radial node (i.e. the first next point from the axis) on outboard midplane.
+   * The conditions for axis forcing are
+      * If **`inter_curve_spacing_axis_forcing`** is greater than 0, then the radial position of the second point from the axis will be greater than the addition of radial position of the first point from the axis and **`inter_curve_spacing_minimum`**.
+      * Otherwise, the radial position of the first next point from the axis will be greater than **`inter_curve_spacing_minimum`**.
+
+* **`random_start`**
+   * There are two options available to set the starting position for curve generation. The first one is “random” and the other one is “not random”.
+   * **Random** (default): Starting points of the curve generation for closed flux surfaces are randomly shifted along the corresponding flux surfaces from the outboard midplane.  Set **`random_start`** to 1 for the random start.
+   * **Not Random**: Starting points of the curve generation for closed flux surfaces are aligned in the outboard midplane. Set **`random_start`** to 0 for non-random start.
+
+* **`fluxC_in_privateR_on`**
+   * To create flux curves in private region.
+   * Set **`fluxC_in_privateR_on`** to 1 to use this feature.
+
+* **Radial Inter-Curve Spacing for Subgrid**
+
+   * This function was implemented to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions
+   * This feature or more flexibility than this subgrid feature can be covered by **`radial_uniform_meshing_unit`=-1** and **`intra_curve_spacing_option`**=-1. Considering use_subgrid is unstable (that means it is vulnerable for some cases) it is not recommended to use **`use_subgrid`**.
+
+   * Size with subgrid structure is structured in radial direction as below.
+   ```
+   (`inter_curve_spacing`) -- `grid_bdry_psi1` --(`subgrid_gradient_factor`)-- `subgrid_bdry_psi1` -- 
+   (`subgrid_inter_curve_spacing`)-- `subgrid_bdry_psi2` --(`subgrid_gradient_factor`)-- `grid_bdry_psi2` -- 
+   (`inter_curve_spacing`)
+   ```
+
+   * **`use_subgrid`**
+   * **`subgrid_bdry_psi1`**
+   * **`subgrid_bdry_psi2`**
+   * **`subgrid_inter_curve_spacing`**
+   * **`subgrid_inter_curve_spacing_min`**
+   * **`subgrid_inter_curve_spacing_max`**
+   * **`subgrid_gradient_factor`**
+   * **`subgrid_inter_curve_spacing_unit`**
+   * **`eq_temps_shape`**
+        * **`eq_temps_v1`**
+        * **`eq_temps_v2`**
+        * **`eq_temps_v3`**
+        * **`eq_temps_x1`**
+        * **`eq_temps_x2`**
+        * **`eq_temps_x3`**
+        * **`eq_temps_file`**
+        * **`eq_temps_file_xunit`**
+   * Except **`subgrid_gradient_factor`**, rest of the parameters are same as explained in **`inter_curve_spacing`**.
+   * **`subgrid_gradient_factor`** 
+      * This factor is used to set a size of transition between a larger element of main grid and a smaller element of the subgrid.
 ---
 <u>**Wall Model Control**</u>
 * `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
@@ -130,7 +199,7 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 ---
 <u>**RADIAL INTER-CURVE SPACING for Subgrid**</u>
 
-_This function was implement to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions_
+_This function was implemented to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions_
 
 _This feature or more flexibility than this subgrid feature can be covered by `radial_uniform_meshing_unit=-1` and `intra_curve_spacing_option=-1`. Considering `use_subgrid` is unstable (that means it is vulnerable for some cases) it is not recommended to use `use_subgrid`._
 
