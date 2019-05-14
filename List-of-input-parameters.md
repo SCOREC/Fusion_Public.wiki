@@ -18,7 +18,6 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 * **`drop_open_psi`**  
    * (Δpsi) = psi(1) - psi(sep)
    * where psi(1) is magnetic flux value at the wall and psi(sep)is magnetic flux value at separatrix.
-   *
    * Flux surface curves with larger psi than (drop_open_psi) + (psi at innermost separatrix) are not generated.
    * This value is not optional and required for the generation of mesh. Its default value is set to 0.02 in Simmodeler Fusion Tab.
 * **`drop_open_psi_hfs`**
@@ -36,6 +35,48 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 
                Illustration of drop_open_psi value
 
+---
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
+
+<u>**Radial Inter Curve Spacing**</u>
+* Radial inter curve spacing is the spacing between the flux curves along the radius of the domain. The illustration of radial and poloidal spacings are presented in the figure above.
+* A start point for tracing each closed flux surface curve inside of an inner separatrix is chosen along the outboard midplane, and for tracing each open flux surface curve outside of the inner separatrix is done along the wall boundary.
+* **`radial_uniform_meshing_unit`**
+   * To select a unit of uniformity in radial meshing. 
+   * There are 5 options available for radial uniform meshing unit.
+   * **`radial_uniform_meshing_unit`** = 1, for constant delta psi (default) 
+   * **'radial_uniform_meshing_unit'** = 2, for Constant delta sqrt (psi)
+   * **`radial_uniform_meshing_unit`** = 3, for Ion gyroradius size
+      * It is defined by local ion gyroradius size. A user needs to define the ion temperature (Ti) profile in detail. 
+      * **'eq_tempi_shape'**: 
+         * **`eq_tempi_shape`** =-1: Reading a file in XGC1 eqd format (“.prf extension)
+         * **`eq_tempi_shape`** =0: Constant 
+         * **`eq_tempi_shape`** =1: Tanh
+         * **`eq_tempi_shape`** =2: Linear
+         * **`eq_tempi_shape`** =3: Exponential 
+         * **`eq_tempi_shape`** =4: Modified Tanh 
+         * **`eq_tempi_shape`** =5: Modified Exponential
+
+      * **`eq_tempi_x1`**, **`eq_tempi_x2`**, **`eq_tempi_x3`**, **`eq_tempi_v1`**, **`eq_tempi_v2`**, **`eq_tempi_v3**`: parameters corresponding to the selected **`eq_tempi_shape`** profile.
+      * **`eq_tempi_file`**: A file name for ion temperature profile eqd format (".prf" extension). Only effective when **`eq_tempi_shape`** = -1
+   * **`radial_uniform_meshing_unit`** = 4, for constant real distance (Uni: meter)
+   * **`radial_uniform_meshing_unit`** = -1, for normalized psi unit in a text file
+      * User needs to provide a text file where inter_curve_spacing is defined in normalized psi units.
+      * The user file name should be denoted with **`inter_curve_spacing`** file in the input file. Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.
+      * Note that 1 corresponds to the innermost separatrix.
+      * The file format should follow the following format.
+         * The number of following radial position data.
+         * Radial node positions in normalized psi unit (i.e. range from 0 to 1)
+         * See the example below.
+
+         ```
+         5
+         0.1
+         0.3
+         0.5
+         0.7
+         0.9
+         ```
 ---
 <u>**Wall Model Control**</u>
 * `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
