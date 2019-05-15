@@ -1,5 +1,6 @@
 * **`SimLic`** [NULL] : path to a Simmetrix Simmodsuite license file
 * **`adv_log`** [0] : Level of verbosity in screen. `1` is usually for users. `2` and more are usually for debugging purposes.
+
 ---
 <u>**Magnetic Field**</u>
 * **`eqdskFile`** [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file, which contains magnetic field information. Note that `eqd` doesn't have wall info. 
@@ -30,9 +31,9 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
    * Its default value is set 0.53 in Simmodeler Fusion Tab.
 * **Note: Apparently, **`finite_domain_on`** feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem.** 
 
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="80%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="60%">
                              
-                           Illustration of drop_open_psi value
+           Illustration of drop_open_psi value
 
 ---
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
