@@ -152,7 +152,7 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 * **`intra_curve_spacing_option`**
    * Intra curve spacing can be set using two methods. The first one requires the users to define a value **`intra_curve_spacing`** in the unit format user selected. The other option is to provide an input file with the name **`intra_curve_spacing_file`**.
    * For **`intra_curve_spacing_option`** < 0
-      * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (nomralized psi, meter).
+      * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (normalized psi, meter).
    * The **`intra_curve_spacing_file`** does not require the user to provide all meshing points in conjunction with **`inter_curve_spacing_file`**. This feature has the ability to use linear interpolation from the given 1-D data. The data along the radial direction (x-axis) should be in increasing order.
    * The format of the file is given in the figure below. In the figure, 5 is the number of radial positions, 0.1, 0.7, 0.9 and 1.2 are radial node positions, and 0.007, 0.005, 0.003 and 0.002 are the distances between the vertices of respective curves.
    ```
@@ -214,8 +214,8 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
     * 0.3 is forced if negative is given (for now)
 ---
 <u>**Wall Model Control**</u>
-* `limiterFile` : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
-* `parallel_cutoff` [0.999975] : A factor to decide if given three points are on a straight line or not.
+* **`limiterFile`** : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
+* **`parallel_cutoff`** [0.999975] : A factor to decide if given three points are on a straight line or not.
     * If 1 - `parallel_cutoff` < Sin ( 3 points ) : considered as a geometric corner
     * Otherwise, 3 points are considered on a straight line.
 ---
@@ -223,34 +223,34 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 
 _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 
-* `search_critical_point_option` [1] : to choose a method to find critical points.
+* **`search_critical_point_option`** [1] : to choose a method to find critical points.
     * 1 (default) : Simplex method (+ newton)
     * 0 : Newton method
-* `search_newton_update_factor` [1.0] : to control an update parameter to set next trial point in newton search method
+* **`search_newton_update_factor`** [1.0] : to control an update parameter to set next trial point in newton search method
 
 ---
 <u>**Output for XGC**</u>
-* `nodeFile` : To specify name of `.node` file in XGC format
-* `elmFile` : To specify name of `.ele` file in XGC format
-* `addinfoflxFile` : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
-* `output_xgc` : output control of XGC format (.node, .ele)
+* **`nodeFile`** : To specify name of `.node` file in XGC format
+* **`elmFile`** : To specify name of `.ele` file in XGC format
+* **`addinfoflxFile`** : To specify name of **`.flx.aif`** that provides vertices on flux curves and the other remaining vertices for flux surface average
+* **`output_xgc`** : output control of XGC format (.node, .ele)
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
-* `waveio_on`
-* `waveio_psinorm`
-* `waveio_rot_tor`
-* `waveio_outfile`
+* **`waveio_on`**
+* **`waveio_psinorm`**
+* **`waveio_rot_tor`**
+* **`waveio_outfile`**
 ---
 <u>**Accuracy Control**</u>
 _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II by finding a minimal set of error tolerance. currently some of those are redundant_
-* `tolerance_psi_deriv` [1e-10] : = epsilon_deriv;
-* `tolerance_psi` [1e-8] : = epsilon_psi;
-* `tolerance_psi_abs` [1e-8] : = epsilon_psi_abs;
-* `tolerance_rel` [1e-8] : = epsilon_rel;
-* `epsilon_rel` [1e-8]
-* `tolerance_meters` [5e-10] : = epsilon_meters_small;  
-* `epsilon_meter_abs` [1e-5]
-* `epsilon_norm_psiplan_pr` [-1]
+* **`tolerance_psi_deriv`** [1e-10] : = epsilon_deriv;
+* **`tolerance_psi`** [1e-8] : = epsilon_psi;
+* **`tolerance_psi_abs`** [1e-8] : = epsilon_psi_abs;
+* **`tolerance_rel`** [1e-8] : = epsilon_rel;
+* **`epsilon_rel`** [1e-8]
+* **`tolerance_meters`** [5e-10] : = epsilon_meters_small;  
+* **`epsilon_meter_abs`** [1e-5]
+* **`epsilon_norm_psiplan_pr`** [-1]
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
