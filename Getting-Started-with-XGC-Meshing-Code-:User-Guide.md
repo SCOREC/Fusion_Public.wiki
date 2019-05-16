@@ -29,7 +29,7 @@
    * module load gcc/4.9.2 mpich3 parmetis
 * Provide the path of your executable and run it. In my case, the path is
    * /lore/riazu/Fusion/install/bin/xgc_meshgen
-* The final model and resulted mesh are saved into the working directory. The extension of the model is .smd and for mesh, it is .sms. The mesh files are also saved in vtk format for visualization in Paraview.
+* The final model and resulted mesh are saved into the working directory. The extension of the model is **`.smd`** and for mesh, it is **`.sms`**. The mesh files are also saved in **`vtk`** format for visualization in Paraview.
 * The results obtained were from default settings. To change any parameters, simply open the xgc_mesh_in file and edit it. For Example, the default inter_curve_spacing was 0.04. Just replace this 0.04 with the new value to modify the inter-curve spacing of the mesh.
 * Rerun the executable  xgc_meshgen to get a modified mesh.
 * A sample xgc_mesh_in is provided below.
@@ -126,5 +126,60 @@
    !nodeFile xgc.node
    !elmFile xgc.ele
    ```
+
+## 5.2. Simmodeler Fusion Tab
+* This section will cover the steps for the generation of the mesh using the Simmodeler Fusion Tab. Follow the procedure provided below for the generation of the mesh in Simmodler Fusion Tab.
+* Open Simmodeler by loading the latest modules available. To open the Simmodeler using the terminal follow the steps given below.
+   * \>> module load simmetrix/simModeler/8.0-190222
+   * \>> module load simmetrix-simmodsuite/14.0-190402dev
+   * \>> simmodeler
+
+* Check the modules available before loading to make sure that you are using the latest versions.
+<img src="https://github.com/usmanriaz07/Figures/blob/master/Simmodeler.png" width="100%">
+
+
+* To open Simmodeler Fusion Tab, click on the Fusion tab on the menu bar.
+* In the Fusion tab, click on the XGC to open the input/output parameters interface.
+* Select the XGC mesh generation executable.
+* After selecting XGC executable, the user needs to provide a **`eqdsk`** file.
+* The eqdsk file can be found in the sample test case directories. For example, for the test case D-g096333.03337, the eqdsk below can be found using the link below.
+   * /Fusion_Public/samples/D-g096333.03337
+* After both the inputs have been provided, move to the Meshing parameters by using the drop-down menu to modify any meshing parameter.
+* Click on “Apply” at the bottom right corner to use the default values to generate a mesh.
+* The steps to generate the mesh and default mesh can be found in the figures below. 
+
+<img src="https://github.com/usmanriaz07/Figures/blob/master/Fusion%20Tab.png" width="60%">
+
+---
+<img src="https://github.com/usmanriaz07/Figures/blob/master/I-O(Fusion2).png" width="60%">
+
+---
+<img src="https://github.com/usmanriaz07/Figures/blob/master/Step-7.png" width="60%">
+
+---
+<img src="https://github.com/usmanriaz07/Figures/blob/master/apply.png" width="60%">
+
+---
+<img src="https://github.com/usmanriaz07/Figures/blob/master/Default%20Mesh.png" width="60%">
+
+* The final model and resulted mesh are saved into the working directory. The extension of the model is **`.smd`** and for mesh, it is **`.sms`**. The user can access to these models and meshes anytime to make any desired changes. 
+
+# 6. Brief Introduction to Tokamak Components
+* A 2D model of Tokamak along its details are presented in the figure below. In the figure, the components labeled from 0 to 6 are physics components and components labeled from 7 to 12 are physical components of the geometry.
+
+<img src="https://github.com/usmanriaz07/Figures/blob/master/Tokamak-2d.png" width="60%">
+
+* Geometric components of the fusion reactor. The model components include the (0) magnetic axis, (1) open magnetic flux curves, (2) closed magnetic flux curves, (3) separatrices, (4) scrape-off layer, (5) plasma core, (6) X-points, (7) vacuum vessel, (8) wall area, (9) plasma area, (10) vacuum boundary, (11) outer wall boundary, (12) Inner wall boundary [Reference 1]
+
+## 6.1.	Physics Components
+* The components from 0 to 6 in the figure are the physics components that need to be defined for the meshing requirements. The component 0 shows the magnetic axis of the toroidal magnetic field of the tokamak. The components 1 and 2 are open and closed magnetic flux respectively. The magnetic flux curves in the scrape-off layer (4 in the figure) ends at diverters/limiters and are not closed at the limiter ends as can be seen in the figure. However, the magnetic flux curves inside of the separatrix (3 in the figure) are closed-ended. These magnetic flux lines between the separatrix and magnetic axis form non-intersecting loops.  The component 3 in the figure is called separatrix and it divides the 2d face between two components, scrape-off layer and plasma core (5 in the figure). The scrape-off layer is the area between the separatrix and the inner wall boundary (12 in the figure). The magnetic flux curves touch the wall boundary in this scrape-off area. The component 5 is the plasma core. This is the area inside between the separatrix and the magnetic axis. The component 6 is the X-point which is a diverging point for the magnetic flux curve on the separatrix. The magnetic flux curves in the scrape-off area intersect with the wall boundary in a region close to this X-point.
+
+## 6.2. Physical Components
+* The components from 7 to 12 in the figure are the physical components of the tokamak geometry. The component 7 in the figure is vacuum vessel. It is the main vessel that contains the wall boundary and a vacuum is maintained in it. The component 9, 11 and 12 in the figure are wall area, outer wall boundary and inner wall boundary respectively. The component 9 is the plasma area which consists of both the plasma core and the plasma in the scrape-off layer. The plasma area exists in the area inside of the wall boundary. The component 10 is the vacuum boundary and is the outermost part of the Tokamak. 
+
+* The details can be found in the Reference 1.
+
+# Reference
+* [1] F. Zhang et al., “Mesh generation for confined fusion plasma simulation,” Eng. Comput., vol. 32, no. 2, pp. 285–293, Apr. 2016.
 
 
