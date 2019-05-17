@@ -135,7 +135,7 @@
    * \>> simmodeler
 
 * Check the modules available before loading to make sure that you are using the latest versions.
-<img src="https://github.com/usmanriaz07/Figures/blob/master/Simmodeler.png" width="100%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Simmodeler.png" width="100%">
 
 
 * To open Simmodeler Fusion Tab, click on the Fusion tab on the menu bar.
@@ -148,26 +148,26 @@
 * Click on “Apply” at the bottom right corner to use the default values to generate a mesh.
 * The steps to generate the mesh and default mesh can be found in the figures below. 
 
-<img src="https://github.com/usmanriaz07/Figures/blob/master/Fusion%20Tab.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Fusion%20Tab.png" width="60%">
 
 ---
-<img src="https://github.com/usmanriaz07/Figures/blob/master/I-O(Fusion2).png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/I-O(Fusion2).png" width="60%">
 
 ---
-<img src="https://github.com/usmanriaz07/Figures/blob/master/Step-7.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop%20down%20menu.png" width="60%">
 
 ---
-<img src="https://github.com/usmanriaz07/Figures/blob/master/apply.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/apply.png" width="60%">
 
 ---
-<img src="https://github.com/usmanriaz07/Figures/blob/master/Default%20Mesh.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Default%20Mesh.png" width="60%">
 
 * The final model and resulted mesh are saved into the working directory. The extension of the model is **`.smd`** and for mesh, it is **`.sms`**. The user can access to these models and meshes anytime to make any desired changes. 
 
 # 6. Brief Introduction to Tokamak Components
 * A 2D model of Tokamak along its details are presented in the figure below. In the figure, the components labeled from 0 to 6 are physics components and components labeled from 7 to 12 are physical components of the geometry.
 
-<img src="https://github.com/usmanriaz07/Figures/blob/master/Tokamak-2d.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Tokamak-2d.png" width="60%">
 
 * Geometric components of the fusion reactor. The model components include the (0) magnetic axis, (1) open magnetic flux curves, (2) closed magnetic flux curves, (3) separatrices, (4) scrape-off layer, (5) plasma core, (6) X-points, (7) vacuum vessel, (8) wall area, (9) plasma area, (10) vacuum boundary, (11) outer wall boundary, (12) Inner wall boundary [Reference 1]
 
