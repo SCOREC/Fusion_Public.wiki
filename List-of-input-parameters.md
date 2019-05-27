@@ -1,20 +1,26 @@
-* **`SimLic`** [NULL] : path to a Simmetrix SimModSuite license file
-* **`adv_log`** [0] : Level of verbosity in screen. `1` is usually for users. `2` and more are usually for debugging purposes.
+* **`SimLic`** [NULL]  
+   * Path to a Simmetrix SimModSuite license file
+* **`adv_log`** [0] 
+   * Level of verbosity in screen. 1 is usually for users. 2 and more are usually for debugging purposes.
 
 ---
 <u>**Magnetic Field**</u>
-* **`eqdskFile`** [NULL] : name of `geqdsk` (usually a file name starts with `g`) or `eqd` (usually a file extension is `.eqd`) file, which contains magnetic field information. Note that `eqd` doesn't have wall info. 
+* **`eqdskFile`** [NULL] 
+   * Name of geqdsk (usually a file name starts with) or eqd (usually a file extension is .eq`) file, which contains magnetic field information. Note that eqd doesn't have wall info. 
 * **`reverse_psi`** [0]
-    * `0` (default) : Use `psi` value from `eqdskFile` as it is.
-    * `1` : Multiply `-1` to `psi` value so that `psi` at minor axis (O-point) gets minimum value of psi in outboard midplane.
+    * 0 (default) : Use psi value from eqdskFile as it is.
+    * 1 : Multiply -1 to psi value so that psi at minor axis (O-point) gets minimum value of psi in outboard midplane.
 ---
 <u> **Meshing Domain**</u>
-
-The meshing domain needs the user to define the values of magnetic flux (psi) for the specified regions. psi value is a scalar field of poloidal magnetic flux defined on the entire domain for meshing. The meshing code presumes that the value of magnetic flux is minimum at the magnetic axis and is monotonically increasing from the axis to the boundary on the outboard plane. If the flux at the magnetic axis is minimum, it is set to 0. Otherwise, it is set to 1.
-* **`finite_domain_on`**: To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range. Set the value of  0 to use this feature. 
-* **`finite_domain_including_SOL_on`**: To include scrape-off layer (SOL) region (where the unstructured triangular mesh is filled) in meshing regions. Set 0 to use this feature.
-* **`grid_bdry_psi1`**: To set the inner boundary of normalized psi for **`finite_domain_on`**. Note that specifying 0 includes axis.
-* **`grid_bdry_psi2`** : To set the outer boundary of normalized psi for **`finite_domain_on`**. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
+   * The meshing domain needs the user to define the values of magnetic flux (psi) for the specified regions. psi value is a scalar field of poloidal magnetic flux defined on the entire domain for meshing. The meshing code presumes that the value of magnetic flux is minimum at the magnetic axis and is monotonically increasing from the axis to the boundary on the outboard plane. If the flux at the magnetic axis is minimum, it is set to 0. Otherwise, it is set to 1.
+* **`finite_domain_on`**[0]
+   * To create mesh on part of the given domain (usually a whole Tokamak) by specifying psi range.  
+* **`finite_domain_including_SOL_on`** [0] 
+   * To include scrape-off layer (SOL) region (where the unstructured triangular mesh is filled) in meshing regions. 
+* **`grid_bdry_psi1`**
+   * To set the inner boundary of normalized psi for finite_domain_on. Note that specifying 0 includes axis.
+* **`grid_bdry_psi2`**  
+   * To set the outer boundary of normalized psi for finite_domain_o`. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
 * **`drop_open_psi`**  
    * (Δpsi) = psi(1) - psi(sep)
    * where psi(1) is magnetic flux value at the wall and psi(sep)is magnetic flux value at separatrix.
@@ -26,98 +32,78 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
    * This value is optional.
 * **`last_closed_psi`**
    * Maximum magnetic flux by which flux surface curves are generated.
-   * a psi (not-normalized) value to set the boundary of magnetic field geometry given by `eqd`. 
+   * a psi (not-normalized) value to set the boundary of magnetic field geometry given by eqd. 
    * Used only for concentric circular magnetic field geometry where x-point does not exist.
-   * Its default value is set 0.53 in Simmodeler Fusion Tab.
-* **Note: Apparently, **`finite_domain_on`** feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem.** 
-
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/drop_open_psi.png" width="60%">
-                             
-           Illustration of drop_open_psi value
+   * **Note:** Apparently, finite_domain_on feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem. 
 
 ---
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/meshing_direction.png" width="80%">
-
 <u>**Radial Inter Curve Spacing**</u>
 * Radial inter curve spacing is the spacing between the flux curves along the radius of the domain. The illustration of radial and poloidal spacings are presented in the figure above.
 * A start point for tracing each closed flux surface curve inside of an inner separatrix is chosen along the outboard midplane, and for tracing each open flux surface curve outside of the inner separatrix is done along the wall boundary.
 * **`radial_uniform_meshing_unit`**
    * To select a unit of uniformity in radial meshing. 
    * There are 5 options available for radial uniform meshing unit.
-   * **`radial_uniform_meshing_unit`** = 1, for constant delta psi (default) 
-   * **'radial_uniform_meshing_unit'** = 2, for Constant delta sqrt (psi)
-   * **`radial_uniform_meshing_unit`** = 3, for Ion gyroradius size
+   * radial_uniform_meshing_unit = 1, for constant delta psi (default) 
+   * radial_uniform_meshing_unit = 2, for Constant delta sqrt (psi)
+   * radial_uniform_meshing_unit = 3, for Ion gyroradius size
       * It is defined by local ion gyroradius size. A user needs to define the ion temperature (Ti) profile in detail. 
-      * **'eq_tempi_shape'**: 
-         * **`eq_tempi_shape`** =-1: Reading a file in XGC1 eqd format (“.prf extension)
-         * **`eq_tempi_shape`** =0: Constant 
-         * **`eq_tempi_shape`** =1: Tanh
-         * **`eq_tempi_shape`** =2: Linear
-         * **`eq_tempi_shape`** =3: Exponential 
-         * **`eq_tempi_shape`** =4: Modified Tanh 
-         * **`eq_tempi_shape`** =5: Modified Exponential
+      * **`eq_tempi_shape`**: 
+         * eq_tempi_shape =-1: Reading a file in XGC1 eqd format (“.prf extension)
+         * eq_tempi_shape =0: Constant 
+         * eq_tempi_shape =1: Tanh
+         * eq_tempi_shape =2: Linear
+         * eq_tempi_shape =3: Exponential 
+         * eq_tempi_shape =4: Modified Tanh 
+         * eq_tempi_shape =5: Modified Exponential
 
-      * **`eq_tempi_x1`**, **`eq_tempi_x2`**, **`eq_tempi_x3`**, **`eq_tempi_v1`**, **`eq_tempi_v2`**, **`eq_tempi_v3`**: parameters corresponding to the selected **`eq_tempi_shape`** profile.
-      * **`eq_tempi_file`**: A file name for ion temperature profile eqd format (".prf" extension). Only effective when **`eq_tempi_shape`** = -1
-   * **`radial_uniform_meshing_unit`** = 4, for constant real distance (Uni: meter)
-   * **`radial_uniform_meshing_unit`** = -1, for normalized psi unit in a text file
+      * `eq_tempi_x1`, `eq_tempi_x2`, `eq_tempi_x3`, `eq_tempi_v1`, `eq_tempi_v2`, `eq_tempi_v3`: parameters corresponding to the selected `eq_tempi_shape` profile.
+      * **`eq_tempi_file`**: A file name for ion temperature profile eqd format (".prf" extension). Only effective when eq_tempi_shape = -1
+   * radial_uniform_meshing_unit = 4, for constant real distance (Unit: meter)
+   * radial_uniform_meshing_unit = -1, for normalized psi unit in a text file
       * User needs to provide a text file where inter_curve_spacing is defined in normalized psi units.
-      * The user file name should be denoted with **`inter_curve_spacing`** file in the input file. Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.
+      * The user file name should be denoted with inter_curve_spacing file in the input file. Note that regardless of data in the given file, 0 (axis) and 1 (inner separatrix curve) are always considered.
       * Note that 1 corresponds to the innermost separatrix.
       * The file format should follow the following format.
          * The number of following radial position data.
          * Radial node positions in normalized psi unit (i.e. range from 0 to 1)
-         * See the example below.
-
-         ```
-         5
-         0.1
-         0.3
-         0.5
-         0.7
-         0.9
-         ```
-         * _File Format where 5 is the number of radial positions, and 0.1-0.9 are radial node positions_	
-
-
-* **`Inter_curve_spacing`**
+	
+* **`Inter_curve_spacing`** [0.1] 
    * It is defined as the interval size between adjacent flux curves as outboard midplane.
-   * If an external file for the **`inter_curve_spacing`** is given (**`radial_uniform_meshing_unit`** = -1), the user does not need to specify this value.
-   * For psi related units (**`radial_uniform_meshing_unit`** = 1 and 2), **`inter_curve_spacing`** interprets an input value as normalized by (psi at separatrix – psi at axis)
+   * If an external file for the inter_curve_spacing is given (radial_uniform_meshing_unit = -1), the user does not need to specify this value.
+   * For psi related units (radial_uniform_meshing_unit = 1 and 2), inter_curve_spacing interprets an input value as normalized by (psi at separatrix – psi at axis)
    * For example, if the inter_curve_spacing = 0.1, the interval size should be 0.1* (psi at separatrix – psi at axis).
    * For the gyroradius units (radial_uniform_meshing_unit = 3), inter_curve_spacing is a multiplication factor to local gyroradius size.
    * For the absolute value unit (radial_uniform_meshing_unit = 4), inter curve spacing is interval size in the real distance (i.e. meter)
-   * The default value is set to 0.1 for **`inter_curve_spacing`** (**`radial_unifrom_meshing_unit`** = 1, constant delta psi)  in Simmodeler Fusion Tab.
-   * Note that a change in **`inter_curve_spacing`** generally requires the change of **`inter_curve_spacing_min`** and **`inter_curve_spacing_max`**.
+   * Note that a change in inter_curve_spacing generally requires the change of inter_curve_spacing_min and inter_curve_spacing_max.
 
 * **`inter_curve_spacing_min & inter_curve_spacing_max`**
-   * **`inter_curve_spacing_min`** is the minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves. Its default value is set to 0.02 in meter unit in Simmodeler Fusion Tab.
-   * **`inter_curve_spacing_max`** is the maximum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves. Its default value is set to 0.05 in the meter unit in Simmodeler Fusion Tab.
-   * **`inter_curve_spacing_min`** < **`inter_curve_spacing`**  < **`inter_curve_spacing_max`**
-   * Note that the unit for **`inter_curve_spacing_min`** and **`inter_curve_spacing_max`** is meter. The input values should not be confused with the **`inter_curve_spacing`** which is using one of 5 available unit options.
+   * **`inter_curve_spacing_min`** [0.02]
+      * It is the minimum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves.
+   * **`inter_curve_spacing_max`**[0.05] 
+      * It is the maximum value of radial mesh size along the outboard midplane for closed magnetic flux surface curves. 
+   * inter_curve_spacing_min < inter_curve_spacing  < inter_curve_spacing_max
+   * Note that the unit for inter_curve_spacing_min and inter_curve_spacing_max is meter. The input values should not be confused with the inter_curve_spacing which is using one of 5 available unit options.
 
 * **`inter_curve_spacing_sol`**
-   * This parameter is used to set a different value of **`inter_curve_spacing`** for the scrape-off-layer (SOL) in normalized psi unit. SOL is the region outside of the outermost separatrix.
+   * This parameter is used to set a different value of inter_curve_spacing for the scrape-off-layer (SOL) in normalized psi unit. SOL is the region outside of the outermost separatrix.
 
 * **`inter_curve_spacing_axis_forcing`**
    * This parameter is used to set a distance between the axis and its adjacent radial node (i.e. the first next point from the axis) on outboard midplane.
    * The conditions for axis forcing are
-      * If **`inter_curve_spacing_axis_forcing`** is greater than 0, then the radial position of the second point from the axis will be greater than the addition of radial position of the first point from the axis and **`inter_curve_spacing_minimum`**.
-      * Otherwise, the radial position of the first next point from the axis will be greater than **`inter_curve_spacing_minimum`**.
+      * If inter_curve_spacing_axis_forcing is greater than 0, then the radial position of the second point from the axis will be greater than the addition of radial position of the first point from the axis and inter_curve_spacing_minimum.
+      * Otherwise, the radial position of the first next point from the axis will be greater than inter_curve_spacing_minimum.
 
 * **`random_start`**
    * There are two options available to set the starting position for curve generation. The first one is “random” and the other one is “not random”.
-   * **Random** (default): Starting points of the curve generation for closed flux surfaces are randomly shifted along the corresponding flux surfaces from the outboard midplane.  Set **`random_start`** to 1 for the random start.
-   * **Not Random**: Starting points of the curve generation for closed flux surfaces are aligned in the outboard midplane. Set **`random_start`** to 0 for non-random start.
+   * **Random** (default): Starting points of the curve generation for closed flux surfaces are randomly shifted along the corresponding flux surfaces from the outboard midplane.  Set random_start to 1 for the random start.
+   * **Not Random**: Starting points of the curve generation for closed flux surfaces are aligned in the outboard midplane. Set random_start to 0 for non-random start.
 
-* **`fluxC_in_privateR_on`**
+* **`fluxC_in_privateR_on`** [1]
    * To create flux curves in private region.
-   * Set **`fluxC_in_privateR_on`** to 1 to use this feature.
 
 * **Radial Inter-Curve Spacing for Subgrid**
-
    * This function was implemented to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions
-   * This feature or more flexibility than this subgrid feature can be covered by **`radial_uniform_meshing_unit`=-1** and **`intra_curve_spacing_option`**=-1. Considering use_subgrid is unstable (that means it is vulnerable for some cases) it is not recommended to use **`use_subgrid`**.
+   * This feature or more flexibility than this subgrid feature can be covered by radial_uniform_meshing_unit=-1 and intra_curve_spacing_option=-1. Considering use_subgrid is unstable (that means it is vulnerable for some cases) it is not recommended to use `use_subgrid`.
 
    * Size with subgrid structure is structured in radial direction as below.
    ```
@@ -126,83 +112,76 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
    (`inter_curve_spacing`)
    ```
 
-   * **`use_subgrid`**
-   * **`subgrid_bdry_psi1`**
-   * **`subgrid_bdry_psi2`**
-   * **`subgrid_inter_curve_spacing`**
-   * **`subgrid_inter_curve_spacing_min`**
-   * **`subgrid_inter_curve_spacing_max`**
-   * **`subgrid_gradient_factor`**
-   * **`subgrid_inter_curve_spacing_unit`**
-   * **`eq_temps_shape`**
-        * **`eq_temps_v1`**
-        * **`eq_temps_v2`**
-        * **`eq_temps_v3`**
-        * **`eq_temps_x1`**
-        * **`eq_temps_x2`**
-        * **`eq_temps_x3`**
-        * **`eq_temps_file`**
-        * **`eq_temps_file_xunit`**
-   * Except **`subgrid_gradient_factor`**, rest of the parameters are same as explained in **`inter_curve_spacing`**.
+   * use_subgrid
+   * subgrid_bdry_psi1
+   * subgrid_bdry_psi2
+   * subgrid_inter_curve_spacing
+   * subgrid_inter_curve_spacing_min
+   * subgrid_inter_curve_spacing_max
+   * subgrid_gradient_factor
+   * subgrid_inter_curve_spacing_unit
+   * eq_temps_shape
+        * eq_temps_v1
+        * eq_temps_v2
+        * eq_temps_v3
+        * eq_temps_x1
+        * eq_temps_x2
+        * eq_temps_x3
+        * eq_temps_file
+        * eq_temps_file_xunit
+   * Except subgrid_gradient_factor, rest of the parameters are same as explained in inter_curve_spacing.
    * **`subgrid_gradient_factor`** 
-      * This factor is used to set a size of transition between a larger element of main grid and a smaller element of the subgrid.
+      * This factor is used to set a size of transition between a larger element of the main grid and a smaller element of the subgrid.
 
 ---
 <u>**Poloidal Intra Curve Spacing**</u>
 * Intra-curve spacing is the distance between vertices on the flux curves.
 * **`intra_curve_spacing_option`**
-   * Intra curve spacing can be set using two methods. The first one requires the users to define a value **`intra_curve_spacing`** in the unit format user selected. The other option is to provide an input file with the name **`intra_curve_spacing_file`**.
-   * For **`intra_curve_spacing_option`** < 0
+   * Intra curve spacing can be set using two methods. The first one requires the users to define a value intra_curve_spacing in the unit format user selected. The other option is to provide an input file with the name intra_curve_spacing_file.
+   * For intra_curve_spacing_option < 0
       * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (normalized psi, meter).
-   * The **`intra_curve_spacing_file`** does not require the user to provide all meshing points in conjunction with **`inter_curve_spacing_file`**. This feature has the ability to use linear interpolation from the given 1-D data. The data along the radial direction (x-axis) should be in increasing order.
-   * The format of the file is given in the figure below. In the figure, 5 is the number of radial positions, 0.1, 0.7, 0.9 and 1.2 are radial node positions, and 0.007, 0.005, 0.003 and 0.002 are the distances between the vertices of respective curves.
-   ```
-   5
-   0.1 0.007
-   0.7 0.005
-   0.9 0.003
-   1.2 0.002
-   ```
+   * The intra_curve_spacing_file does not require the user to provide all meshing points in conjunction with inter_curve_spacing_file. This feature has the ability to use linear interpolation from the given 1-D data. The data along the radial direction (x-axis) should be in increasing order.
+
 * **`intra_curve_spacing`**
    * The value of desired intra-curve spacing in the selected unit
-   * This option will be used when we are not using **`intra_curve_spacing_file`**.
+   * This option will be used when we are not using intra_curve_spacing_file.
 
 * **`intra_curve_spacing_xpt`(factor and range)**
    * This parameter is used to change the intra-curve spacing near the X-point.
    * The parameter uses an exponential function which can be defined as the function of the distance between the X-point and a tracing point. This function is used as the multiplication factor of intra-curve spacing.
-   * **`intra_curve_spacing_xpt_factor`**: A factor to increase the intra-curve spacing in 
-   * **`intra_curve_spacing_xpt_range`**: Effective range of the **`intra_curve_spacing_xpt_factor`**.
-   * **Note: This parameters is working fine in the code and can be used to increase the size of the elements near X-point.**
+   * **`intra_curve_spacing_xpt_factor`**
+      * A factor to increase the intra-curve spacing. 
+   * **`intra_curve_spacing_xpt_range`** 
+      * Effective range of the intra_curve_spacing_xpt_factor.
+   * **Note**: This parameters is working fine in the code and can be used to increase the size of the elements near X-point.
 
 * **`spacing_tolerance_absolute` & `spacing_tolerance_optimal`**
-   * This feature is used to identify if target distance is achieved or not (a normalized value, i.e. 0 < **`spacing_tolerance_optimal`**/ **`spacing_tolerance_absolute`** < 1 ).
-   * **`spacing_tolerance_absolute`** is defined as strict tolerance factor for **`intra_curve_spacing`**, while **`spacing_tolerance_optimal`** is optimal tolerance factor for **`intra_curve_spacing`**.
-   * The default value of **`spacing_tolerance_absolute`** is 0.61803398874989484820.
-   * The default value of **`spacing_tolerance_optimal`** is 0.5.
+   * This feature is used to identify if target distance is achieved or not (a normalized value, i.e. 0 < spacing_tolerance_optimal/spacing_tolerance_absolute < 1 ).
+   * **`spacing_tolerance_absolute`** [0.61803398874989484820] 
+      * It is defined as strict tolerance factor for intra_curve_spacing.
+   * **`spacing_tolerance_optimal`** [0.5]
+      * It is the optimal tolerance factor for intra_curve_spacing.
 
 * **`num_phi_planes`**
    * Number of poloidal planes (to be set in XGC). A parameter related to the field-following feature.
 
-* **`step_normalized`**
+* **`step_normalized`** [0.0125]
    * Normalized step size to find a point that has a given psi value in find_psi search (two-point line search).
-   * Its default value is set to 0.0125.
-
-* **`step_radians`**
+ 
+* **`step_radians`** [0.00125]
    * step size in radian for searching next point for tracing a given flux curve.
-   * Its default value is set to 0.00125.
 
-* **`max_step_meters`** 
+* **`max_step_meters`** [0.0025]
    * limiting maximum step size in finding the nearest point for the given psi.
-   * Its default value is set to 0.0025.
 
 * **`eqd_psi_factor`** 
-   * multiplication factor to psi values from the given **`eqd`** file.
+   * multiplication factor to psi values from the given eqd file.
 
 * **`vary_curve_spacing`**
    * Its original purpose is to increase the size of intra_curve_spacing near X-point in the old documents. I tried to run it a few times and apparently it is also changing the intra_curve_spacing in the main domain.
-   * **`intra_curve_spacing_xpt_factor`** seems to be a better tool to increase the intra-curve spacing near X-point.
+   * intra_curve_spacing_xpt_factor seems to be a better tool to increase the intra-curve spacing near X-point.
    * Setting its value to 0 turns off this feature ( Default)
-   * Otherwise, **'intra_curve_spacing'** is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep. Where psi_sep is the value of psi at the separatrix. 
+   * Otherwise, 'intra_curve_spacing' is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep. Where psi_sep is the value of psi at the separatrix. 
 
 ---
 <u>**Refinement near X-point and Control of Wall Mesh**</u>
@@ -215,16 +194,18 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
    * If unset or negative, gets value from `meshSizeGrad` below.
 
 * **`meshSizeGrad`** [0.3]
-   * Unused except to control `meshSizeGradXpt` above for historical reasons.
+   * Unused except to control meshSizeGradXpt above for historical reasons.
 
 * **`wall1LayAdapt`** [0]
    * May be set to 1 to avoid fan mesh configurations where 1-layer mesh meets the wall.
 
 ---
 <u>**Wall Model Control**</u>
-* **`limiterFile`** : A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
-* **`parallel_cutoff`** [0.999975] : A factor to decide if given three points are on a straight line or not.
-    * If 1 - `parallel_cutoff` < Sin ( 3 points ) : considered as a geometric corner
+* **`limiterFile`** 
+      * A filename that contains a user-specified wall curve. Used when a complex wall curve causes trouble in meshing or in XGC run
+* **`parallel_cutoff`** [0.999975] 
+    * A factor to decide if given three points are on a straight line or not.
+    * If 1 - parallel_cutoff < Sin ( 3 points ) : considered as a geometric corner
     * Otherwise, 3 points are considered on a straight line.
 ---
 <u>**Options for Critical Point Search**</u>
@@ -232,7 +213,7 @@ The meshing domain needs the user to define the values of magnetic flux (psi) fo
 _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 
 * **`search_critical_point_option`** [1] : to choose a method to find critical points.
-    * 1 (default) : Simplex method (+ newton)
+    * 1 (default) : Simplex method 
     * 0 : Newton method
 * **`search_newton_update_factor`** [1.0] : to control an update parameter to set next trial point in newton search method
 
@@ -240,7 +221,7 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 <u>**Output for XGC**</u>
 * **`nodeFile`** : To specify name of `.node` file in XGC format
 * **`elmFile`** : To specify name of `.ele` file in XGC format
-* **`addinfoflxFile`** : To specify name of **`.flx.aif`** that provides vertices on flux curves and the other remaining vertices for flux surface average
+* **`addinfoflxFile`** : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
 * **`output_xgc`** : output control of XGC format (.node, .ele)
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
