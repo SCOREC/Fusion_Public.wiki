@@ -26,7 +26,7 @@ The vertex data is arranged in four columns.
 The first column is the vertex index.
 The second and third column are the `R` and `Z` coordinates, and the last column indicates whether the vertex is on the wall curve (`1`) or not (`0`).
 
-![Example of an XGC mesh](https://drive.google.com/file/d/1tI7oK9tHmqOUQIy8wEOS0y3QJivsp_67/view?usp=sharing)
+![Example of an XGC mesh](https://drive.google.com/file/d/1Cz-4B_VljVS9e-4xje0oHJncp89ONgtY/view?usp=sharing)
 
 Fig. 1: Example of an XGC mesh. There are four distinct regions, i) the closed flux-surface region (core), ii) the scrape-off layer (SOL), iii) the private flux region, and iv) the unstructured mesh region (outside the blue surface). The separatrix, which includes the X-point and separates core, SOL and private region, is shown in red. There are cases with two X-points and two separatrices within the wall curve. In those cases, there is also a second private region.
 
