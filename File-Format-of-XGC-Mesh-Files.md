@@ -105,7 +105,3 @@ The fifth line contains the number of vertices on each flux-surface.
 The following lines until the first line with `-1` are lists of indices of vertices. The length of each line is given by the numbers in line 5.
 The line after the first `-1` is the number of non-aligned vertices.
 Finally, the following lines until the second `-1` give the index of each non-aligned vertex and the indices of the two associated flux-surfaces.
-
-![non_aligned vertices and associated flux-surfaces](https://drive.google.com/file/d/1apmUuuceyHMbabuan9H8iriP6j-zVtnj/view?usp=sharing)
-
-Fig. 3
