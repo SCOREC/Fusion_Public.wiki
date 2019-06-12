@@ -26,7 +26,7 @@ The vertex data is arranged in four columns.
 The first column is the vertex index.
 The second and third column are the `R` and `Z` coordinates, and the last column indicates whether the vertex is on the wall curve (`1`) or not (`0`).
 
-![Example of an XGC mesh](https://drive.google.com/file/d/1Cz-4B_VljVS9e-4xje0oHJncp89ONgtY/view?usp=sharing)
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Screen%20Shot%202019-06-07%20at%202.11.21%20PM.png" alt="Example of an XGC mesh" width="60%"/>
 
 Fig. 1: Example of an XGC mesh. There are four distinct regions, i) the closed flux-surface region (core), ii) the scrape-off layer (SOL), iii) the private flux region, and iv) the unstructured mesh region (outside the blue surface). The separatrix, which includes the X-point and separates core, SOL and private region, is shown in red. There are cases with two X-points and two separatrices within the wall curve. In those cases, there is also a second private region.
 
@@ -57,7 +57,7 @@ Around the X-point and where flux-surfaces intersect with the wall curve, additi
 Those vertices are called "non-aligned vertices" in the remainder of this section.
 Fig. 2 shoes an example of those non-aligned vertices.
 
-![Field-Aligned and non-aligned vertices](https://drive.google.com/file/d/1apmUuuceyHMbabuan9H8iriP6j-zVtnj/view?usp=sharing)
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Screen%20Shot%202019-06-07%20at%202.14.33%20PM.png" alt="Field-Aligned and non-aligned vertices" width="60%"/>
 
 Fig. 2: Nonaligned vertices are shown in red, field-aligned vertices and unstructured vertices are shown in black.
 The non-aligned vertices are all in the region that is otherwise filled with field-aligned mesh (inside the blue surface in Fig. 1).
@@ -70,7 +70,7 @@ In XGC, linear interpolation is used, which requires knowledge of the two flux-s
 Fig. 3 shows an example.
 Two adjacent flux surfaces are shown in orange, and the non-aligned vertices between them are shown in red.
 
-![Non-aligned vertices and associated flux-surfaces](https://drive.google.com/file/d/14Sl-x0rTFRnISUy23k5MQYe0os4AYEwA/view?usp=sharing)
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Screen%20Shot%202019-06-07%20at%202.18.10%20PM.png" alt="Non-aligned vertices and associated flux-surfaces" width="60%"/>
 
 The "flx" file contains lists of vertices that are on the same flux-surface, the two flux-surfaces associated with each of the non-aligned vertices, and some other information about the mesh structure.
 
