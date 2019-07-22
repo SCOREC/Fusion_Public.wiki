@@ -224,6 +224,11 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 * **`addinfoflxFile`** : To specify name of `.flx.aif` that provides vertices on flux curves and the other remaining vertices for flux surface average
 * **`output_xgc`** : output control of XGC format (.node, .ele)
 ---
+<u>**Checking correctness**</u>
+* **`-c`**  (DEVELOPMENT)
+   * This is not in the input file but the first arg to `xgc_mesh`.
+   * Use in directory where `xgc_mesh` was previously run to check correctness of output (`.node`, `.ele`, `.aif` files).
+---
 <u>**Wave I/O Project 2018-05-25**</u>
 * **`waveio_on`**
 * **`waveio_psinorm`**
