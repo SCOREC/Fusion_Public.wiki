@@ -140,7 +140,9 @@
    * Intra curve spacing can be set using two methods. The first one requires the users to define a value intra_curve_spacing in the unit format user selected. The other option is to provide an input file with the name intra_curve_spacing_file.
    * For intra_curve_spacing_option < 0
       * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (normalized psi, meter).
-   * The intra_curve_spacing_file does not require the user to provide all meshing points in conjunction with inter_curve_spacing_file. This feature has the ability to use linear interpolation from the given 1-D data. The data along the radial direction (x-axis) should be in increasing order.
+   * For intra_curve_spacing_option = -2
+      * **`intra_curve_spacing_propf_min`** : minimum limit of a proportional factor in the intra-curve spacing function.
+      * **`intra_curve_spacing_propf_max`** : maximum limit of a proportional factor in the intra-curve spacing function.
 
 * **`intra_curve_spacing`**
    * The value of desired intra-curve spacing in the selected unit
@@ -271,5 +273,4 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`maxAspectRatioXpt`~ : I tried to run it with multiples cases and values, but it seems to not work anymore.
 * ~`grid_bdry_psi2hfs`~ : To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. 
 * ~`ptl_mass_au`~
-* ~`intra_curve_spacing_propf_min`~
-* ~`intra_curve_spacing_propf_min`~
+
