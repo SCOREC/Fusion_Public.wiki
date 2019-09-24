@@ -198,8 +198,12 @@
 * **`meshSizeGrad`** [0.3]
    * Unused except to control meshSizeGradXpt above for historical reasons.
 
-* **`wall1LayAdapt`** [0]
+* **`wall1LayAdapt`** [0] (DEVELOPMENT)
    * May be set to 1 to avoid fan mesh configurations where 1-layer mesh meets the wall.
+
+* **`xptInfluDist`** (DEVELOPMENT)
+   * Absolute distance from the X-point to which mesh adaptation in the surfaces adjacent to the X-point is restricted. By default, mesh adaptation in these surfaces is unrestricted in terms of distance.
+   * This currently only works for 1 X-point cases.
 
 ---
 <u>**Wall Model Control**</u>
