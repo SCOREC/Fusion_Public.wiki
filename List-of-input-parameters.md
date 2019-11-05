@@ -239,7 +239,7 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 * **`-p start:incr:stop`** (DEVELOPMENT)
   * This is not in the input file but an argument to `xgc_mesh`.
   * Generate data for SimModeler's wall manipulation ability (step 1).
-  * `start`, `incr`, `stop` denote the range of psi values `(psi = start; psi <= stop; psi += incr)` for which to generate flux curves.
+  * `start`, `incr`, `stop` denote the range of normalized psi values `(psi = start; psi <= stop; psi += incr)` for which to generate flux curves.
   * Usually run via SimModeler and not on the command line.
 * **`-w wallfile`** (DEVELOPMENT)
   * This is not in the input file but an argument to `xgc_mesh`.
