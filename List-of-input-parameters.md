@@ -137,7 +137,7 @@
 <u>**Poloidal Intra Curve Spacing**</u>
 * Intra-curve spacing is the distance between vertices on the flux curves.
 * **`intra_curve_spacing_option`**
-   * Intra curve spacing can be set using two methods. The first one requires the users to define a value intra_curve_spacing in the unit format user selected. The other option is to provide an input file with the name intra_curve_spacing_file.
+   * Intra curve spacing can be set using two methods. The first one requires the users to define a value intra_curve_spacing in the unit format user selected (this is the default setting). The other option is to provide an input file with the name intra_curve_spacing_file (intra_curve_spacing_option = -1 for field-aligned  mesh and intra_curve_spacing_option = -2 for non-field aligned mesh).
    * For intra_curve_spacing_option < 0
       * **`intra_curve_spacing_file`** [NULL] : name of a text file containing user-specified intra-curve spacing in meter unit (normalized psi, meter).
    * For intra_curve_spacing_option = -2
@@ -213,6 +213,11 @@
     * A factor to decide if given three points are on a straight line or not.
     * If 1 - parallel_cutoff < Sin ( 3 points ) : considered as a geometric corner
     * Otherwise, 3 points are considered on a straight line.
+* **`wall_0Xpt`** [0]
+    * A parameter to add the wall curve for zero X-point cases.
+    * Its default value is 0 and it will create a mesh limited by last_closed_psi instead of actual wall curve.
+    * Set the value of wall_0Xpt to 1 to add the wall curve in such cases.
+   
 ---
 <u>**Options for Critical Point Search**</u>
 
