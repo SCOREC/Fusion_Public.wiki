@@ -241,15 +241,15 @@ _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
    * Use in directory where `xgc_mesh` was previously run to check correctness of output (`.node`, `.ele`, `.aif` files).
 ---
 <u>**Wall manipulation**</u>
-* **`-p start:incr:stop`** (DEVELOPMENT)
+* **`-p wallFile[:start:incr:stop]`** (DEVELOPMENT)
   * This is not in the input file but an argument to `xgc_mesh`.
-  * Generates data for SimModeler's wall manipulation ability (step 1). It does not generate model or mesh.
-  * `start`, `incr`, `stop` denote the range of normalized psi values `(psi = start; psi <= stop; psi += incr)` for which to generate flux curves.
+  * Generates wall and optional flux curve data for SimModeler's wall manipulation ability (step 1). It does not generate model, mesh or input for XGC.
+  * Optional triplet `start`, `incr`, `stop` denote the range of normalized psi values `(psi = start; psi <= stop; psi += incr)` for which to generate flux curves.
   * This overrides `inter_curve_spacing`, `inter_curve_spacing_privateR`, `inter_curve_spacing_axis_forcing`, `drop_open_psi_norm`, `drop_open_psi_hfs_norm`, `grid_bdry_psi2`, `radial_uniform_meshing_unit`.
   * Usually run via SimModeler and not on the command line.
 * **`-w wallFile`** (DEVELOPMENT)
   * This is not in the input file but an argument to `xgc_mesh`.
-  * Reads wall from `wallFile` after manipulation in SimModeler (step 2).
+  * Reads wall from `wallFile` after manipulation in SimModeler (step 2), and generates model, mesh and input for XGC as usual.
   * Usually run via SimModeler and not on the command line.
 ---
 <u>**Wave I/O Project 2018-05-25**</u>
