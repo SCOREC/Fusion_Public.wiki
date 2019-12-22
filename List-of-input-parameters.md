@@ -223,9 +223,6 @@
 
 _Critical points_ mean `O-point` and `X-point` in magnetic field geometry.
 
-* **`search_critical_point_option`** [1] : to choose a method to find critical points.
-    * 1 (default) : Simplex method 
-    * 0 : Newton method
 * **`search_newton_update_factor`** [1.0] : to control an update parameter to set next trial point in newton search method
 
 ---
@@ -294,4 +291,5 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`maxAspectRatioXpt`~ : I tried to run it with multiples cases and values, but it seems to not work anymore.
 * ~`grid_bdry_psi2hfs`~ : To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. 
 * ~`ptl_mass_au`~
+* ~`search_critical_point_option`~ : This parameter was used to select a mehtod (Simplex or Newton Methods) to search the critcal points. The updated version only uses Simplex Method to  search critical points so this parameters is not needed anymore.
 
