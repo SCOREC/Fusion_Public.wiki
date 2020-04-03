@@ -20,7 +20,7 @@
 * **`grid_bdry_psi1`**
    * To set the inner boundary of normalized psi for finite_domain_on. Note that specifying 0 includes axis.
 * **`grid_bdry_psi2`**  
-   * To set the outer boundary of normalized psi for finite_domain_o`. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
+   * To set the outer boundary of normalized psi for finite_domain_on. This is the value of flux at the boundary on the outboard plan. As the separatrix curve is included on the outboard plane, its default value is set to 1.13 in Simmodeler Fusion Tab. From axis to inner separatrix, the value is increasing from 0 to 1. As separatrix is included in the outboard plane, the value from the inner separatrix to outer separatrix changes from 1 to 1.13.
 * **`drop_open_psi`**  
    * (Δpsi) = psi(1) - psi(sep)
    * where psi(1) is magnetic flux value at the wall and psi(sep)is magnetic flux value at separatrix.
@@ -30,6 +30,8 @@
    * The default drop_open_psi_hfs value is same as the given drop_open_psi value.
    * This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
    * This value is optional.
+* **`limit_core[0]`**
+   * This parameter is set to get the mesh in the core region only. This excludes the SOL region from the mesh. The outermost flux curve depends on the last_closed_psi value. 
 * **`last_closed_psi`**
    * Maximum magnetic flux by which flux surface curves are generated.
    * a psi (not-normalized) value to set the boundary of magnetic field geometry given by eqd. 
