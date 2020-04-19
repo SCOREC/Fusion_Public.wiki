@@ -31,7 +31,7 @@
    * This setting is for a special need when flux curves in high field side should be limited without affecting flux curves in low field side.
    * This value is optional.
 * **`limit_core[0]`**
-   * This parameter is set to get the mesh in the core region only. This excludes the SOL region from the mesh. The outermost flux curve depends on the last_closed_psi value. 
+   * This parameter is set to 1 get the mesh in the core region only. This excludes the SOL region from the mesh. The outermost flux curve depends on the last_closed_psi value. 
 * **`last_closed_psi`**
    * Maximum magnetic flux by which flux surface curves are generated.
    * a psi (not-normalized) value to set the boundary of magnetic field geometry given by eqd. 
