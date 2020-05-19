@@ -36,7 +36,7 @@
    * Maximum magnetic flux by which flux surface curves are generated.
    * a psi (not-normalized) value to set the boundary of magnetic field geometry given by eqd. 
    * Used only for concentric circular magnetic field geometry where x-point does not exist.
-   * **Note:** Apparently, finite_domain_on feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2. The code is using the full Tokamak as domain so this thing is not creating any problem. 
+   * **Note:** Apparently, finite_domain_on feature is not working. The domain remains the same no matter what value we use for grid_bdry_psi1 & grid_bdry_psi2.
 
 ---
 <u>**Radial Inter Curve Spacing**</u>
