@@ -94,6 +94,7 @@
    * The conditions for axis forcing are
       * If inter_curve_spacing_axis_forcing is greater than 0, then the radial position of the second point from the axis will be greater than the addition of radial position of the first point from the axis and inter_curve_spacing_minimum.
       * Otherwise, the radial position of the first next point from the axis will be greater than inter_curve_spacing_minimum.
+WARNING: In the case of inter curve spacing set by an external spacing file (radial_uniform_meshing_unit = -1), there is a chance that flux curve set by inter_curve_spacing_axis_forcing overlaps a curve defined in the spacing file. This can lead to a problematic mesh close to the axis. If there are troubles with the mesh near the axis, make sure there are no conflicting flux curves. The inter_curve_spacing report in the execution report of the xgc_meshgen can be used to check if there are conflicting psi values or not. If this happens, change the value of inter_curve_spacing_axis_forcing to avoid this conflicting curve.
 
 * **`random_start`**
    * There are two options available to set the starting position for curve generation. The first one is “random” and the other one is “not random”.
