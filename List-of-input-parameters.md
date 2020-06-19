@@ -187,6 +187,11 @@
    * intra_curve_spacing_xpt_factor seems to be a better tool to increase the intra-curve spacing near X-point.
    * Setting its value to 0 turns off this feature ( Default)
    * Otherwise, 'intra_curve_spacing' is multiplied by 1 + 2 x |psi-psi_sep|/psi_sep. Where psi_sep is the value of psi at the separatrix. 
+* **`intra_curve_minlength_lastedge`**
+   * To set a minimum limit for the length of the last edge on an open curve.
+   * If the length of the last edge is smaller than the intra_curve_minlength_lastedge specified by the user, then a node from the curve will be removed.
+   * This parameter is not used in the default settings so a user needs to set it in the input file to use it.
+   * This is helpful in the cases where the last point of the curve and its corresponding point on the wall are placed too close to each other leading to the very small or negligible distance between them. This might lead to triangular elements with areas close to zero or negligible areas.
 
 ---
 <u>**Refinement near X-point and Control of Wall Mesh**</u>
