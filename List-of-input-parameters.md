@@ -101,6 +101,11 @@
    * **Random** (default): Starting points of the curve generation for closed flux surfaces are randomly shifted along the corresponding flux surfaces from the outboard midplane.  Set random_start to 1 for the random start.
    * **Not Random**: Starting points of the curve generation for closed flux surfaces are aligned in the outboard midplane. Set random_start to 0 for non-random start.
 
+* **`inboard_start`**[0]
+   * This parameter determines the plane of starting points of closed curves.
+   * The default value is set to 0 and it will start the curves at the outboard plane.
+   * Setting inboard_start 1 will start the closed curves at the inboard plane.
+
 * **`fluxC_in_privateR_on`** [1]
    * To create flux curves in private region.
 
