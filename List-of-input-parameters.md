@@ -60,6 +60,7 @@
 
       * `eq_tempi_x1`, `eq_tempi_x2`, `eq_tempi_x3`, `eq_tempi_v1`, `eq_tempi_v2`, `eq_tempi_v3`: parameters corresponding to the selected `eq_tempi_shape` profile.
       * **`eq_tempi_file`**: A file name for ion temperature profile eqd format (".prf" extension). Only effective when eq_tempi_shape = -1
+      * The spacing from the gyroradius is multiplied by a factor to determine the final spacing. This factor is equal to inter_curve_spaing (default value in code is 0.1). If we set this value to 1, the spacing between the curves will be equal to gyroradius. If set to 0.5, the spacing will be halved and number of curves will be doubled. If set to 2, the spacing will be doubled and hence the number of curves will be halved and so on. Use the parameter inter_curve_spacing to input the spacing factor. 
    * radial_uniform_meshing_unit = 4, for constant real distance (Unit: meter)
    * radial_uniform_meshing_unit = -1, for normalized psi unit in a text file
       * User needs to provide a text file where inter_curve_spacing is defined in normalized psi units.
