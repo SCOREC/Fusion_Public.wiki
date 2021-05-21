@@ -285,7 +285,7 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * **`xgcmflxFile`** [0] 
 
     * Setting xgcmflxFile [1] generates a flux file (.flx.aif) that is consistent to Simmetrix mesh (.sms)  in terms of node indexing.
-    * The default xgcmflxfile is set to 0 and it generates a flx.aif file where index numbering starts from 1 at the origin and it increases as the psi value of flux curves increases. 
+    * The default xgcmflxFile is set to 0 and it generates a flx.aif file where index numbering starts from 1 at the origin and it increases as the psi value of flux curves increases. 
     * Setting xgcmflxFile to 1 generates an ouput file with extension .flx.aif_xgcm
 ---
 **NOT SUPPORTED**
