@@ -205,13 +205,6 @@
    * This parameter is used to adjust the size of the elements on the wall. 
    * The unit used for it is centimeters.
 
-* **`meshSizeGradXpt`** [0.3, see `meshSizeGrad`]
-   * Mesh size gradation near X-point for adaptation. 
-   * If unset or negative, gets value from `meshSizeGrad` below.
-
-* **`meshSizeGrad`** [0.3]
-   * Unused except to control meshSizeGradXpt above for historical reasons.
-
 * **`wall1LayAdapt`** [0] (DEVELOPMENT)
    * May be set to 1 to avoid fan mesh configurations where 1-layer mesh meets the wall.
 
@@ -309,7 +302,9 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`output_simmetrix`~ : output control of Simmetrix format
 * ~`output_matlab`~ : output control of matlab format
 * ~`distance_factor_vtx_adjacent2wall`~
-* ~`meshSizeXpt`~ : mesh size near x-point for adaptation - Role of this parameter is now taken over by meshSizeGradXpt (Simmetrix update)
+* ~`meshSizeXpt`~ : Mesh size near x-point for adaptation - No longer needed/used.
+* ~`meshSizeGradXpt`~ : Mesh size gradation near X-point for adaptation - No longer needed/used.
+* ~`meshSizeGrad`~ : Unused.
 * ~`maxAspectRatioXpt`~ : I tried to run it with multiples cases and values, but it seems to not work anymore.
 * ~`grid_bdry_psi2hfs`~ : To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. 
 * ~`ptl_mass_au`~
