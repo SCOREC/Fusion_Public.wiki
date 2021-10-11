@@ -107,9 +107,6 @@
    * The default value is set to 0 and it will start the curves at the outboard plane.
    * Setting inboard_start 1 will start the closed curves at the inboard plane.
 
-* **`fluxC_in_privateR_on`** [1]
-   * To create flux curves in private region.
-
 * **Radial Inter-Curve Spacing for Subgrid**
    * This function was implemented to support two scale meshing such that finer mesh (for electrons) is surrounded by coarser mesh (for ions). e.g., ETG simulation with kinetic ions
    * This feature or more flexibility than this subgrid feature can be covered by radial_uniform_meshing_unit=-1 and intra_curve_spacing_option=-1. Considering use_subgrid is unstable (that means it is vulnerable for some cases) it is not recommended to use `use_subgrid`.
@@ -142,6 +139,45 @@
    * **`subgrid_gradient_factor`** 
       * This factor is used to set a size of transition between a larger element of the main grid and a smaller element of the subgrid.
 
+**Inter Curve Spacing in Private Regions**
+* **`fluxC_in_privateR_on`** [1]
+   * To create flux curves in private regions.
+* **`inter_curve_spacing_private_on`** [0]
+   * This option allows the user to define inter curve spacing in the private regions independent of the core and SOL regions. 	This option is set to 0 by default. Set it to 1 to use the capability. If its set to 0, the parameters given below for inter curve spacing in private regions will be ignored. This option is only available with radial_uniform_meshing_unit = -1,1,2. 
+   * Note: This option is not available for radial_uniform_meshing_unit = 3,4.
+* **`inter_curve_spacing_privateR7`** 
+   * Inter curve spacing in private region 7 (Associated with inner separatrix) in terms of constant normalized delta psi.
+   * Required for radial_uniform_meshing_unit = 1,2
+* **`inter_curve_spacing_privateR8`** 
+   * Inter curve spacing in private region 8 (Associated with outer separatrix) in terms of constant normalized delta psi.
+   * Required for radial_uniform_meshing_unit = 1,2
+
+   * Note: If none of the above values is specified, flux curves in private regions are placed according to Inter_curve_spacing. If spacing for region 7 is given and spacing for region 8 is not provided by the user, curves will be placed in both the private regions according to the given spacing in region 7 (inter_curve_spacing_privateR7).
+
+* **`inter_curve_spacing_private_file`**
+   * This parameter is used to specify an external file containing inter curve spacings for both the private regions. This option is applicable for radial_uniform_meshing_unit = -1. Use the following option in input file (xgc_mesh_in) in the way given below. 
+  ```
+    inter_curve_spacing_private_file  name_of_file.txt
+   ```
+   * The format of the inter_curve_spacing_private_file is provided below. The first column specifies the normalized psi values of the curves in private region 7 and 2nd column provides the normalized psi values of the curves in private region 8. The two columns are separated by tab. The first line gives the number of flux curves desired by the user in private regions. Make sure the entries in both the column are equal.
+  ```
+       5
+    0.99   1.08
+    0.98   1.07
+    0.97   1.0605
+    0.96   1.06
+    0.95   1.05
+   ```
+   * If an equal number of flux curves in both the private regions is not desired, simply set the values to 0.0 as provided in the example below. In the example below, we want 5 flux curves in the private region 7 but only 2 in the private region 8.
+  ```
+       5
+    0.99   1.08
+    0.98   1.05
+    0.97   0.00
+    0.96   0.00
+    0.95   0.00
+   ```
+
 ---
 <u>**Poloidal Intra Curve Spacing**</u>
 * Intra-curve spacing is the distance between vertices on the flux curves.
@@ -164,7 +200,7 @@
       * A factor to increase the intra-curve spacing. 
    * **`intra_curve_spacing_xpt_range`** 
       * Effective range of the intra_curve_spacing_xpt_factor.
-   * **Note**: This parameters is working fine in the code and can be used to increase the size of the elements near X-point.
+   * **Note**: This parameter is working fine in the code and can be used to increase the size of the elements near X-point.
 
 * **`spacing_tolerance_absolute` & `spacing_tolerance_optimal`**
    * This feature is used to identify if target distance is achieved or not (a normalized value, i.e. 0 < spacing_tolerance_optimal/spacing_tolerance_absolute < 1 ).
