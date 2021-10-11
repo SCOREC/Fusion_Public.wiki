@@ -147,12 +147,11 @@
    * Note: This option is not available for radial_uniform_meshing_unit = 3,4.
 * **`inter_curve_spacing_privateR7`** 
    * Inter curve spacing in private region 7 (Associated with inner separatrix) in terms of constant normalized delta psi.
-   * Required for radial_uniform_meshing_unit = 1,2
+   * Required for radial_uniform_meshing_unit = 1,2.
 * **`inter_curve_spacing_privateR8`** 
    * Inter curve spacing in private region 8 (Associated with outer separatrix) in terms of constant normalized delta psi.
-   * Required for radial_uniform_meshing_unit = 1,2
-
-   * Note: If none of the above values is specified, flux curves in private regions are placed according to Inter_curve_spacing. If spacing for region 7 is given and spacing for region 8 is not provided by the user, curves will be placed in both the private regions according to the given spacing in region 7 (inter_curve_spacing_privateR7).
+   * Required for radial_uniform_meshing_unit = 1,2.
+   * Note: If none of the above values is specified, flux curves in private regions are placed according to Inter_curve_spacing. If spacing for region 7 is given and spacing for region 8 is not provided by the user, curves will be placed in both the private regions according to the given spacing in region 7(inter_curve_spacing_privateR7).
 
 * **`inter_curve_spacing_private_file`**
    * This parameter is used to specify an external file containing inter curve spacings for both the private regions. This option is applicable for radial_uniform_meshing_unit = -1. Use the following option in input file (xgc_mesh_in) in the way given below. 
