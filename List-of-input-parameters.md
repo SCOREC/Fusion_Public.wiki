@@ -176,7 +176,7 @@
     0.96   0.00
     0.95   0.00
    ```
-
+   * In the case of one X-point, providing a single column with desired spacing in private region 7 should be enough.
 ---
 <u>**Poloidal Intra Curve Spacing**</u>
 * Intra-curve spacing is the distance between vertices on the flux curves.
