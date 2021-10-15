@@ -292,6 +292,21 @@ These are command line options to `xgc_mesh` and do not lie in the input file. T
 * **`-wr wallFile`** (DEVELOPMENT)
   * Reads wall from `wallFile` after manipulation in SimModeler (step 2), and generates model, mesh and input for XGC as usual.
 ---
+<u>**User Defined Separatrix Curve from a file**</u>
+
+The capability to add separatrix curve from a set of coordinates defined in a file was requested for an ongoing project in SCOREC. The capability is only supported for 1 X-Point cases.
+
+* **`separatrix_file_on`** 
+  * To define a separatrix curve from a file, set separatrix_file_on 1. If it is set to 0 (default), the separatrix curve is generated using the regular procedure (following the magnetic field). 
+* **`separatrix_file`** 
+  * Set the external separatrix file using the parameter separatrix_file. The first line of the file must contain the number of coordinates in the separatrix. The coordinates should start from the wall of left leg, passing through the X-point, going anti-clockwise in the closed curve and then again going through the X-Point to the last point of right leg on the wall.
+* **`xptR`** 
+  * Specify the R-coordinate of the X-Point.
+* **`xptZ`** 
+  * Specify the Z-coordinate of the X-Point.
+
+* Note: If separatrix_file_on is set to 1, user needs to define the coordinates of X-point (xptR,xptZ). If coordinates are not given, the warning will be issued asking for coordinates. Make sure to give the same coordinates as in the separatrix curve. The inconsistency in the coordinates of X-point might lead to wrong curve.
+---
 <u>**Wave I/O Project 2018-05-25**</u>
 * **`waveio_on`**
 * **`waveio_psinorm`**
