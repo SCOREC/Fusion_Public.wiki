@@ -330,6 +330,16 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
     * Setting xgcmflxFile [1] generates a flux file (.flx.aif) that is consistent to Simmetrix mesh (.sms)  in terms of node indexing.
     * The default xgcmflxFile is set to 0 and it generates a flx.aif file where index numbering starts from 1 at the origin and it increases as the psi value of flux curves increases. 
     * Setting xgcmflxFile to 1 generates an ouput file with extension .flx.aif_xgcm
+
+* **`adjOrder`** [0] 
+    * This option is used for the adjacency-based reordering of the nodes and elements.
+    * The queue for the reordering starts from the lower side of the mesh.
+
+* **`reOrder`** [0]
+    * A new option that is a mix of both the field following ordering and adjacency based ordering is available now.
+    * For closed curves, the node numbers are following the field along the curves.
+    * After closed curves, adjacency-based reordering is used in this option.
+
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
