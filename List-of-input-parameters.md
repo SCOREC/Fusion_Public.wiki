@@ -340,6 +340,12 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
     * For closed curves, the node numbers are following the field along the curves.
     * After closed curves, adjacency-based reordering is used in this option.
 
+* **`reverseClassification`** [0]
+    * To get the mesh vertices information on model entities. 
+    * Set reverseClassification 1 in the input file to get this information.
+    * The information is written to the output file "meshRclassification.txt".
+    * The first line of the output file gives the total number of mesh vertices.
+    * After that every two lines provide mesh vertices information on a single model entity such that the first line gives geometric entity dimension (0 for model vertex, 1 for model edge, and 2 for model face) followed by geometric entity Id in Simmetrix model(.smd). The second line provides the list of mesh vertices classified on that model entity.
 ---
 **NOT SUPPORTED**
 * ~`small_feature`~ _(NOT SUPPORTED)_
