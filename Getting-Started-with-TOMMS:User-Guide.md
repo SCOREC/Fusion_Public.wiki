@@ -5,12 +5,12 @@
 * The code supports 0,1 and 2 X-point geometries
 
 # 2. Installation
-* The authorized users can find the updated installation guidelines for XGC code in the following link. We will get an executable (xgc_mesh or xgc_meshgen) from the installation procedure.
-   * https://github.com/SCOREC/Fusion/wiki/Installation
-* The link contains the information about the installation of XGC on both the PPPL (RHEL 6) and SCOREC (RHEL6 and RHEL7) machines. The installation page is updated regularly. 
+* The authorized users can find the updated installation guidelines for TOMMS in the following link. We will get an executable (tomms_mesh or tomms_meshgen) from the installation procedure.
+   * https://github.com/SCOREC/tomms/wiki/Installation
+* The link contains the information about the installation of TOMMS on both the PPPL (RHEL 6) and SCOREC (RHEL6 and RHEL7) machines. The installation page is updated regularly. 
 
 # 3. Sample Inputs
-* The sample inputs for the XGC code can be found from Fusion_Public repo using the link below. There are currently seven test cases available.
+* The sample inputs for the TOMMS can be found from Fusion_Public repo using the link below. There are currently seven test cases available.
    * https://github.com/SCOREC/Fusion_Public/tree/master/samples
 
 # 4. Input Parameters
