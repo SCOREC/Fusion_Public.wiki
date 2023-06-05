@@ -11,9 +11,17 @@
 * The link contains information about the installation of TOMMS on both the PPPL (RHEL 6) and SCOREC (RHEL6 and RHEL7) machines. The installation page is updated regularly. 
 
 # 3. Sample Inputs
-* The sample inputs for the TOMMS can be found from Fusion_Public repo using the link below. 
+* The sample inputs for the TOMMS can be found from Fusion_Public repo using the link below. The repository is updated regularly and now contains over 50 test cases. 
    * https://github.com/SCOREC/Fusion_Public/tree/master/samples
-
+* A number of different configurations for the following tokamaks are available:
+   * D3D
+   * ITER
+   * NSTX
+   * JET
+   * KSTAR
+   * Alcator C-Mod
+   * Concentric Circular (No X-Point mock case)
+   *  Double null mock case
 # 4. Input Parameters
 * The detailed description of every input parameter can be found in the link below.
    * https://github.com/SCOREC/Fusion_Public/wiki/List-of-input-parameters
