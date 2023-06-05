@@ -239,13 +239,10 @@
 * **`meshSizeWall`** [SHOULD BE GIVEN] 
    * This parameter is used to adjust the size of the elements on the wall. 
    * The unit used for it is centimeters.
-
-* **`wall1LayAdapt`** [0] (DEVELOPMENT)
-   * May be set to 1 to avoid fan mesh configurations where 1-layer mesh meets the wall.
-
-* **`xptInfluDist`** (DEVELOPMENT)
-   * Absolute distance from the X-point to which mesh adaptation in the surfaces adjacent to the X-point is restricted. By default, mesh adaptation in these surfaces is unrestricted in terms of distance.
-   * This currently only works for 1 X-point cases.
+* **`transitionFacesOn`**[0]
+   * Set to 1 for the smooth transitioning of mesh from one-element deep mesh elements to unstructured mesh elements near wall edges.
+   * Not recommended if the intra-curve spacing is already large. Not very effective in that case.
+   * Helpful in the cases where the intra-curve spacing on the flux curves is extremely small as compared to the inter-curve spaicng.
 
 ---
 <u>**Wall Model Control**</u>
@@ -327,16 +324,16 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 <u>**Output Files**</u>
 * **`xgcmflxFile`** [0] 
 
-    * Setting xgcmflxFile [1] generates a flux file (.flx.aif) that is consistent to Simmetrix mesh (.sms)  in terms of node indexing.
-    * The default xgcmflxFile is set to 0 and it generates a flx.aif file where index numbering starts from 1 at the origin and it increases as the psi value of flux curves increases. 
-    * Setting xgcmflxFile to 1 generates an ouput file with extension .flx.aif_xgcm
+    * Setting xgcmflxFile [1] generates a flux file (.flx.aif) that is consistent with Simmetrix mesh (.sms)  in terms of node indexing.
+    * The default xgcmflxFile is set to 0 and it generates a flx.aif file where index numbering starts from 1 at the origin, and it increases as the psi value of flux curves increases. 
+    * Setting xgcmflxFile to 1 generates an output file with extension .flx.aif_xgcm
 
 * **`adjOrder`** [0] 
     * This option is used for the adjacency-based reordering of the nodes and elements.
     * The queue for the reordering starts from the lower side of the mesh.
 
 * **`reOrder`** [0]
-    * A new option that is a mix of both the field following ordering and adjacency based ordering is available now.
+    * A new option that is a mix of both the field-following ordering and adjacency-based ordering is available now.
     * For closed curves, the node numbers are following the field along the curves.
     * After closed curves, adjacency-based reordering is used in this option.
 
@@ -371,8 +368,11 @@ _These epsilons are subject to be modified or unified later in DOE SBIR PHASE II
 * ~`meshSizeXpt`~ : Mesh size near x-point for adaptation - No longer needed/used.
 * ~`meshSizeGradXpt`~ : Mesh size gradation near X-point for adaptation - No longer needed/used.
 * ~`meshSizeGrad`~ : Unused.
-* ~`maxAspectRatioXpt`~ : I tried to run it with multiples cases and values, but it seems to not work anymore.
+* ~`maxAspectRatioXpt`~ : I tried to run it with multiple cases and values, but it seems to not work anymore.
 * ~`grid_bdry_psi2hfs`~ : To control a boundary flux curve at high field side (hfs) different with one at low field side. Note that this is relevant to 2-xpoint magnetic field geometry where high field side and low field side are disconnected and consequently a flux curve in low field side SOL cannot traverse to high field side region. 
 * ~`ptl_mass_au`~
-* ~`search_critical_point_option`~ : This parameter was used to select a mehtod (Simplex or Newton Methods) to search the critcal points. The updated version only uses Simplex Method to  search critical points so this parameters is not needed anymore.
+* ~`search_critical_point_option`~ : This parameter was used to select a method (Simplex or Newton Methods) to search the critical points. The updated version only uses Simplex Method to search critical points, so this parameter are not needed anymore.
+* ~`wall1LayAdapt`~ : The parameter "transitionFacesOn" does a better job of improving meshes near wall edges.
+* ~`xptInfluDist`~ :  The parameter "transitionFacesOn" does a better job of improving meshes on model faces adjacent to Xpoints.
+
 
