@@ -193,5 +193,6 @@
 
 # Reference
 * [1] F. Zhang et al., “Mesh generation for confined fusion plasma simulation,” Eng. Comput., vol. 32, no. 2, pp. 285–293, Apr. 2016.
+* [2] Riaz, Usman and Seol, E. Seegyoung and Hager, Robert and Shephard, Mark S., Modeling and Meshing for Tokamak Edge Plasma Simulations. Available at SSRN: https://ssrn.com/abstract=4471686 or [http://dx.doi.org/10.2139/ssrn.4471686](https://dx.doi.org/10.2139/ssrn.4471686)
 
 
