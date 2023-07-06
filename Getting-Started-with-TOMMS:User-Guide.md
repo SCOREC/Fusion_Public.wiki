@@ -172,7 +172,9 @@
 <img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/apply.png" width="60%">
 
 ---
-<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/Default%20Mesh.png" width="60%">
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/xgc_In-OutParameters.JPG" width="60%">
+---
+<img src="https://github.com/SCOREC/Fusion_Public/blob/master/wiki/xgcMesh.JPG" width="60%">
 
 * The final model and resulted mesh are saved into the working directory. The extension of the model is **`.smd`** and for mesh, it is **`.sms`**. The user can access to these models and meshes anytime to make any desired changes. 
 
