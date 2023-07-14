@@ -303,6 +303,15 @@ The following lines until the first line with `-1` are lists of indices of verti
 The line after the first `-1` is the number of non-aligned vertices.
 Finally, the following lines until the second `-1` give the index of each non-aligned vertex and the indices of the two associated flux-surfaces.
 
+# 8. Output Files
+* Simmetrix Native Model (.smd)
+* Simmetrix Mesh (.sms)
+* PUMI Model (.dmg)
+* PUMI Mesh (.smb)
+* XGC Mesh Files
+* VTK file for Simmetrix mesh with original mesh entity numbering (sim-mesh.vtk)
+* VTK file for the re-ordered (XGC ordering) mesh with a set of XGC information, including curve types and physics regions (pumi-mesh.vtk)
+
 # Reference
 * [1] F. Zhang et al., “Mesh generation for confined fusion plasma simulation,” Eng. Comput., vol. 32, no. 2, pp. 285–293, Apr. 2016.
 * [2] Riaz, Usman and Seol, E. Seegyoung and Hager, Robert and Shephard, Mark S., Modeling and Meshing for Tokamak Edge Plasma Simulations. Available at SSRN: https://ssrn.com/abstract=4471686 or [http://dx.doi.org/10.2139/ssrn.4471686](https://dx.doi.org/10.2139/ssrn.4471686)
