@@ -20,6 +20,7 @@
    * JET
    * KSTAR
    * Alcator C-Mod
+   * WEST
    * Concentric Circular (No X-Point mock case)
    *  Double null mock case
 # 4. Input Parameters
