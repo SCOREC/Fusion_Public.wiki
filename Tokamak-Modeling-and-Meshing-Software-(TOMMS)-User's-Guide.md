@@ -309,8 +309,9 @@ Finally, the following lines until the second `-1` give the index of each non-al
 * PUMI Model (.dmg)
 * PUMI Mesh (.smb)
 * XGC Mesh Files
-* VTK file for Simmetrix mesh with original mesh entity numbering (sim-mesh.vtk)
-* VTK file for the re-ordered (XGC ordering) mesh with a set of XGC information, including curve types and physics regions (pumi-mesh.vtk)
+* VTK Files for visualization in Paraview
+    * Simmetrix mesh with original mesh entity numbering (sim-mesh.vtk)
+    * Re-ordered (XGC ordering) mesh with a set of XGC information, including curve types and physics regions (pumi-mesh.vtk)
 
 # Reference
 * [1] F. Zhang et al., “Mesh generation for confined fusion plasma simulation,” Eng. Comput., vol. 32, no. 2, pp. 285–293, Apr. 2016.
