@@ -256,7 +256,10 @@
     * A parameter to add the wall curve for zero X-point cases.
     * Its default value is 0 and it will create a mesh limited by last_closed_psi instead of actual wall curve.
     * Set the value of wall_0Xpt to 1 to add the wall curve in such cases.
-   
+* **`wallSplinesOn`** [0]
+    * A parameter to set the splines on the parts of the wall that are on a curve.
+    * By default, a linear edge is created between two consecutive points on the wall curve.
+    * Using this parameter, the points that are on a curve will have a spline fitted through them.
 ---
 <u>**Options for Critical Point Search**</u>
 
