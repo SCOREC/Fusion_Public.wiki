@@ -67,8 +67,9 @@ A sample output ADIOS2 file from TOMMS. STOMMS supports similar output file but 
   int64_t  tommsMesh/planes/0/tags/2/global/data                                         {429226, 1}
 ```
 ---
-<u>**Query Functions to read data from this ADIOS2 mesh file**</u>
-#### **`XgcMesh(std::string adiosFileName)`**
+### <u>**Query Functions to read data from this ADIOS2 mesh file**</u>
+
+**`XgcMesh(std::string adiosFileName)`**
   
   This function creates an object of XgcMesh from the given ADIOS2 mesh file. Note all the query functions in the interface are part of XgcMesh and need to be called using XgcMesh object. For example:
 
@@ -79,19 +80,20 @@ int numPlanes = mesh.getNumPlanes();
   * **Parameters**
     * `adiosFileName`: Name of the given ADIOS2 mesh file.
 ---
-#### **`int getNumPlanes()`**
-  This function returns the number of poloidal planes in the mesh.
+**`int getNumPlanes()`**
+
+This function returns the number of poloidal planes in the mesh.
 
 ---
-#### **`Omega_h::Mesh getOmegahMeshatPlane(const int& planeNum)`**
+**`Omega_h::Mesh getOmegahMeshatPlane(const int& planeNum)`**
   
-  Given the poloidal plane number, this function returns Omega_h mesh on that plane.
+Given the poloidal plane number, this function returns Omega_h mesh on that plane.
 
   * **Parameters**
     * `planeNum`: Plane number on which Omega_h is required.
 
 ---
-#### **`int getNumCurvesAtRegion(int physicsRegion, PlaneId planeId)`**
+**`int getNumCurvesAtRegion(int physicsRegion, PlaneId planeId)`**
   
   Given the physics region and poloidal plane id, this function returns number of flux curves that are classified on that particular physics region.
   The physics regions are numbered: (Core = 0, SOL = 1, Private_1 = 2, private_2 = 3, ...) as in current implementation of XGC. Can be changed in future if needed.
@@ -100,7 +102,7 @@ int numPlanes = mesh.getNumPlanes();
     * `planeId`: Identifier of the plane (plane number).
 
 ---
-#### **`std::vector <CurveIdType> getCurvesAtRegion (int physicsRegion, PlaneId planeId)`**
+**`std::vector <CurveIdType> getCurvesAtRegion (int physicsRegion, PlaneId planeId)`**
   
   Given the physics region and poloidal plane id, this function returns a vector of flux curves that are classified on that particular physics region.
   The physics regions are numbered: (Core = 0, SOL = 1, Private_1 = 2, private_2 = 3, ...) as in current implementation of XGC. Can be changed in future if needed.
@@ -109,7 +111,7 @@ int numPlanes = mesh.getNumPlanes();
     * `planeId`: Identifier of the plane (plane number).
 
 ---
-#### **`std::vector <VertexIdType> getCriticalPoints(PointType pType, PlaneId planeId)`**
+**`std::vector <VertexIdType> getCriticalPoints(PointType pType, PlaneId planeId)`**
   
  Given the required point type and plane #, return x-points or o-points on the plane. 
   * **Parameters**
