@@ -85,7 +85,7 @@ int numPlanes = mesh.getNumPlanes();
 ---
 #### **`Omega_h::Mesh getOmegahMeshatPlane(const int& planeNum)`**
   
-  Given the number of the poloidal plane, this function returns Omega_h mesh on that plane.
+  Given the poloidal plane number, this function returns Omega_h mesh on that plane.
 
   * **Parameters**
     * `planeNum`: Plane number on which Omega_h is required.
