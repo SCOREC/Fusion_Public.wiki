@@ -227,3 +227,59 @@ Given the poloidal plane number, this function returns Omega_h mesh on that plan
   Given just PlaneId, return all non-aligned mesh vertices on it. The return map contains vertex id as key and vector of flux curves bounding it as mapped value.
   * **Parameters**
     * `planeId`: Identifier of the plane (plane number).
+
+---
+### <u>**Data Types used in the functions**</u>
+
+**`SurfaceType`**, **`CurveType `**, **`PointType`**, **`TopoType`** are the `enum classes` used in the reader. Each of these classes are explained below:
+
+---
+**`SurfaceType`**   
+  
+  The set of surfaces can be classified into seven different types depending on the physics they corresponds to.    
+  The physics regions can be increased/decreased as required in future.  
+
+  * **Types**  
+    * `Core`
+    * `ScrapeOffLayer`
+    * `LowFieldSideEdge`
+    * `HighFieldSideEdge`
+    * `LowFieldSideNearVacuum`  
+    * `HighFieldSideNearVacuum`
+    * `Private`
+    * `None`
+
+---
+**`CurveType`**   
+  
+   Curves are divided into four basics types. Three of them (closed, open, separatrix) are purely defined by physics and wall curve is the only one that is physical curve.  
+
+  * **Types**  
+    * `Closed`
+    * `Open`
+    * `Separatrix`
+    * `Wall`
+    * `None`
+
+---
+**`PointType`**   
+   
+   Two basic types of model vertices in terms of physics.  
+   Magnetic Axis: OPoint  
+   Saddle Points of field: Xpoints
+
+  * **Types**  
+    * `OPoint`
+    * `XPoint`
+    * `None`
+
+---
+**`TopoType`**   
+   
+   Basic Topology definition of model/mesh entities. The lowest is the vertex which is considered 0D, and region is the largest entity (3D). 
+
+  * **Types**  
+    * `Vertex`
+    * `Edge`
+    * `Face`
+    * `Region`
