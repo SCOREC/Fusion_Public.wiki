@@ -1,5 +1,28 @@
-A sample output ADIOS2 file from TOMMS. STOMMS supports similar output file but with multiple planes.
-
+### <u>**Sample ADIOS2 mesh file**</u>
+A sample output ADIOS2 file from TOMMS. STOMMS supports similar output file but with multiple planes.  
+This file contains a version number of the mesh generator, variables to define an Omega_h mesh, model adjacency information, and physics classification information.  
+The hierarchy in this file is:  
+* MeshName
+  * Planes
+    * plane 0
+      * Variables for Omega_h mesh definition
+      * Model adjacencies
+        * Dimension of the model entity
+          * Dimension of adjacent entities
+      * Physics Classification
+        * Dimension of the model entity
+          * Physics property associated with the model entity  
+    * ...  
+    * ...  
+    * ...   
+    * plane N
+      * Variables for Omega_h mesh definition
+      * Model adjacencies
+        * Dimension of the model entity
+          * Dimension of adjacent entities
+      * Physics Classification
+        * Dimension of the model entity
+          * Physics property associated with the model entity    
 ```
   int32_t  TommsVersion                                                                  scalar
   int32_t  tommsMesh/planes/0/comm_size                                                  {1}
