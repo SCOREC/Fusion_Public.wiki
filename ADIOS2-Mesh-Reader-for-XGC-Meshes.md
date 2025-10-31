@@ -118,3 +118,112 @@ Given the poloidal plane number, this function returns Omega_h mesh on that plan
     * `pType`: Desired critical point type (XPoint, OPoint). Pass as PointType::XPoint, PointType::OPoint.
     * `planeId`: Identifier of the plane (plane number).
 
+---
+**`CurveType getCurveType(CurveIdType curveId, PlaneId planeId)`**
+  
+ Given the id of a model curve and Plane #, return curve type. 
+  * **Parameters**
+    * `curveId`: Model curve id for which type is desired.
+    * `planeId`: Identifier of the plane (plane number).
+
+---
+**`std::vector <CurveIdType> getCurvesForType(CurveType cType, PlaneId planeId)`**
+  
+  Given the curveType (closed,open etc.) and plane #, this function returns all flux curves of that type.
+  * **Parameters**
+    * `cType`: CurveType for which model curves are needed.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`CurveIdType getCurveIdFromGeometricEdge(EdgeIdType edgeId, PlaneId planeId)`**
+  
+ Given the model edge id and plane #, this function return the curve id on which model edge is classified on.
+  * **Parameters**
+    * `edgeId`: Model edge id.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`SurfaceType getPhysicsRegionType(SurfaceIdType surfaceId, PlaneId planeId)`**
+
+  Given the id of a surface and plane #, returns physics type of the surface.
+  * **Parameters**
+    * `surfaceId`: Model face id.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`std::vector<EdgeIdType> getCurveGeometricEdges(CurveIdType curveId, PlaneId planeId)`**
+  
+  Given the id of a model curve, and plane #, this function returns all the geometric edges on that model curve.
+  * **Parameters**
+    * `curveId`: Id of model curve for which model edges will be returned.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`TopoType getGeometricTopology(TopoType topoType, MeshIdType id, PlaneId planeId)`**
+  
+  Function to return model topology of the model entity on which mesh entity is classified. This will return the dimension of the model entity on which mesh entity is classified.
+  * **Parameters**
+    * `topoType`: Topology of the mesh entity for which classification information is needed (e.g TopoType::Vertex for mesh vertices if classification for mesh vertex is needed).
+    * `id`: id of the mesh entity.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`GeomIdType getGeometricClassification(TopoType topoType, MeshIdType id, PlaneId planeId`**
+  
+  Function to return id of the model entity on which mesh entity is classified.  
+  This function must be used with the **`getGeometricTopology`** to get complete classification information.
+  * **Parameters**
+    * `topoType`: Topology of the mesh entity for which classification information is needed (e.g TopoType::Vertex for mesh vertices if classification        for mesh vertex is needed).
+    * `id`: id of the mesh entity.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`std::vector<MeshIdType> getMeshEntities(TopoType geomTopoType, GeomIdType geomId, TopoType meshTopoType, bool includeClosure, PlaneId planeId);`**
+  
+  Reverse Classification.   
+  Given the geometric model id and topology, return the reverse classification for the desired mesh topology.  
+  This function returns a vector of the mesh ids of the mesh entities classified on the given geometry entity.    
+  * **Parameters**
+    * `geomTopoType`: Input geometric topology on which mesh entities are required.
+    * `geomId`: Id of the geometric entity.
+    * `meshTopoType`: Topology of desired mesh entities.
+    * `includeClosure`: set true to get mesh entities on the closure of the model entity.
+    * `planeId`: Identifier of the plane (plane number).  
+  Example: If all mesh vertices classified on a model face N (without closure) are desired, the usage of this API is:   
+  `getMeshEntities(TopoType::Face, N, TopoType::Vertex, false, planeId);`   
+
+---
+**`std::vector <GeomIdType> getModelAdjEnts(TopoType geomTopoIn, GeomIdType geomEntId, TopoType geomTopoOut, PlaneId planeId)`**
+  
+  Given the model entity topology, and its geometric id, returns all adjacent entities of dimension `geomTopoOut`.   
+  * **Parameters**
+    * `geomTopoIn`: Input geometric topology on which adjacencies are needed.
+    * `geomId`: Id of the geometric entity.
+    * `geomTopoOut`: Geometric topology of the output geometric entity.
+    * `planeId`: Identifier of the plane (plane number).  
+    Example: If model faces adjacent to an model edge (with id = N) are desired, the usage of this API is:  
+    `getModelAdjEnts(TopoType::Edge, N, TopoType::Face, planeId);`
+---
+**`std::vector<VertexIdType> getAdjacentXpoints(SurfaceIdType privateFaceIndex, PlaneId planeId)`**
+  
+  Function to take an index of a model face on a private region and returns a vector of the adjacent x-points to that private region.  
+  Throws an exception if the passed index is not a private region
+  * **Parameters**
+    * `privateFaceIndex`: Index of the model face on a private region.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`SurfaceType getPhysicsRegionForMeshEnt(TopoType meshTopoType, MeshIdType id, PlaneId planeId)`**
+  
+  Given the mesh entity (vertex or face) return the physics regions its classified on.  
+  Note: If a mesh vertex is classified on a model vertex or edge, and not an model face, an exception will be thrown.   
+  * **Parameters**
+    * `meshTopoType`: Topology of mesh entity (TopoType::Vertex, TopoType::Face allowed).
+    * `id`: id of the mesh entity.
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`std::map<MeshIdType, std::vector <CurveIdType>> getNonAlignedMeshVerticesOnModelSurface(SurfaceIdType surfaceId, PlaneId planeId)`**
+  
+  Given a surface (model face), return all non-aligned mesh vertices on it. The return map contains vertex id as key and vector of flux curves bounding it as mapped value. 
+  * **Parameters**
+    * `surfaceId`: Index of the model face on which non-aligned mesh vertices are required..
+    * `planeId`: Identifier of the plane (plane number).
+---
+**`std::map<MeshIdType, std::vector <CurveIdType>> getNonAlignedMeshVerticesOnPlane(PlaneId planeId)`**
+  
+  Given just PlaneId, return all non-aligned mesh vertices on it. The return map contains vertex id as key and vector of flux curves bounding it as mapped value.
+  * **Parameters**
+    * `planeId`: Identifier of the plane (plane number).
