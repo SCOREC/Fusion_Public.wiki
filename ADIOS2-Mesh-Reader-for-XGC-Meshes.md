@@ -2,6 +2,7 @@
 A sample output ADIOS2 file from TOMMS. STOMMS supports similar output file but with multiple planes.  
 This file contains a version number of the mesh generator, variables to define an Omega_h mesh, model adjacency information, and physics classification information.  
 The hierarchy in this file is:  
+* Mesh Generator Version (TOMMS, STOMMS version)
 * MeshName
   * Planes
     * plane 0
