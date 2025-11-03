@@ -187,7 +187,7 @@ Given the poloidal plane number, this function returns Omega_h mesh on that plan
     * `id`: id of the mesh entity.
     * `planeId`: Identifier of the plane (plane number).
 ---
-**`GeomIdType getGeometricClassification(TopoType topoType, MeshIdType id, PlaneId planeId`**
+**`GeomIdType getGeometricClassification(TopoType topoType, MeshIdType id, PlaneId planeId)`**
   
   Function to return id of the model entity on which mesh entity is classified.  
   This function must be used with the **`getGeometricTopology`** to get complete classification information.
@@ -196,7 +196,7 @@ Given the poloidal plane number, this function returns Omega_h mesh on that plan
     * `id`: id of the mesh entity.
     * `planeId`: Identifier of the plane (plane number).
 ---
-**`std::vector<MeshIdType> getMeshEntities(TopoType geomTopoType, GeomIdType geomId, TopoType meshTopoType, bool includeClosure, PlaneId planeId);`**
+**`std::vector<MeshIdType> getMeshEntities(TopoType geomTopoType, GeomIdType geomId, TopoType meshTopoType, bool includeClosure, PlaneId planeId)`**
   
   Reverse Classification.   
   Given the geometric model id and topology, return the reverse classification for the desired mesh topology.  
