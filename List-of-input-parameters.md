@@ -235,18 +235,23 @@
    * This is helpful in the cases where the last point of the curve and its corresponding point on the wall are placed too close to each other leading to the very small or negligible distance between them. This might lead to triangular elements with areas close to zero or negligible areas.
 
 ---
-<u>**Refinement near X-point and Control of Wall Mesh**</u>
+<u>**Unstructured Mesh Options**</u>
 * **`meshSizeWall`** [SHOULD BE GIVEN] 
    * This parameter is used to adjust the size of the elements on the wall. 
    * The unit used for it is centimeters.
+* **`sepFaceMeshType`**[0]
+   * Use this parameter to set the type of mesh (general purpose unstructured mesh or one-element deep mesh) on the model faces adjacent to the separatrix curves.
+   * ``0 (default)``: sets unstructured mesh size = 0.01*meshSizeWall on the model faces adjacent to the separatrix curves.
+   * ``1``: enforces one element deep mesh on the model faces adjacent to the separatrix curves.
+
 * **`transitionFacesOn`**[0]
    * Use this for the smooth transitioning of mesh from one-element deep mesh elements to unstructured mesh elements near wall edges.
    * Not recommended if the intra-curve spacing is already large. Not very effective in that case.
    * Helpful in the cases where the intra-curve spacing on the flux curves is extremely small as compared to the inter-curve spacing.
-   * ``0 (default)``: No transition layer meshes.
-   * ``1``: Transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) and also on any model faces adjacent to   the separatrices. 
-   * ``2``: Transition layer meshes only on model faces adjacent to the separatrices.
-   * ``3``: Transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) but not on any model faces adjacent to   the separatrices. This mode ignores the model faces that are adjacent on to the separatrices.
+   * ``0 (default)``: no transition layer meshes.
+   * ``1``: transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) and also on any model faces adjacent to   the separatrices. 
+   * ``2``: transition layer meshes only on model faces adjacent to the separatrices.
+   * ``3``: transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) but not on any model faces adjacent to   the separatrices. This mode ignores the model faces that are adjacent on to the separatrices.
 ---
 <u>**Wall Model Control**</u>
 * **`limiterFile`** 
