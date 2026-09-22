@@ -240,10 +240,13 @@
    * This parameter is used to adjust the size of the elements on the wall. 
    * The unit used for it is centimeters.
 * **`transitionFacesOn`**[0]
-   * Set to 1 for the smooth transitioning of mesh from one-element deep mesh elements to unstructured mesh elements near wall edges.
+   * Use this for the smooth transitioning of mesh from one-element deep mesh elements to unstructured mesh elements near wall edges.
    * Not recommended if the intra-curve spacing is already large. Not very effective in that case.
-   * Helpful in the cases where the intra-curve spacing on the flux curves is extremely small as compared to the inter-curve spaicng.
-
+   * Helpful in the cases where the intra-curve spacing on the flux curves is extremely small as compared to the inter-curve spacing.
+   * ``0 (default)``: No transition layer meshes.
+   * ``1``: Transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) and also on any model faces adjacent to   the separatrices. 
+   * ``2``: Transition layer meshes only on model faces adjacent to the separatrices.
+   * ``3``: Transition layer meshes on all the model faces interacting with wall curves (bounded by two open curves) but not on any model faces adjacent to   the separatrices. This mode ignores the model faces that are adjacent on to the separatrices.
 ---
 <u>**Wall Model Control**</u>
 * **`limiterFile`** 
